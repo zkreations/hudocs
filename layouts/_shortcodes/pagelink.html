@@ -97,10 +97,15 @@
   {{- errorf "%s: missing label parameter ('title', 'name' or 'text') for 'pagelink' shortcode." .Position -}}
 {{- end -}}
 
-<a class="pagelink has-icon" href="{{ $url }}"{{ with $link.target }} target="{{ . }}"{{ end }}{{ with $link.rel }} rel="{{ . }}"{{ end }}>
-  {{- with $icon -}}
+{{- $svg := "" -}}
+{{- with $icon -}}
+  {{- $svg = partial "svg" (dict "icon" .) | strings.TrimSpace -}}
+{{- end -}}
+
+<a class="pagelink{{ if or $svg $link.isExternal }} has-icon{{ end }}" href="{{ $url }}"{{ with $link.target }} target="{{ . }}"{{ end }}{{ with $link.rel }} rel="{{ . }}"{{ end }}>
+  {{- with $svg -}}
     <span class="pagelink-icon i-md icon-adjust">
-      {{- partial "svg" (dict "icon" .) -}}
+      {{- . | safeHTML -}}
     </span>
   {{- end -}}
   <span class="pagelink-content">

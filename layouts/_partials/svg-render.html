@@ -7,5 +7,6 @@
       {{- partial "icon-node" . -}}
     {{- end -}}
   </svg>
+{{- else -}}
+  {{- warnf "icon not found in meteor-icons.json: %s" $name -}}
 {{- end -}}
-

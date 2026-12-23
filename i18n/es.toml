@@ -144,3 +144,63 @@ other = "Documentación de versión previa"
 
 [llms_posts_description]
 other = "Artículos y publicaciones del blog"
+
+[tab_default]
+other = "Pestaña"
+
+[alert_note]
+other = "Nota"
+
+[alert_info]
+other = "Información"
+
+[alert_tip]
+other = "Consejo"
+
+[alert_important]
+other = "Importante"
+
+[alert_success]
+other = "Éxito"
+
+[alert_warning]
+other = "Advertencia"
+
+[alert_danger]
+other = "Peligro"
+
+[alert_caution]
+other = "Precaución"
+
+[prompt_label]
+other = "Prompt"
+
+[prompt_view]
+other = "Ver prompt"
+
+[copy_prompt]
+other = "Copiar prompt"
+
+[copy_code]
+other = "Copiar código"
+
+[copy_prompt_context]
+other = "Copiar con contexto"
+
+[copy_prompt_context_description]
+other = "Prompt con enlace a esta página"
+
+[prompt_context_template]
+other = "%s\n\nReferencia: %s"
+
+[open_prompt_chatgpt]
+other = "Abrir prompt en ChatGPT"
+
+[open_prompt_claude]
+other = "Abrir prompt en Claude"
+
+[mcp_server]
+other = "Copiar URL MCP"
+
+[mcp_server_description]
+other = "Conectar agentes de IA"

@@ -324,6 +324,8 @@
   }
 
   .pagelink {
+    display: flex;
+    align-items: center;
     padding: 1rem;
     border-radius: 0.5rem;
     border: 1px solid var(--outline);

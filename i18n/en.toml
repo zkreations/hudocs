@@ -144,3 +144,63 @@ other = "Previous version documentation"
 
 [llms_posts_description]
 other = "Blog posts and articles"
+
+[tab_default]
+other = "Tab"
+
+[alert_note]
+other = "Note"
+
+[alert_info]
+other = "Info"
+
+[alert_tip]
+other = "Tip"
+
+[alert_important]
+other = "Important"
+
+[alert_success]
+other = "Success"
+
+[alert_warning]
+other = "Warning"
+
+[alert_danger]
+other = "Danger"
+
+[alert_caution]
+other = "Caution"
+
+[prompt_label]
+other = "Prompt"
+
+[prompt_view]
+other = "View prompt"
+
+[copy_prompt]
+other = "Copy prompt"
+
+[copy_code]
+other = "Copy code"
+
+[copy_prompt_context]
+other = "Copy with context"
+
+[copy_prompt_context_description]
+other = "Prompt with page link"
+
+[prompt_context_template]
+other = "%s\n\nReference: %s"
+
+[open_prompt_chatgpt]
+other = "Open prompt in ChatGPT"
+
+[open_prompt_claude]
+other = "Open prompt in Claude"
+
+[mcp_server]
+other = "Copy MCP URL"
+
+[mcp_server_description]
+other = "Connect AI agents"

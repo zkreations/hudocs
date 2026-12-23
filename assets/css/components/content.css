@@ -127,8 +127,6 @@
       margin-block-end: var(--space-headings);
       font-weight: 500;
       color: var(--heading-color, var(--on-surface));
-      display: flex;
-      align-items: center;
     }
 
     h1 {
@@ -182,7 +180,7 @@
     }
 
     > *:not(:last-child, h1, h2, h3, h4, h5, h6),
-    :where(p, pre, table, blockquote, video, iframe, ol, ul, img, audio, figure):not(:last-child, figure :last-of-type) {
+    :where(p, pre, table, blockquote, video, iframe, ol, ul, img, audio, figure, hr:not([class])):not(:last-child, figure :last-of-type) {
       margin-block-end: var(--space-block);
     }
   }
