@@ -1,10 +1,17 @@
-{{- $raw := replace . "\r\n" "\n" -}}
+{{- $raw := . -}}
+{{- $page := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $raw = .Content -}}
+  {{- $page = .Page -}}
+{{- end -}}
+{{- $raw = replace $raw "\r\n" "\n" -}}
 {{- $lines := split $raw "\n" -}}
 {{- $out := slice -}}
 {{- $inFence := false -}}
 {{- $fenceChar := "" -}}
 {{- $fenceLen := 0 -}}
 {{- $inHint := false -}}
+{{- $autoPagelink := ne site.Params.pagelink_auto false -}}
 
 {{- range $lines -}}
   {{- $line := . -}}
@@ -68,15 +75,24 @@
       {{- $label = index (index $posMatch 0) 1 -}}
     {{- end -}}
     {{- if $label -}}
-      {{- $out = $out | append (printf "**%s**\n" $label) -}}
+      {{- if $inHint -}}
+        {{- $out = $out | append (printf "> **%s**" $label) -}}
+        {{- $out = $out | append ">" -}}
+      {{- else -}}
+        {{- $out = $out | append "" -}}
+        {{- $out = $out | append (printf "**%s**" $label) -}}
+        {{- $out = $out | append "" -}}
+      {{- end -}}
     {{- end -}}
   {{- else if findRE `^\s*\{\{<\s*(?:button|pagelink)\s+(?:"[^"]*"|[^">])*>\}\}\s*$` $line -}}
+    {{- $isPagelink := findRE `^\s*\{\{<\s*pagelink\s+` $line -}}
     {{- $hrefM := findRESubmatch `href="([^"]+)"` $line -}}
     {{- $labelM := findRESubmatch `(?:title|name|text)="([^"]+)"` $line -}}
     {{- $descM := findRESubmatch `(?:description|subtitle)="([^"]+)"` $line -}}
     {{- $posM := findRESubmatch `\{\{<\s*(?:button|pagelink)\s+"([^"]+)"(?:\s+"([^"]+)")?` $line -}}
     {{- $href := "" -}}
     {{- $label := "" -}}
+    {{- $desc := "" -}}
     {{- if $hrefM -}}
       {{- $href = index (index $hrefM 0) 1 -}}
     {{- else if $posM -}}
@@ -86,12 +102,47 @@
       {{- $label = index (index $labelM 0) 1 -}}
     {{- else if and $posM (gt (len (index $posM 0)) 2) -}}
       {{- $label = index (index $posM 0) 2 -}}
-    {{- else -}}
+    {{- end -}}
+    {{- with $descM -}}
+      {{- $desc = index (index . 0) 1 -}}
+    {{- end -}}
+    {{- if and $isPagelink $page $autoPagelink $href (or (not $label) (not $desc)) (not (findRE `auto="?false"?` $line)) -}}
+      {{- $u := urls.Parse $href -}}
+      {{- $scheme := lower $u.Scheme -}}
+      {{- $isExt := or (in (slice "http" "https") $scheme) (hasPrefix $href "//") -}}
+      {{- $isSpec := or (hasPrefix $href "#") (and $scheme (not (in (slice "http" "https") $scheme))) -}}
+      {{- if and (not $isExt) (not $isSpec) -}}
+        {{- $lookupPath := $u.Path -}}
+        {{- $langPrefix := printf "/%s" $page.Language.Lang -}}
+        {{- if eq $lookupPath $langPrefix -}}
+          {{- $lookupPath = "/" -}}
+        {{- else if hasPrefix $lookupPath (printf "%s/" $langPrefix) -}}
+          {{- $lookupPath = strings.TrimPrefix $langPrefix $lookupPath -}}
+        {{- end -}}
+        {{- $targetPage := false -}}
+        {{- if or (eq $lookupPath "") (eq $lookupPath "/") -}}
+          {{- $targetPage = site.Home -}}
+        {{- else if hasPrefix $lookupPath "/" -}}
+          {{- $targetPage = site.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+        {{- else -}}
+          {{- $targetPage = $page.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+        {{- end -}}
+        {{- with $targetPage -}}
+          {{- if not $label -}}
+            {{- $label = partial "title" . -}}
+          {{- end -}}
+          {{- if and (not $descM) .Description -}}
+            {{- $desc = .Description -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $label -}}
       {{- $label = $href -}}
     {{- end -}}
     {{- $mdLink := printf "[%s](%s)" $label $href -}}
-    {{- with $descM -}}
-      {{- $mdLink = printf "%s — %s" $mdLink (index (index . 0) 1) -}}
+    {{- with $desc -}}
+      {{- $mdLink = printf "%s — %s" $mdLink . -}}
     {{- end -}}
     {{- if $inHint -}}
       {{- $out = $out | append (printf "> %s" $mdLink) -}}

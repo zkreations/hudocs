@@ -12,6 +12,7 @@
 {{- if $activeDocs -}}
   {{- $pages := partial "flat-pages" (dict "Section" $activeDocs) -}}
   {{- range $pages }}
+    {{- $page := . }}
 
 ---
 
@@ -19,6 +20,6 @@
 URL: {{ .Permalink }}
 {{ with .Description }}Description: {{ . }}
 {{ end }}
-{{ with .RawContent | strings.TrimSpace }}{{ partial "markdown-strip-shortcodes" . }}{{ end }}
+{{ with .RawContent | strings.TrimSpace }}{{ partial "markdown-strip-shortcodes" (dict "Content" . "Page" $page) }}{{ end }}
   {{- end -}}
 {{- end }}
