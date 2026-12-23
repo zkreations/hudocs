@@ -1,5 +1,5 @@
 # {{ site.Title }}
-{{ with site.Params.description }}> {{ . }}{{ end }}
+{{ with or .Description site.Params.description }}> {{ . }}{{ end }}
 
 {{- $docsContext := partialCached "docs-context" . -}}
 {{- $activeDocs := false -}}

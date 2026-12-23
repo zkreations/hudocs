@@ -1,9 +1,9 @@
 {{- define "llms-item" -}}
   {{- $p := . -}}
-  {{- $isRedirect := or (isset $p.Params "redirect") (eq $p.Params.layout "redirect") -}}
+  {{- $isRedirect := or (isset $p.Params "redirect") (eq $p.Layout "redirect") -}}
   {{- if and (ne $p.Params.hidden true) (not $isRedirect) -}}
     {{- $title := partial "title" $p -}}
-    {{- $desc := or $p.Description ($p.Summary | plainify | htmlUnescape | replaceRE `[#\r\n]+` " " | strings.TrimSpace | truncate 160) -}}
+    {{- $desc := or $p.Description ($p.Summary | plainify | htmlUnescape | replaceRE `[#\r\n]+` " " | strings.TrimSpace | truncate 160 | htmlUnescape) -}}
     {{- printf "- [%s](%s)" $title $p.Permalink -}}
     {{- with $desc -}}
       {{- printf ": %s" (replaceRE `\s+` " " .) -}}
@@ -32,7 +32,7 @@
 {{- end -}}
 
 # {{ site.Title }}
-{{ with site.Params.description }}> {{ . }}{{ end }}
+{{ with or .Description site.Params.description }}> {{ . }}{{ end }}
 
 {{- $docsContext := partialCached "docs-context" . -}}
 {{- $activeDocs := false -}}

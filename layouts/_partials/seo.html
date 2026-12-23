@@ -4,7 +4,7 @@
 {{- with .Description -}}
   {{- $description = . -}}
 {{- else with .Summary -}}
-  {{- $description = . | plainify -}}
+  {{- $description = . | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- end -}}
 
 {{- if eq .Kind "404" -}}
@@ -13,12 +13,12 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 {{- end -}}
 
-<meta name="description" content="{{ $description | htmlEscape }}">
+<meta name="description" content="{{ $description }}">
 
-<meta property="og:title" content="{{ $title | htmlEscape }}">
-<meta property="og:description" content="{{ $description | htmlEscape }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="{{ site.Title | htmlEscape }}">
+<meta property="og:site_name" content="{{ site.Title }}">
 
 {{- with .Permalink }}
   <link rel="canonical" href="{{ . }}">
@@ -27,5 +27,5 @@
 {{- end }}
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $title | htmlEscape }}">
-<meta name="twitter:description" content="{{ $description | htmlEscape }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
