@@ -146,6 +146,36 @@
     }
   }
 
+  :is(.code-action, .prompt-action) {
+    &[data-state="copied"] .i-copy {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    &:not([data-state="copied"]) .i-check {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+  }
+
+  :is(.code-action-icon, .prompt-action-icon) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+
+    svg {
+      grid-area: 1 / 1;
+      transition: opacity 150ms ease, transform 150ms var(--ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: opacity 150ms ease;
+      }
+    }
+  }
+
   .i {
     stroke-width: 2;
     stroke: currentColor;
