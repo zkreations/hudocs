@@ -13,7 +13,7 @@ Las insignias aparecen junto a los enlaces en el menú lateral y junto al títul
 
 Añade `badge: true` al front matter de tu artículo:
 
-```markdown id="q8r1mv"
+```markdown
 ---
 title: Webhooks
 badge: true
@@ -26,11 +26,11 @@ Por defecto, la insignia muestra el texto traducido `"Nuevo"`.
 
 Para definir un texto específico para una página, utiliza `badge_text`:
 
-```markdown id="5c7x1m"
+```markdown
 ---
 title: Arquitectura del Sistema
 badge: true
-badge_text: "v2.0"
+badge_text: "v3.0"
 ---
 ```
 
@@ -38,7 +38,7 @@ badge_text: "v2.0"
 
 Para convertir la insignia en un enlace hacia una página, registro de cambios o anuncio, define `badge_url`:
 
-```markdown id="y0n2qd"
+```markdown
 ---
 title: Migración desde v1
 badge: true
@@ -55,12 +55,12 @@ badge_url: "/es/docs/latest/getting-started/installation/"
 * `badge_text`
 
   * Valor definido en la página.
-  * Si no existe, utiliza `site.Params.docs_badge_text` (o `site.Params.badge_text`).
+  * Si no existe, utiliza `site.Params.docs_badge_text`.
   * Si tampoco existe, utiliza el texto traducido `"Nuevo"`.
 * `badge_url`
 
   * Valor definido en la página.
-  * Si no existe, utiliza `site.Params.docs_badge_url` (o `site.Params.badge_url`).
+  * Si no existe, utiliza `site.Params.docs_badge_url`.
   * Si no se define ningún valor, la insignia se muestra sin enlace.
 
 ## Integración con Meteor Icons
@@ -71,7 +71,7 @@ Hudocs se integra con [Meteor Icons](https://meteoricons.com/), una colección d
 
 Añade el parámetro `icon` al front matter utilizando el nombre de un ícono del catálogo de Meteor Icons:
 
-```markdown id="p8w4ks"
+```markdown
 ---
 title: Seguridad y Permisos
 icon: shield
@@ -84,10 +84,10 @@ El ícono se renderiza automáticamente junto al enlace en el menú lateral y en
 
 Puedes utilizar íconos de Meteor Icons en tus plantillas o shortcodes personalizados mediante el partial `svg`:
 
-```html id="y0k4nv"
-{{ partial "svg" (dict "icon" "sparkles" "class" "text-primary") }}
+```html
+{{ partial "svg" (dict "icon" "sparkles" "class" "i-md") }}
 ```
 
-### Caché de recursos
+### Conjunto de íconos local
 
-Los íconos se obtienen mediante `resources.GetRemote` de Hugo y se almacenan en la caché local de recursos. Esto permite reutilizar los recursos obtenidos durante el proceso de build sin descargarlos nuevamente mientras el recurso permanezca disponible en la caché.
+Los íconos se resuelven localmente desde `assets/vendor/meteor-icons.json` (525 íconos) y se cachean durante la compilación mediante `partialCached`, sin realizar peticiones de red externas.

@@ -29,7 +29,7 @@ content/
 │   └── 1.0/
 │       ├── _index.md
 │       └── ...
-├── blog/
+├── posts/
 └── pages/
 ```
 
@@ -76,7 +76,7 @@ title: Installation
 icon: download
 weight: 1
 badge: true
-badge_text: "v2.0"
+badge_text: "v3.0"
 ---
 
 Page content...
@@ -104,7 +104,7 @@ Hugo automatically links files belonging to the same page. Any multilingual cont
 | `badge`       | {{< type boolean >}}    | Displays the badge.                                 |
 | `badge_text`  | {{< type string >}}     | Badge text.                                         |
 | `badge_url`   | {{< type string >}}     | Badge destination URL.                              |
-| `hidden`      | {{< type boolean >}}    | Hides the page from the menu.                       |
+| `hidden`      | {{< type boolean >}}    | Excludes the page from the sidebar tree, pagination, search index, posts list, `llms.txt`, and `llms-full.txt`. |
 | `toc`         | {{< type boolean >}}    | Disables the Table of Contents when set to `false`. |
 | `layout`      | {{< type string >}}     | Custom layout (e.g. `"redirect"`, `"blank"`).       |
 | `redirect`    | {{< type string >}}     | Destination path for `layout: redirect`.            |

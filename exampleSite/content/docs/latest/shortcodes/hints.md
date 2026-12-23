@@ -27,19 +27,24 @@ This is an **informational** hint.
 | :-------- | :------: | :------------------ | :------: | :------------------------------------------------------------------- |
 | `type`    |    `0`   | {{< type string >}} |    No    | Hint type. Used to generate the `alert-{type}` class.               |
 | `icon`    |    `1`   | {{< type string >}} |    No    | Name of a [Meteor Icons](https://meteoricons.com/) icon.             |
+| `title`   |    —     | {{< type string >}} |    No    | Optional heading displayed above the hint content.                   |
 
-Both parameters can be specified as either named or positional parameters.
+`type` and `icon` can be specified as either named or positional parameters; `title` is passed as a named parameter.
 
 ## Hint types
 
 Hudocs does not restrict the values of `type`. The following values have styles defined by the theme:
 
-| Type      | Usage                                          |
-| :-------- | :--------------------------------------------- |
-| `info`    | Information and supplementary notes.           |
-| `success` | Confirmations or successful outcomes.          |
-| `warning` | Warnings and potential issues.                 |
-| `danger`  | Risks or destructive actions.                  |
+| Type        | Usage                                          |
+| :---------- | :--------------------------------------------- |
+| `info`      | Information and supplementary notes.           |
+| `note`      | General notes (same palette as `info`).        |
+| `success`   | Confirmations or successful outcomes.          |
+| `tip`       | Helpful recommendations (same palette as `success`). |
+| `important` | Key information requiring attention.           |
+| `warning`   | Warnings and potential issues.                 |
+| `danger`    | Risks or destructive actions.                  |
+| `caution`   | Critical advisories (same palette as `danger`). |
 
 If no `type` is specified, the hint uses the theme's neutral appearance:
 
@@ -80,6 +85,18 @@ Check the requirements before continuing.
 {{< /hint >}}
 
 If no `icon` is specified, the hint is displayed without one.
+
+## Markdown alerts
+
+Hudocs also supports GitHub-style blockquote alerts through `render-blockquote.html`. Supported types are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION`, rendered with default icons and localized titles:
+
+```markdown
+> [!TIP]
+> Useful advice that renders with the `success`/`tip` style.
+```
+
+> [!TIP]
+> Useful advice that renders with the `success`/`tip` style.
 
 ## Accessibility
 

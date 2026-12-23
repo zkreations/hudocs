@@ -3,7 +3,7 @@ title: Tables
 weight: 1
 ---
 
-Hudocs 3.0 (formerly 2.0) supports Markdown tables through Hugo's built-in render hook. Tables use standard Markdown syntax and do not require custom shortcodes.
+Hudocs supports Markdown tables through Hugo's built-in render hook. Tables use standard Markdown syntax and do not require custom shortcodes.
 
 ## Native Markdown Syntax
 
@@ -18,11 +18,13 @@ Write tables using the standard GitHub Flavored Markdown (GFM) syntax. The table
 
 ## Horizontal Scrolling
 
-In Hudocs 3.0, each Markdown table is processed by the `render-table.html` render hook, which adds the `.article-table` container to allow horizontal scrolling when the table exceeds the available width:
+Each Markdown table is processed by the `render-table.html` render hook, which builds the `<table>`, `<thead>`, and `<tbody>` elements inside an `.article-table` container to allow horizontal scrolling when the table exceeds the available width:
 
 ```html
 <div class="article-table">
-  {{- .WrappedTable -}}
+  <table>
+    ...
+  </table>
 </div>
 ```
 
@@ -50,6 +52,6 @@ The result is:
 
 ## Removal of the table Shortcode
 
-In Hudocs 1.x, tables had to be wrapped in the `table` shortcode. Since Hudocs 2.0 (now v3.0), the `table` shortcode has been removed.
+In Hudocs 1.x, tables had to be wrapped in the `table` shortcode. Since Hudocs 2.0, the `table` shortcode has been removed.
 
 If your documentation contains tables, remove the opening and closing `table` shortcode tags and keep the standard Markdown syntax.

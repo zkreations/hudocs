@@ -3,7 +3,7 @@ title: Tablas
 weight: 1
 ---
 
-Hudocs 3.0 (anteriormente 2.0) admite tablas de Markdown mediante el render hook integrado de Hugo. Las tablas utilizan la sintaxis estándar de Markdown y no requieren shortcodes personalizados.
+Hudocs admite tablas de Markdown mediante el render hook integrado de Hugo. Las tablas utilizan la sintaxis estándar de Markdown y no requieren shortcodes personalizados.
 
 ## Sintaxis nativa de Markdown
 
@@ -18,11 +18,13 @@ Escribe las tablas utilizando la sintaxis estándar de GitHub Flavored Markdown 
 
 ## Desplazamiento horizontal
 
-En Hudocs 3.0, cada tabla de Markdown se procesa mediante el render hook `render-table.html`, que agrega el contenedor `.article-table` para permitir el desplazamiento horizontal cuando la tabla supera el ancho disponible:
+Cada tabla de Markdown se procesa mediante el render hook `render-table.html`, que genera `<table>`, `<thead>` y `<tbody>` dentro de un contenedor `.article-table` para permitir el desplazamiento horizontal cuando la tabla supera el ancho disponible:
 
 ```html
 <div class="article-table">
-  {{- .WrappedTable -}}
+  <table>
+    ...
+  </table>
 </div>
 ```
 
@@ -50,6 +52,6 @@ El resultado es:
 
 ## Eliminación del shortcode table
 
-En Hudocs 1.x, las tablas debían envolverse en el shortcode `table`. Desde Hudocs 2.0 (ahora v3.0), el shortcode `table` fue eliminado.
+En Hudocs 1.x, las tablas debían envolverse en el shortcode `table`. Desde Hudocs 2.0, el shortcode `table` fue eliminado.
 
 Si tu documentación contiene tablas, elimina las etiquetas de apertura y cierre del shortcode `table` y conserva la sintaxis estándar de Markdown.

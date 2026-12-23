@@ -34,7 +34,11 @@ These variables control the page layout, spacing, and component dimensions:
 | `--space-block`        | `clamp(1.5rem, 2vw, 1.75rem)`           | Vertical spacing between major layout areas.|
 | `--header-height`      | `70px`                                  | Height of the top navigation bar.           |
 | `--aside-width`        | `246px`                                 | Width of the sidebar navigation.            |
-| `--timing`             | `cubic-bezier(0.7, 0.006, 0.2, 1)`      | Global transition timing curve.             |
+| `--ease-out`           | `cubic-bezier(0.23, 1, 0.32, 1)`        | Standard easing curve for interactive UI.   |
+| `--ease-drawer`        | `cubic-bezier(0.32, 0.72, 0, 1)`        | Easing curve for mobile drawer transitions. |
+| `--timing`             | `var(--ease-out)`                       | Alias for the global transition curve.      |
+| `--shadow-sm`          | `0px 1px 2px rgb(0 0 0 / 10%)`          | Subtle elevation shadow (`40%` in dark).    |
+| `--shadow-lg`          | `0px 5px 10px rgb(0 0 0 / 20%)`         | Overlay shadow for dialogs and dropdowns.   |
 
 ### Typography
 
@@ -53,6 +57,7 @@ Brand tokens define primary and secondary accent roles and their corresponding c
 | `--on-primary`             | `#ffffff`       | `#09090b`      | Text color on primary background.            |
 | `--primary-container`      | `12% primary`   | `12% primary`  | Tinted background for active items and tags. |
 | `--on-primary-container`   | `var(--primary)`| `var(--primary)`| Text color on primary container backgrounds. |
+| `--primary-selection`      | `15% primary`   | `30% primary`   | Text selection highlight color.              |
 | `--secondary`              | `#4338ca`       | `#818cf8`      | Secondary accent color.                      |
 | `--on-secondary`           | `#ffffff`       | `#09090b`      | Text color on secondary background.          |
 | `--secondary-container`    | `12% secondary` | `12% secondary`| Tinted background for secondary tags.        |
@@ -80,6 +85,8 @@ Surfaces define backgrounds for the page, containers, menus, and elevated elemen
 | `--on-surface-muted`   | `#71717a`       | `#a1a1aa`      | Dimmed or disabled text.                     |
 | `--outline`            | `#d4d4d8`       | `#27272a`      | Dividers, borders, and input outlines.       |
 | `--scrim`              | `rgb(0 0 0 / 50%)` | `rgb(0 0 0 / 50%)` | Backdrop overlay for modals and dialogs. |
+| `--scrollbar-track`    | `var(--surface-container)` | `var(--surface-container)` | Scrollbar track color.     |
+| `--scrollbar-thumb`    | `var(--outline)` | `var(--outline)` | Scrollbar thumb color.                      |
 
 ### Feedback and Status
 
@@ -112,11 +119,17 @@ These tokens control code block backgrounds, text, and selection colors:
 | :------------------- | :-------------- | :------------- | :------------------------------------ |
 | `--syntax-bg`        | `#18181b`       | `#09090b`      | Background of code blocks.            |
 | `--syntax-bg-deep`   | `#09090b`       | `#000000`      | Deeper background for code headers.   |
+| `--syntax-gutter`    | `var(--syntax-bg-deep)` | `var(--syntax-bg-deep)` | Background for code headers and line-number gutters. |
 | `--syntax-fg`        | `var(--syntax-uno-2)` | `var(--syntax-uno-2)` | Default text in code blocks.  |
+| `--syntax-muted`     | `var(--syntax-uno-4)` | `var(--syntax-uno-4)` | Labels, icons, and line numbers. |
 | `--syntax-comment`   | `var(--syntax-uno-5)` | `var(--syntax-uno-5)` | Comment lines.                |
 | `--syntax-keyword`   | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Language keywords.            |
 | `--syntax-string`    | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Quoted string literals.       |
-| `--syntax-selection` | `color-mix(...)`| `color-mix(...)`| Selected text inside code blocks.     |
+| `--syntax-selection` | `color-mix(...)`| `color-mix(...)`| Highlighted line background.         |
+| `--syntax-selection-border` | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Accent border for highlighted lines. |
+| `--syntax-error`     | `var(--error)`  | `var(--error)` | Syntax error token color.             |
+
+Each built-in Duotone code theme overrides the palette slots `--syntax-uno-1`, `--syntax-uno-2`, `--syntax-uno-4`, `--syntax-uno-5`, `--syntax-duo-1`, `--syntax-duo-2`, and `--syntax-duo-3`. Additional mapped tokens (`--syntax-operator`, `--syntax-punctuation`, `--syntax-regex`, `--syntax-number`, `--syntax-constant`, `--syntax-variable`, `--syntax-function`, `--syntax-type`, `--syntax-class`, `--syntax-tag`, `--syntax-attribute`, `--syntax-decorator`, `--syntax-link`, `--syntax-scrollbar-track`, `--syntax-scrollbar-thumb`) are defined in `assets/css/base/tokens.css`.
 
 ## Customization Example
 

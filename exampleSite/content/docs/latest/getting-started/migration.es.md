@@ -27,6 +27,10 @@ Renombra `assets/scss/_custom.scss` a `assets/css/custom.css` y pasa de Sass a C
 
 Se eliminaron los alias de v1.8: los nombres antiguos de [Parámetros renombrados](#parámetros-renombrados), más `imageFirstEager`, `docs.*` y `code.theme`. Ver [Configuración](/es/docs/latest/getting-started/configuration/).
 
+### Formatos de salida para IA y Markdown
+
+Para habilitar "Copiar página", "Ver como Markdown", `llms.txt` y `llms-full.txt`, añade `[outputFormats.llms]`, `[outputFormats.llmsfull]`, `[outputFormats.markdown]` y `[outputs]` en `hugo.toml`. Ver [Formatos de Salida](/es/docs/latest/getting-started/configuration/#formatos-de-salida-markdown-y-llms).
+
 ## De 1.8 a 3.0
 
 Los cambios introducidos en v2.0 siguen vigentes en v3.0.

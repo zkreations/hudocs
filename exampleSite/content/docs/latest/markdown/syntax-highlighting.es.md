@@ -55,7 +55,7 @@ También puedes resaltar un rango de líneas.
 ```json {hl_lines=["2-4"]}
 {
   "name": "hudocs",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "license": "MIT"
 }
 ```
@@ -94,9 +94,9 @@ markup:
 
 ## Copiar al portapapeles
 
-Hudocs inyecta automáticamente un botón de copiado en todos los bloques de código con resaltado de sintaxis.
+Hudocs renderiza una barra superior en los bloques de código cercados (mostrando `filename` o el lenguaje detectado) con un botón integrado para copiar al portapapeles.
 
-* El botón ofrece confirmación visual localizada (`¡Copiado!` o `¡Error al copiar!`) mediante mensajes emergentes (tooltips).
+* El botón ofrece confirmación visual localizada (`Copiado!` o `¡Error al copiar!`) mediante tooltips y una región de estado `aria-live`.
 * Al copiar desde bloques con números de línea activos, los prefijos de número (`.ln`) se retiran automáticamente, asegurando que solo se copie código limpio al portapapeles.
 
 ## Tema de código

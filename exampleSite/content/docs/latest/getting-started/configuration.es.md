@@ -41,10 +41,41 @@ enableGitInfo = true
 
 ### disableKinds
 
-Desactiva tipos de contenido que no son necesarios para un sitio de documentación. Esto evita que Hugo genere páginas de taxonomías, términos y feeds RSS.
+Desactiva tipos de contenido que no son necesarios para un sitio de documentación. En `exampleSite/hugo.toml` se desactivan taxonomías y términos manteniendo RSS activo para la sección de publicaciones:
 
 ```toml
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term"]
+```
+
+Añade `"RSS"` a la lista si no utilizas una sección de blog ni feeds RSS.
+
+## Formatos de Salida (Markdown y LLMs)
+
+Hudocs genera archivos Markdown por página (`index.md`) para las acciones del Asistente de IA ("Copiar página" y "Ver como Markdown"), además de los índices `llms.txt` y `llms-full.txt`. Decláralos en `hugo.toml`:
+
+```toml
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.llmsfull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "llms", "llmsfull"]
+  section = ["HTML", "RSS", "markdown"]
+  page = ["HTML", "markdown"]
 ```
 
 ## Internacionalización
@@ -115,6 +146,14 @@ Cuando se establece en `true`, la primera imagen de la página se carga de forma
 image_first_eager = true
 ```
 
+#### env
+
+Sobrescritura opcional del entorno evaluada por `robots.txt` junto con `hugo.IsProduction`. Cuando se establece en `"production"`, `robots.txt` permite el rastreo (`Disallow:`).
+
+```toml
+env = "production"
+```
+
 #### pagelink_auto
 
 Cuando se establece en `true`, el shortcode `pagelink` resuelve automáticamente `title`, `description` e `icon` desde la página interna de destino cuando se omiten. Establécelo en `false` para exigir etiquetas explícitas. El valor predeterminado es `true`.
@@ -135,10 +174,10 @@ brand_icon = "book-open"
 
 #### brand_logo
 
-Ruta a una imagen utilizada como logotipo. Cuando se define, reemplaza el ícono configurado mediante `brand_icon` y el título del sitio.
+Ruta a una imagen utilizada como logotipo. Cuando se define, reemplaza el ícono configurado mediante `brand_icon` y el título del sitio. Las rutas locales se resuelven primero desde `assets/` (`resources.Get`) y, si no existen allí, mediante `relURL` (p. ej. `static/`). Las URLs externas `http(s)` se usan tal cual.
 
 ```toml
-brand_logo = "images/logo.svg"
+brand_logo = "logo.svg"
 ```
 
 ### Documentación
@@ -207,6 +246,22 @@ Controla el botón de acción con Asistente de IA en el encabezado de los artíc
 docs_ai = true
 ```
 
+#### docs_copy_markdown
+
+Controla la acción "Copiar página" (Markdown) dentro del menú desplegable del Asistente de IA. El valor predeterminado es `true`.
+
+```toml
+docs_copy_markdown = true
+```
+
+#### docs_view_markdown
+
+Controla la acción "Ver como Markdown" dentro del menú desplegable del Asistente de IA. El valor predeterminado es `true`.
+
+```toml
+docs_view_markdown = true
+```
+
 #### docs_chatgpt
 
 Controla la acción "Abrir en ChatGPT" dentro del menú desplegable del Asistente de IA. El valor predeterminado es `true`.
@@ -221,6 +276,14 @@ Controla la acción "Abrir en Claude" dentro del menú desplegable del Asistente
 
 ```toml
 docs_claude = true
+```
+
+#### docs_mcp_url
+
+URL opcional de un servidor externo Model Context Protocol (MCP) para tu documentación. Cuando se define, añade la acción "Copiar URL MCP" al menú desplegable del Asistente de IA.
+
+```toml
+docs_mcp_url = "https://docs.example.com/mcp"
 ```
 
 ### Bloques de Código

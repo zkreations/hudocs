@@ -27,6 +27,10 @@ Rename `assets/scss/_custom.scss` to `assets/css/custom.css` and convert Sass to
 
 Legacy v1.8 aliases were removed: the old names in [Renamed Parameters](#renamed-parameters), plus `imageFirstEager`, `docs.*`, and `code.theme`. See [Configuration](/docs/latest/getting-started/configuration/).
 
+### Output Formats for AI & Markdown
+
+To enable "Copy page", "View as Markdown", `llms.txt`, and `llms-full.txt`, add `[outputFormats.llms]`, `[outputFormats.llmsfull]`, `[outputFormats.markdown]`, and `[outputs]` to `hugo.toml`. See [Output Formats](/docs/latest/getting-started/configuration/#output-formats-markdown--llms).
+
 ## From 1.8 to 3.0
 
 Changes introduced in v2.0 still apply in v3.0.

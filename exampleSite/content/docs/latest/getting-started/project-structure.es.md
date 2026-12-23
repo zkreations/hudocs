@@ -29,7 +29,7 @@ content/
 │   └── 1.0/
 │       ├── _index.md
 │       └── ...
-├── blog/
+├── posts/
 └── pages/
 ```
 
@@ -76,7 +76,7 @@ title: Instalación
 icon: download
 weight: 1
 badge: true
-badge_text: "v2.0"
+badge_text: "v3.0"
 ---
 
 Contenido de la página...
@@ -104,7 +104,7 @@ Hugo vincula automáticamente los archivos de una misma página.
 | `badge`       | {{< type boolean >}}    | Muestra la insignia.                                        |
 | `badge_text`  | {{< type string >}}     | Texto de la insignia.                                       |
 | `badge_url`   | {{< type string >}}     | URL de destino de la insignia.                              |
-| `hidden`      | {{< type boolean >}}    | Oculta la página del menú.                                  |
+| `hidden`      | {{< type boolean >}}    | Excluye la página del árbol lateral, paginación, índice de búsqueda, listado de posts, `llms.txt` y `llms-full.txt`. |
 | `toc`         | {{< type boolean >}}    | Desactiva la Tabla de Contenidos si es `false`.             |
 | `layout`      | {{< type string >}}     | Plantilla personalizada (ej. `"redirect"`, `"blank"`).       |
 | `redirect`    | {{< type string >}}     | Ruta de destino para `layout: redirect`.                    |

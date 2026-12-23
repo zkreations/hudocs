@@ -55,7 +55,7 @@ You can also highlight a range of lines.
 ```json {hl_lines=["2-4"]}
 {
   "name": "hudocs",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "license": "MIT"
 }
 ```

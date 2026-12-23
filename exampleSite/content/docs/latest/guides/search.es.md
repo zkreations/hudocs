@@ -7,11 +7,11 @@ Hudocs incluye un motor de búsqueda del lado del cliente basado en [FlexSearch]
 
 ## Funcionamiento
 
-1. **Generación del índice:** durante `hugo build`, Hugo genera un archivo JSON minificado con el índice de búsqueda para cada idioma y versión de documentación configurada bajo `json/<idioma>.<sección>.<versión>.index.json` (o `json/<idioma>.<sección>.index.json` en modo monoversión).
+1. **Generación del índice:** durante `hugo build`, Hugo genera un archivo JSON minificado con huella (`hash`) para cada idioma y versión configurada bajo `json/<idioma>.<sección>.<versión>.index.<hash>.json` (o `json/<idioma>.<sección>.index.<hash>.json` en modo monoversión).
 
-2. **Carga bajo demanda:** el índice se descarga cuando el usuario abre el modal de búsqueda, por lo que no se carga durante la carga inicial del sitio.
+2. **Carga bajo demanda:** el índice y los scripts de búsqueda no forman parte de la carga inicial. Se precargan al pasar el cursor o enfocar el botón de búsqueda (o al enfocar el diálogo) y se cargan al abrir el modal.
 
-3. **Búsqueda en memoria:** FlexSearch carga el índice en la memoria del navegador y lo utiliza para consultar títulos, resúmenes, secciones padre y URLs.
+3. **Búsqueda en memoria:** FlexSearch carga el índice en la memoria del navegador y busca en títulos, secciones padre, resúmenes y texto limpio del cuerpo.
 
 ## Uso del buscador
 

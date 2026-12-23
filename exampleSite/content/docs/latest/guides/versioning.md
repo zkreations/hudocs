@@ -32,13 +32,15 @@ The version selector in the header displays the identifier of the current versio
 
 ### Automatic Version Detection
 
-If you do not define the `docs_versions` parameter, Hudocs automatically detects versions from the subsections under `content/docs/`:
+If you do not define `docs_versions`, Hudocs automatically detects versions from the subsections under `content/docs/` in reverse section order (`collections.Reverse`) and displays each version's resolved title (`title` front matter or folder name):
 
 ```html
-<a href="/docs/latest/">latest</a>
+<a href="/docs/latest/">Latest</a>
 <a href="/docs/1.8/">1.8</a>
 <a href="/docs/1.0/">1.0</a>
 ```
+
+Set `docs_versions = false` to disable versioning and run in single-version mode.
 
 ### Explicit Version List
 

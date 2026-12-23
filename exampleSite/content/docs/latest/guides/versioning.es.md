@@ -32,13 +32,15 @@ El selector de versiones en el encabezado muestra el identificador de la versió
 
 ### Detección Automática de Versiones
 
-Si no defines el parámetro `docs_versions`, Hudocs obtiene automáticamente las versiones a partir de las subsecciones dentro de `content/docs/`:
+Si no defines `docs_versions`, Hudocs obtiene automáticamente las versiones a partir de las subsecciones dentro de `content/docs/` en orden inverso (`collections.Reverse`) y muestra el título resuelto de cada versión (`title` del front matter o nombre de la carpeta):
 
 ```html
-<a href="/docs/latest/">latest</a>
+<a href="/docs/latest/">Latest</a>
 <a href="/docs/1.8/">1.8</a>
 <a href="/docs/1.0/">1.0</a>
 ```
+
+Establece `docs_versions = false` para desactivar el versionado y usar el modo monoversión.
 
 ### Lista Explícita de Versiones
 

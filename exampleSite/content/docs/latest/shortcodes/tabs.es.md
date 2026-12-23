@@ -45,16 +45,19 @@ Bienvenido a la instalación en Windows
 | :-------- | :------: | :------------------ | :-------: | :------------------------------------------------------- |
 | `class`   |   `0`    | {{< type string >}} |    No     | Clase CSS adicional para el contenedor.                  |
 | `id`      |    —     | {{< type string >}} |    No     | Identificador de grupo personalizado para los controles. |
+| `sync`    |    —     | {{< type string >}} |    No     | Clave de sincronización persistida en `localStorage` entre grupos de pestañas. |
 
 ### tab
 
 | Parámetro | Posición | Tipo                | Requerido | Descripción                                              |
 | :-------- | :------: | :------------------ | :-------: | :------------------------------------------------------- |
 | `title`   |    `0`   | {{< type string >}} |     No    | Texto de la pestaña. Por defecto: `Tab 1`, `Tab 2`, etc. |
+| `icon`    |    —     | {{< type string >}} |     No    | Nombre de un ícono de [Meteor Icons](https://meteoricons.com/). |
+| `key`     |    —     | {{< type string >}} |     No    | Clave explícita para `sync`. Por defecto: `title` en minúsculas. |
 
 ## Bloques de código
 
-Si el contenido de una pestaña incluye unicamente un bloque de código, las pestañas se renderizan combinadas con el bloque de código.
+Si el contenido de una pestaña incluye únicamente un bloque de código, las pestañas se renderizan combinadas con el bloque de código.
 
 ````markdown
 {{</* tabs */>}}
@@ -85,6 +88,25 @@ yarn add @example/sdk
 ```
 {{< /tab >}}
 {{< /tabs >}}
+
+## Pestañas sincronizadas y anidadas
+
+Añade `sync="<grupo>"` a varios bloques `tabs` para sincronizar la selección entre ellos y persistirla en `localStorage`. También es posible anidar otro shortcode `tabs` dentro de un `tab`:
+
+````markdown
+{{</* tabs sync="pkg" */>}}
+{{</* tab title="npm" key="npm" icon="terminal" */>}}
+```bash
+npm install example
+```
+{{</* /tab */>}}
+{{</* tab title="pnpm" key="pnpm" icon="terminal" */>}}
+```bash
+pnpm add example
+```
+{{</* /tab */>}}
+{{</* /tabs */>}}
+````
 
 ## Restricción de tab
 

@@ -27,19 +27,24 @@ Este es un aviso de **información**.
 | :-------- | :------: | :------------------ | :-------: | :-------------------------------------------------------------- |
 | `type`    |    `0`   | {{< type string >}} |     No    | Tipo de aviso. Se utiliza para generar la clase `alert-{type}`. |
 | `icon`    |    `1`   | {{< type string >}} |     No    | Nombre de un ícono de [Meteor Icons](https://meteoricons.com/). |
+| `title`   |    —     | {{< type string >}} |     No    | Título opcional mostrado sobre el contenido del aviso.          |
 
-Ambos parámetros pueden especificarse mediante parámetros nombrados o posicionales.
+`type` e `icon` pueden especificarse mediante parámetros nombrados o posicionales; `title` se indica como parámetro nombrado.
 
 ## Tipos de aviso
 
 Hudocs no limita los valores de `type`. Los siguientes valores tienen estilos definidos por el tema:
 
-| Tipo      | Uso                                           |
-| :-------- | :-------------------------------------------- |
-| `info`    | Información y notas complementarias.          |
-| `success` | Confirmaciones o resultados satisfactorios.   |
-| `warning` | Advertencias y posibles inconvenientes.       |
-| `danger`  | Riesgos o acciones destructivas.              |
+| Tipo        | Uso                                                   |
+| :---------- | :---------------------------------------------------- |
+| `info`      | Información y notas complementarias.                  |
+| `note`      | Notas generales (misma paleta que `info`).            |
+| `success`   | Confirmaciones o resultados satisfactorios.           |
+| `tip`       | Recomendaciones útiles (misma paleta que `success`).  |
+| `important` | Información clave que requiere atención.              |
+| `warning`   | Advertencias y posibles inconvenientes.               |
+| `danger`    | Riesgos o acciones destructivas.                      |
+| `caution`   | Avisos críticos (misma paleta que `danger`).          |
 
 Si no se especifica `type`, el aviso utiliza la apariencia neutra del tema:
 
@@ -80,6 +85,18 @@ Verifica los requisitos antes de continuar.
 {{< /hint >}}
 
 Si no se especifica `icon`, el aviso se muestra sin ícono.
+
+## Alertas en Markdown
+
+Hudocs también admite alertas de estilo GitHub mediante `render-blockquote.html`. Los tipos soportados son `NOTE`, `TIP`, `IMPORTANT`, `WARNING` y `CAUTION`, renderizados con íconos predeterminados y títulos localizados:
+
+```markdown
+> [!TIP]
+> Consejo útil renderizado con el estilo `success`/`tip`.
+```
+
+> [!TIP]
+> Consejo útil renderizado con el estilo `success`/`tip`.
 
 ## Accesibilidad
 

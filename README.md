@@ -25,9 +25,9 @@
 - **Client-side search:** Local search modal powered by [FlexSearch](https://github.com/nextapps-de/flexsearch), with isolated index files per language and version generated at build time.
 - **Performance and security:** Optimized for [Core Web Vitals](https://pagespeed.web.dev/report?url=https://hudocs.com) with an A+ rating on [Mozilla Observatory](https://observatory.mozilla.org/analyze/hudocs.com).
 - **Multilingual support (i18n):** Multi-language support linked through Hugo's i18n conventions.
-- **Authoring features:** Dark/light scheme switcher, customizable code blocks with six built-in Duotone themes, tabs, steps, hints/alerts, annotated code snippets, data type badges, and vendored [Meteor Icons](https://meteoricons.com/) v5 integration.
+- **Authoring features:** Dark/light scheme switcher, customizable code blocks with six built-in Duotone themes, tabs (with sync and nesting), steps, hints/alerts (and GitHub-style Markdown alerts), annotated code snippets, data type badges, collapsible details, file trees, copyable AI prompts, and vendored [Meteor Icons](https://meteoricons.com/) v5 integration.
 - **Blog support:** Optional posts section with pagination, post cards, date formatting, and RSS feed.
-- **AI assistant:** Configurable dropdown in article headers with direct actions for ChatGPT and Claude, prefilled with page context.
+- **AI assistant:** Configurable dropdown in article headers with Copy page (Markdown), View as Markdown, ChatGPT, Claude, and optional MCP server actions, plus `llms.txt` and `llms-full.txt` outputs.
 
 ## Documentation
 

@@ -45,12 +45,15 @@ Welcome to the Windows installation
 | :-------- | :------: | :------------------ | :------: | :----------------------------------------------- |
 | `class`   |   `0`    | {{< type string >}} |    No    | Additional CSS class for the container.          |
 | `id`      |    —     | {{< type string >}} |    No    | Custom group identifier for the radio controls.  |
+| `sync`    |    —     | {{< type string >}} |    No    | Synchronization group key persisted in `localStorage` across tab groups on the site. |
 
 ### tab
 
 | Parameter | Position | Type                | Required | Description                                                   |
 | :-------- | :------: | :------------------ | :------: | :------------------------------------------------------------ |
 | `title`   |    `0`   | {{< type string >}} |    No    | Tab label. Defaults to `Tab 1`, `Tab 2`, etc.                 |
+| `icon`    |    —     | {{< type string >}} |    No    | Name of a [Meteor Icons](https://meteoricons.com/) icon.      |
+| `key`     |    —     | {{< type string >}} |    No    | Explicit match key for `sync`. Defaults to the lowercase `title`. |
 
 ## Code blocks
 
@@ -85,6 +88,25 @@ yarn add @example/sdk
 ````
 {{< /tab >}}
 {{< /tabs >}}
+
+## Synced and nested tabs
+
+Add `sync="<group>"` to multiple `tabs` blocks so selecting a tab updates every matching group and persists the choice in `localStorage`. Each group can also nest another `tabs` shortcode inside a `tab`:
+
+````markdown
+{{</* tabs sync="pkg" */>}}
+{{</* tab title="npm" key="npm" icon="terminal" */>}}
+```bash
+npm install example
+```
+{{</* /tab */>}}
+{{</* tab title="pnpm" key="pnpm" icon="terminal" */>}}
+```bash
+pnpm add example
+```
+{{</* /tab */>}}
+{{</* /tabs */>}}
+````
 
 ## tab restriction
 
