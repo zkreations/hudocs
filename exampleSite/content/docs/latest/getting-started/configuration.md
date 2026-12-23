@@ -207,6 +207,22 @@ Controls the AI Assistant action button in the header of documentation articles.
 docs_ai = true
 ```
 
+#### docs_copy_markdown
+
+Controls the "Copy page" Markdown action inside the AI Assistant dropdown. The default value is `true`.
+
+```toml
+docs_copy_markdown = true
+```
+
+#### docs_view_markdown
+
+Controls the "View as Markdown" action inside the AI Assistant dropdown. The default value is `true`.
+
+```toml
+docs_view_markdown = true
+```
+
 #### docs_chatgpt
 
 Controls the "Open in ChatGPT" action inside the AI Assistant dropdown. The default value is `true`.
@@ -221,6 +237,14 @@ Controls the "Open in Claude" action inside the AI Assistant dropdown. The defau
 
 ```toml
 docs_claude = true
+```
+
+#### docs_mcp_url
+
+Optional URL of an external Model Context Protocol (MCP) server for your documentation. When set, adds a "Copy MCP URL" action to the AI Assistant dropdown.
+
+```toml
+docs_mcp_url = "https://docs.example.com/mcp"
 ```
 
 ### Code Blocks

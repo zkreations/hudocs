@@ -94,9 +94,9 @@ markup:
 
 ## Copy to clipboard
 
-Hudocs automatically injects a copy-to-clipboard button into all syntax-highlighted code blocks.
+Hudocs renders a header bar on fenced code blocks (showing `filename` or the detected language) with an integrated copy-to-clipboard button.
 
-* The button provides localized feedback (`Copied!` or `Error`) through tooltips.
+* The button provides localized feedback (`Copied!` or `Error`) through tooltips and an `aria-live` status region.
 * When copying from blocks with line numbers enabled, line number prefixes (`.ln`) are automatically stripped, ensuring only clean code is copied.
 
 ## Code theme

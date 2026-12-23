@@ -76,11 +76,14 @@ content/
 | `{{< steps >}}` | Renders ordered lists as numbered step-by-step guides |
 | `{{< tabs >}}` / `{{< tab >}}` | Tabbed content with automatic merging of consecutive syntax tabs |
 | `{{< annotated >}}` | Pairs code, tabs, or tables with explanatory notes |
-| `{{< types >}}` | Formats data types, expressions, and parameter structures with badge styles |
+| `{{< type >}}` | Formats data types, expressions, and parameter structures with badge styles |
 | `{{< hint >}}` | Hint or alert block (`info`, `warning`, `danger`, `success`) |
 | `{{< button >}}` | Button with primary/secondary variants and language-aware link resolution |
 | `{{< pagelink >}}` | Styled link card with title and description |
 | `{{< columns >}}` | Multi-column layout |
+| `{{< details >}}` | Native collapsible disclosure block with Markdown support |
+| `{{< prompt >}}` | Copyable AI prompt card with optional ChatGPT and Claude actions |
+| `{{< filetree >}}` | Collapsible directory tree generated from a Markdown list |
 
 ## Requirements
 

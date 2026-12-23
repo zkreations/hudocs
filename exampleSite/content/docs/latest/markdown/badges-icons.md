@@ -88,6 +88,6 @@ You can use Meteor Icons in custom templates or shortcodes through the `svg` par
 {{ partial "svg" (dict "icon" "sparkles" "class" "text-primary") }}
 ```
 
-### Resource Caching
+### Vendored Icon Set
 
-Icons are fetched using Hugo's `resources.GetRemote` and stored in the local resource cache. This allows fetched resources to be reused during the build process without downloading them again while they remain available in the cache.
+Icons are resolved locally from the vendored `assets/vendor/meteor-icons.json` file (525 icons) and cached per build via `partialCached`, requiring no external network requests at build time.
