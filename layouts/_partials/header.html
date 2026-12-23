@@ -37,7 +37,7 @@
       {{- if and $docsContext.isDoc $docsContext.versionPage -}}
         <button class="search-toggle has-icon" data-outside="search-box" aria-label='{{ i18n "search" }}' aria-haspopup="dialog" aria-expanded="false" aria-controls="search-box">
           {{ partial "svg" (dict "icon" "search") }}
-          <span class="search-info">{{- i18n "search_in_doc" -}} <kbd>Ctrl K</kbd></span>
+          <span class="search-info">{{- i18n "search_in_doc" -}} <kbd>Ctrl K</kbd> <kbd>/</kbd></span>
         </button>
       {{- end -}}
 
