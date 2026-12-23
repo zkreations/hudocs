@@ -48,7 +48,7 @@ The result is:
 | Alpha | Beta   | 1,000  |
 | Gamma | Delta  | 25,000 |
 
-## Removal of the `table` Shortcode
+## Removal of the table Shortcode
 
 In Hudocs 1.x, tables had to be wrapped in the `table` shortcode. In Hudocs 2.0, the `table` shortcode was removed.
 
