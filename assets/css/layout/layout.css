@@ -151,6 +151,12 @@
       "doc";
     grid-template-columns: 100%;
 
+    &:not(.has-toc) {
+      .toc {
+        display: none;
+      }
+    }
+
     @media (min-width: 992px) {
       grid-template-areas: "doc toc";
       grid-template-columns: minmax(0, 1fr) 20%;
@@ -158,20 +164,12 @@
       &:not(.has-toc) {
         grid-template-areas: "doc";
         grid-template-columns: 100%;
-
-        .toc {
-          display: none;
-        }
       }
     }
 
     @media (max-width: 991px) {
       &:not(.has-toc) {
         grid-template-areas: "doc";
-
-        .toc {
-          display: none;
-        }
       }
     }
   }
@@ -221,6 +219,11 @@
     a {
       padding: 0.75rem 1rem;
       display: flex;
+    }
+
+    > li:not(:has(> a)) {
+      padding: 0.75rem 1rem;
+      color: var(--on-surface-muted);
     }
 
     > * + * {
