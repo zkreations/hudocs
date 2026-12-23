@@ -1,4 +1,5 @@
 import './components/copy-clipboard'
+import './components/copy-markdown'
 import './components/outside'
 import './components/scheme'
 import './components/search-loader'

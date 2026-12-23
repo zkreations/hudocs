@@ -22,8 +22,16 @@ summaryLength = 20
   isPlainText = true
   notAlternative = true
 
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
   home = ["HTML", "RSS", "llms", "llmsfull"]
+  section = ["HTML", "RSS", "markdown"]
+  page = ["HTML", "markdown"]
 
 [languages]
   [languages.en]
@@ -96,6 +104,8 @@ summaryLength = 20
 
   # AI Assistant Actions. Default: true
   # docs_ai = false
+  # docs_copy_markdown = false
+  # docs_view_markdown = false
   # docs_chatgpt = false
   # docs_claude = false
 

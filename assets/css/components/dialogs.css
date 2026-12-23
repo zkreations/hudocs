@@ -58,6 +58,108 @@
     }
   }
 
+  .dropdown-rich {
+    padding: 0.5rem;
+    min-width: 17.5rem;
+    max-width: min(20rem, calc(100vw - 2rem));
+    max-height: none;
+  }
+
+  .list-rich {
+    white-space: normal;
+    gap: 0.125rem;
+  }
+
+  .list-divider {
+    border-block-start-color: var(--outline);
+    margin-block: 0.375rem;
+    margin-inline: 0.5rem;
+  }
+
+  .list-item-rich {
+    display: flex;
+    align-items: flex-start;
+    column-gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.375rem;
+    text-align: start;
+    transition: background-color 0.2s, color 0.2s;
+
+    .menu-arrow {
+      color: var(--on-surface-muted);
+      flex: none;
+      margin-block-start: 0.125rem;
+      transition: color 0.2s;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--surface-container);
+
+      .list-item-title,
+      .menu-arrow {
+        color: var(--primary);
+      }
+
+      .list-item-meta {
+        color: var(--on-surface-variant);
+      }
+    }
+
+    &[data-state="copied"] {
+      .list-item-icon,
+      .list-item-title {
+        color: var(--success);
+      }
+
+      .i-copy {
+        display: none;
+      }
+    }
+
+    &[data-state="error"] {
+      .list-item-icon,
+      .list-item-title {
+        color: var(--error);
+      }
+    }
+
+    &:not([data-state="copied"]) .i-check {
+      display: none;
+    }
+  }
+
+  .list-item-icon {
+    color: var(--on-surface-muted);
+    flex: none;
+    margin-block-start: 0.125rem;
+    transition: color 0.2s;
+  }
+
+  .list-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .list-item-title {
+    color: var(--on-surface);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: color 0.2s;
+  }
+
+  .list-item-meta {
+    color: var(--on-surface-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
   .search {
     --search-padding: 1.25rem;
     position: fixed;

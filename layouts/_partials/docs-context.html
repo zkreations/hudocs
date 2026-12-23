@@ -50,9 +50,11 @@
 {{- $badgeText := site.Params.docs_badge_text | default (i18n "new") -}}
 {{- $badgeURL := site.Params.docs_badge_url | default "" -}}
 
+{{- $copyMarkdown := ne site.Params.docs_copy_markdown false -}}
+{{- $viewMarkdown := ne site.Params.docs_view_markdown false -}}
 {{- $chatGPT := ne site.Params.docs_chatgpt false -}}
 {{- $claude := ne site.Params.docs_claude false -}}
-{{- $ai := and $isDoc (ne site.Params.docs_ai false) (or $chatGPT $claude) -}}
+{{- $ai := and $isDoc (ne site.Params.docs_ai false) (or $copyMarkdown $viewMarkdown $chatGPT $claude) -}}
 
 {{- return (dict
   "isDoc" $isDoc
@@ -70,6 +72,8 @@
   "badgeText" $badgeText
   "badgeURL" $badgeURL
   "showAI" $ai
+  "copyMarkdown" $copyMarkdown
+  "viewMarkdown" $viewMarkdown
   "showChatGPT" $chatGPT
   "showClaude" $claude
 ) -}}

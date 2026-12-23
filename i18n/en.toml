@@ -112,8 +112,26 @@ other = "Ask AI"
 [open_in_chatgpt]
 other = "Open in ChatGPT"
 
+[open_in_chatgpt_description]
+other = "Ask ChatGPT about this page"
+
 [open_in_claude]
 other = "Open in Claude"
+
+[open_in_claude_description]
+other = "Ask Claude about this page"
+
+[copy_page]
+other = "Copy page"
+
+[copy_page_description]
+other = "Copy this page as Markdown for LLMs"
+
+[view_as_markdown]
+other = "View as Markdown"
+
+[view_as_markdown_description]
+other = "View this page as plain Markdown"
 
 [ask_ai_prompt]
 other = "Read the following link and answer my questions: %s"
