@@ -1,7 +1,7 @@
+import { setCopyFeedback } from './copy-feedback'
+
 const cache = new Map()
 const resolved = new Map()
-const timers = new WeakMap()
-let lastMessage = ''
 
 function fetchMarkdown (url) {
   if (!cache.has(url)) {
@@ -25,29 +25,12 @@ function fetchMarkdown (url) {
 }
 
 function report (button, ok) {
-  const title = button.querySelector('.list-item-title')
-  const status = button.closest('.dropdown')?.querySelector('[data-copy-status]')
-  const defaultLabel = button.dataset.copyLabel || ''
-  let message = ok ? (button.dataset.copiedLabel || 'Copied!') : (button.dataset.errorLabel || 'Failed to copy!')
-
-  clearTimeout(timers.get(button))
-  button.dataset.state = ok ? 'copied' : 'error'
-  if (title) title.textContent = message
-
-  if (status) {
-    if (message === lastMessage) message += '\u00A0'
-    lastMessage = message
-    status.textContent = ''
-    requestAnimationFrame(() => {
-      status.textContent = message
-    })
-  }
-
-  timers.set(button, setTimeout(() => {
-    delete button.dataset.state
-    if (title && defaultLabel) title.textContent = defaultLabel
-    if (status) status.textContent = ''
-  }, 2000))
+  setCopyFeedback(button, button.closest('.dropdown')?.querySelector('[data-copy-status]'), ok, {
+    copiedLabel: button.dataset.copiedLabel || 'Copied!',
+    errorLabel: button.dataset.errorLabel || 'Failed to copy!',
+    titleEl: button.querySelector('.list-item-title'),
+    defaultTitle: button.dataset.copyLabel || ''
+  })
 }
 
 async function copyMarkdown (button) {
