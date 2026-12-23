@@ -1,5 +1,5 @@
 {{- $class := .Get "class" | default (.Get 0) -}}
-{{- $parts := partial "split-content" .Inner -}}
+{{- $parts := partial "split-content" (dict "content" .Inner "max" 2) -}}
 <div class="annotated{{ with $class }} {{ . }}{{ end }}">
   {{- if ge (len $parts) 2 -}}
     {{- $.Page.RenderString (index $parts 0 | strings.TrimSpace) -}}

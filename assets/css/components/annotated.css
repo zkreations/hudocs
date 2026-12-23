@@ -1,5 +1,6 @@
 @layer components {
   .annotated-note {
+    --steps-bg: var(--surface-container);
     padding: 1.25rem 1.5rem;
     background-color: var(--surface-container);
     margin-block: var(--space-block);
@@ -28,6 +29,15 @@
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
       margin-block-end: 0;
+    }
+
+    > .code-block > .highlight {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+
+      .lntd:first-child {
+        border-bottom-left-radius: 0;
+      }
     }
 
     > .annotated-note {

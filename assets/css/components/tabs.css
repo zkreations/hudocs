@@ -22,6 +22,9 @@
     .tab-label {
       order: 0;
       z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       margin-block-end: -1px;
       border-block-end: 2px solid transparent;
       padding: 0.625rem 1.25rem;
@@ -30,9 +33,14 @@
       user-select: none;
       font-size: 0.875rem;
       font-weight: 500;
+      line-height: 1.5;
       transition:
         color 0.2s,
         border-color 0.2s;
+
+      svg {
+        flex: none;
+      }
 
       &:hover {
         color: var(--on-surface);
@@ -53,7 +61,7 @@
       order: 9999;
       display: none;
       width: 100%;
-      padding: 1.5rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
       border-block-start: 1px solid var(--outline);
 
       > :first-child {
@@ -69,8 +77,9 @@
       display: block;
     }
 
-    &:has(> .tab-content > .highlight:only-child) {
+    &:has(> .tab-content > .code-block:only-child):not(:has(> .tab-content > :not(.code-block), > .tab-content > .code-block:not(:only-child))) {
       border: 0;
+      padding-inline-end: 2.75rem;
       background-color: var(--syntax-bg-deep);
 
       .tab-label {
@@ -95,10 +104,33 @@
       .tab-content {
         padding: 0;
         border-block-start: 0;
+        width: calc(100% + 2.75rem);
+        margin-inline-end: -2.75rem;
 
+        .code-block {
+          position: static;
+        }
+
+        .code-block,
         .highlight {
           border-top-left-radius: 0;
           border-top-right-radius: 0;
+        }
+
+        .code-header {
+          position: absolute;
+          inset-block-start: 0;
+          inset-inline-end: 0;
+          z-index: 2;
+          block-size: calc(1.25rem + 0.875rem * 1.5);
+          gap: 0;
+          padding: 0 0.5rem;
+          background-color: transparent;
+          border-block-end: 0;
+        }
+
+        .code-label {
+          display: none;
         }
       }
     }

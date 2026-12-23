@@ -1,8 +1,42 @@
 {{- $raw := . -}}
+{{- $max := 0 -}}
 {{- if reflect.IsMap . -}}
   {{- $raw = .content -}}
+  {{- $max = .max | default 0 -}}
 {{- end -}}
-{{- $inner := replaceRE `(?m)^\s*---\s*$` "§SPLIT§" $raw -}}
-{{- $inner = replaceRE `(?m)^\s*<!--\s*split\s*-->\s*$` "§SPLIT§" $inner -}}
-{{- return (split $inner "§SPLIT§") -}}
+{{- $raw = replace $raw "\r\n" "\n" -}}
+{{- $lines := split $raw "\n" -}}
+{{- $parts := slice -}}
+{{- $current := slice -}}
+{{- $inFence := false -}}
+{{- $fenceChar := "" -}}
+{{- $fenceLen := 0 -}}
 
+{{- range $lines -}}
+  {{- $line := . -}}
+  {{- $trimmed := strings.TrimLeft " \t" $line -}}
+  {{- if $inFence -}}
+    {{- $closePattern := printf "^%s{%d,}\\s*$" $fenceChar $fenceLen -}}
+    {{- if findRE $closePattern $trimmed -}}
+      {{- $inFence = false -}}
+      {{- $fenceChar = "" -}}
+      {{- $fenceLen = 0 -}}
+    {{- end -}}
+    {{- $current = $current | append $line -}}
+  {{- else if or (hasPrefix $trimmed "```") (hasPrefix $trimmed "~~~") -}}
+    {{- $char := substr $trimmed 0 1 -}}
+    {{- $marker := index (findRE (printf "^%s+" $char) $trimmed) 0 -}}
+    {{- $inFence = true -}}
+    {{- $fenceChar = $char -}}
+    {{- $fenceLen = len $marker -}}
+    {{- $current = $current | append $line -}}
+  {{- else if and (or (eq $max 0) (lt (len $parts) (sub $max 1))) (findRE `^\s*(?:---|<!--\s*split\s*-->)\s*$` $line) -}}
+    {{- $parts = $parts | append (delimit $current "\n") -}}
+    {{- $current = slice -}}
+  {{- else -}}
+    {{- $current = $current | append $line -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $parts = $parts | append (delimit $current "\n") -}}
+{{- return $parts -}}

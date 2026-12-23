@@ -1,4 +1,5 @@
 {{- $class := .Get "class" | default (.Get 0) -}}
-<div class="tabs{{ with $class }} {{ . }}{{ end }}">
+{{- $sync := .Get "sync" -}}
+<div class="tabs{{ with $class }} {{ . }}{{ end }}"{{ with $sync }} data-tab-sync="{{ . }}"{{ end }}>
   {{- .Inner -}}
 </div>
