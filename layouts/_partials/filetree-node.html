@@ -17,30 +17,22 @@
           {{- end -}}
         {{- end -}}
         {{- if $item.isDir -}}
-          <li class="filetree-item">
-            <details class="filetree-folder"{{ if not $item.closed }} open{{ end }}>
-              <summary class="filetree-row{{ if $item.highlight }} is-highlight{{ end }}">
-                {{- partial "svg" (dict "icon" "chevron-right" "class" "filetree-chevron i-sm") -}}
-                {{- partial "svg" (dict "icon" "folder" "class" "filetree-icon i-sm") -}}
-                <span class="filetree-name">{{ $item.name }}</span>
-                {{- with $item.comment -}}
-                  <span class="filetree-comment">{{ . }}</span>
-                {{- end -}}
-              </summary>
-              {{- if $hasChildren -}}
-                {{- partial "filetree-node" (dict "items" $items "start" $nextIdx "depth" (add $depth 1)) -}}
-              {{- end -}}
-            </details>
-          </li>
+          <li class="filetree-item"><details class="filetree-folder"{{ if not $item.closed }} open{{ end }}><summary class="filetree-row{{ if $item.highlight }} is-highlight{{ end }}">
+            {{- partial "svg" (dict "icon" "chevron-right" "class" "filetree-chevron i-sm") -}}
+            {{- partial "svg" (dict "icon" "folder" "class" "filetree-icon i-sm") -}}
+            <span class="filetree-name">{{ $item.name }}</span>
+            {{- with $item.comment -}}<span class="filetree-comment">{{ . }}</span>{{- end -}}
+          </summary>
+            {{- if $hasChildren -}}
+              {{- partial "filetree-node" (dict "items" $items "start" $nextIdx "depth" (add $depth 1)) -}}
+            {{- end -}}
+          </details></li>
         {{- else -}}
-          <li class="filetree-item filetree-file">
-            <div class="filetree-row{{ if $item.highlight }} is-highlight{{ end }}">
-              {{- partial "svg" (dict "icon" "file" "class" "filetree-icon i-sm") -}}
-              <span class="filetree-name">{{ $item.name }}</span>
-              {{- with $item.comment -}}
-                <span class="filetree-comment">{{ . }}</span>
-              {{- end -}}
-            </div>
+          <li class="filetree-item filetree-file"><div class="filetree-row{{ if $item.highlight }} is-highlight{{ end }}">
+            {{- partial "svg" (dict "icon" "file" "class" "filetree-icon i-sm") -}}
+            <span class="filetree-name">{{ $item.name }}</span>
+            {{- with $item.comment -}}<span class="filetree-comment">{{ . }}</span>{{- end -}}
+          </div>
             {{- if $hasChildren -}}
               {{- partial "filetree-node" (dict "items" $items "start" $nextIdx "depth" (add $depth 1)) -}}
             {{- end -}}
@@ -49,4 +41,4 @@
       {{- end -}}
     {{- end -}}
   {{- end -}}
-</ul>
+</ul>{{- "" -}}
