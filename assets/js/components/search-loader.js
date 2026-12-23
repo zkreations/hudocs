@@ -16,16 +16,17 @@ function initSearchLoader () {
     return
   }
 
-  const { flexsearchUrl, searchUrl, indexUrl } = config || {}
+  const { flexsearchUrl, flexsearchIntegrity, searchUrl, searchIntegrity, indexUrl } = config || {}
   if (!searchUrl) return
 
   let isLoading = false
   let isLoaded = false
 
-  function loadScript (src) {
+  function loadScript (src, integrity) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script')
       script.src = src
+      if (integrity) script.integrity = integrity
       script.async = false
       script.onload = resolve
       script.onerror = reject
@@ -57,9 +58,9 @@ function initSearchLoader () {
       preloadIndex()
       const tasks = []
       if (flexsearchUrl && !window.FlexSearch) {
-        tasks.push(loadScript(flexsearchUrl))
+        tasks.push(loadScript(flexsearchUrl, flexsearchIntegrity))
       }
-      tasks.push(loadScript(searchUrl))
+      tasks.push(loadScript(searchUrl, searchIntegrity))
       await Promise.all(tasks)
       isLoaded = true
     } catch (err) {

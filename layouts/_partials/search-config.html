@@ -9,6 +9,10 @@
 {{- end -}}
 {{- $index := resources.Get "json/index.json" | resources.ExecuteAsTemplate $file $docsContext.versionPage | resources.Minify | resources.Fingerprint -}}
 {{- $flexSearch := resources.Get "vendor/flexsearch.bundle.min.js" | resources.Fingerprint -}}
-{{- $searchJS := resources.Get "js/search.js" | js.Build (dict "targetPath" "js/search.js") | resources.Minify | resources.Fingerprint -}}
-<script id="search-config" type="application/json">{{ dict "indexUrl" $index.RelPermalink "flexsearchUrl" $flexSearch.RelPermalink "searchUrl" $searchJS.RelPermalink "i18n" (dict "noResults" (i18n "no_results") "searchError" (i18n "search_error")) | jsonify | safeJS }}</script>
+{{- $searchJS := resources.Get "js/search.js" | js.Build (dict "targetPath" "js/search.js") -}}
+{{- if hugo.IsProduction -}}
+  {{- $searchJS = $searchJS | resources.Minify -}}
+{{- end -}}
+{{- $searchJS = $searchJS | resources.Fingerprint -}}
+<script id="search-config" type="application/json">{{ dict "indexUrl" $index.RelPermalink "flexsearchUrl" $flexSearch.RelPermalink "flexsearchIntegrity" $flexSearch.Data.Integrity "searchUrl" $searchJS.RelPermalink "searchIntegrity" $searchJS.Data.Integrity "i18n" (dict "noResults" (i18n "no_results") "searchError" (i18n "search_error")) | jsonify | safeJS }}</script>
 
