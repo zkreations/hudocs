@@ -31,7 +31,7 @@
           <button class="article-action tooltip tooltip-start" data-outside="article-ai-dropdown" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}' aria-haspopup="true" aria-expanded="false" aria-controls="article-ai-dropdown">
             {{ partial "svg" (dict "icon" "sparkles") }}
           </button>
-          <div class="dropdown" id="article-ai-dropdown" role="region" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}'>
+          <div class="dropdown scrollable" id="article-ai-dropdown" role="region" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}'>
             <div class="list">
               {{- $aiPrompt := printf (i18n "ask_ai_prompt" | default "Read the following link and answer my questions: %s") $.Page.Permalink -}}
               {{- if $docsContext.showChatGPT -}}

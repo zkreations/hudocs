@@ -1,6 +1,3 @@
-{{- $styles := resources.Get "scss/main.scss" -}}
-{{- $secureCss := $styles | css.Sass | resources.Minify | resources.Fingerprint -}}
-
-<link rel="preload" href="{{ "fonts/Inter-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/Inter-Medium.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $options := dict "targetPath" "css/main.css" "minify" true "externals" (slice "../fonts/*") -}}
+{{- $secureCss := resources.Get "css/main.css" | css.Build $options | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $secureCss.RelPermalink }}" integrity="{{ $secureCss.Data.Integrity }}">

@@ -1,0 +1,120 @@
+@layer components {
+  .alert {
+    background-color: var(--alert-bg, var(--surface-container));
+    color: var(--alert-color, var(--on-surface));
+    border-inline-start: 3px solid;
+    padding: 1.25rem;
+
+    &:is([class*="alert-"]) {
+      --alert-bg: color-mix(in srgb, var(--alert-color) 8%, transparent);
+    }
+
+    a[href]:not([class]) {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    strong:not([class]) {
+      color: inherit;
+    }
+  }
+
+  .alert-info {
+    --alert-color: var(--info);
+  }
+
+  .alert-success {
+    --alert-color: var(--success);
+  }
+
+  .alert-danger {
+    --alert-color: var(--error);
+  }
+
+  .alert-warning {
+    --alert-color: var(--warning);
+  }
+
+  .alert-content {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    > *:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .badge {
+    color: var(--on-primary-container);
+    background-color: var(--primary-container);
+    font-size: 0.75rem;
+    border-radius: 0.5em;
+    padding: 0.5em;
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  .badge-big {
+    font-size: 1rem;
+  }
+
+  .btn {
+    color: var(--btn-color, var(--on-surface-variant));
+    padding: 0.5rem 0.75rem;
+    background-color: var(--btn-bg, var(--surface-container));
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: 0.3s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.5rem;
+
+    &:hover {
+      --btn-bg: var(--surface-container-hover);
+    }
+
+    &:is([class*="btn-"]) {
+      --btn-bg: color-mix(in srgb, var(--btn-color) 12%, transparent);
+
+      &:hover {
+        --btn-bg: color-mix(in srgb, var(--btn-color) 22%, transparent);
+      }
+    }
+  }
+
+  .btn-primary {
+    --btn-color: var(--primary);
+  }
+
+  .btn-secondary {
+    --btn-color: var(--secondary);
+  }
+
+  .i {
+    stroke-width: 2;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    width: var(--svg-size, 20px);
+    height: var(--svg-size, 20px);
+  }
+
+  .i-sm {
+    --svg-size: 18px;
+  }
+
+  .i-md {
+    --svg-size: 24px;
+  }
+
+  .i-lg {
+    --svg-size: 32px;
+  }
+
+  .i-xl {
+    --svg-size: 48px;
+  }
+}

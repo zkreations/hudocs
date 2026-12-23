@@ -1,0 +1,175 @@
+@layer components {
+  .article {
+    padding-block: clamp(1.5rem, 2vw, 2rem);
+    grid-area: doc;
+    font-size: 1rem;
+
+    @media (min-width: 992px) {
+      padding-inline: 3rem;
+      box-shadow:
+        1px 0 0 0 var(--outline) inset,
+        1px 0 0 0 var(--outline);
+    }
+  }
+
+  .article-header {
+    display: flex;
+    align-items: center;
+    border-block-end: 1px solid var(--outline);
+    padding-block-end: clamp(1.25rem, 2vw, 1.75rem);
+    margin-block-end: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .article-title {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 500;
+  }
+
+  .article-actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: none;
+  }
+
+  .article-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-surface-variant);
+    transition: color 0.2s;
+    padding-block: 0.5rem;
+
+    &:hover,
+    &.is-active {
+      color: var(--primary);
+    }
+  }
+
+  .article-anchor {
+    margin-inline-start: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):hover > .article-anchor {
+    opacity: 1;
+  }
+
+  .article-table {
+    overflow-x: auto;
+  }
+
+  .markdown {
+    color: var(--on-surface-variant);
+    line-height: 1.75;
+    --space-headings: 0.75rem;
+
+    a:not([class]) {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    ul,
+    ol {
+      margin-inline-start: 1.25rem;
+
+      > * + * {
+        margin-block-start: 0.25rem;
+      }
+    }
+
+    ul {
+      list-style: disc outside;
+    }
+
+    ol {
+      list-style: decimal outside;
+    }
+
+    video,
+    iframe {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+    }
+
+    strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin-block-end: var(--space-headings);
+      font-weight: 500;
+      color: var(--heading-color, var(--on-surface));
+      display: flex;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+
+    h2 {
+      border-block-start: 1px solid var(--outline);
+      padding-block-start: var(--space-block);
+      font-size: clamp(1.25rem, 5vw, 1.5rem);
+      --space-headings: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    h4 {
+      font-size: 1.125rem;
+    }
+
+    h5 {
+      font-size: 1rem;
+    }
+
+    h6 {
+      font-size: 0.875rem;
+    }
+
+    blockquote:not([class]) {
+      border-inline-start: 2px solid;
+      padding-inline-start: 2rem;
+    }
+
+    table:not(.lntable) {
+      width: 100%;
+
+      th {
+        font-weight: 500;
+      }
+
+      tr > *:not(.lntd) {
+        padding: 0.5rem;
+        border: 1px solid var(--outline);
+        font-size: clamp(0.875rem, 1vw, 1rem);
+
+        @media (max-width: 767px) {
+          white-space: nowrap;
+        }
+      }
+    }
+
+    > *:not(:last-child, h1, h2, h3, h4, h5, h6),
+    :where(p, pre, table, blockquote, video, iframe, ol, ul, img, audio, figure):not(:last-child, figure :last-of-type) {
+      margin-block-end: var(--space-block);
+    }
+  }
+}
