@@ -1,0 +1,12 @@
+{{- $logo := site.Params.brand_logo -}}
+{{- with $logo -}}
+  {{- $u := urls.Parse . -}}
+  {{- if not (or (in (slice "http" "https") (lower $u.Scheme)) (hasPrefix . "//")) -}}
+    {{- with resources.Get . -}}
+      {{- $logo = .RelPermalink -}}
+    {{- else -}}
+      {{- $logo = . | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $logo -}}
