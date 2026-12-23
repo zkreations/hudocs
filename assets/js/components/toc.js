@@ -29,6 +29,7 @@ function initToc () {
   let currentActiveLink = null
   let isClickScrolling = false
   let clickTimeout = null
+  let scrollEndHandler = null
   let scrollTicking = false
   let resizeTicking = false
   let headerOffset = headerEl ? headerEl.offsetHeight : 0
@@ -116,6 +117,10 @@ function initToc () {
 
     isClickScrolling = true
     clearTimeout(clickTimeout)
+    if (scrollEndHandler) {
+      window.removeEventListener('scrollend', scrollEndHandler)
+      scrollEndHandler = null
+    }
 
     setActiveLink(link)
     if (tocToggle && tocToggle.classList.contains('is-active')) {
@@ -125,11 +130,15 @@ function initToc () {
     const onScrollEnd = () => {
       isClickScrolling = false
       clearTimeout(clickTimeout)
-      window.removeEventListener('scrollend', onScrollEnd)
+      if (scrollEndHandler) {
+        window.removeEventListener('scrollend', scrollEndHandler)
+        scrollEndHandler = null
+      }
       updateActive()
     }
 
     if ('onscrollend' in window) {
+      scrollEndHandler = onScrollEnd
       window.addEventListener('scrollend', onScrollEnd, { once: true })
     }
     clickTimeout = setTimeout(onScrollEnd, 1000)
