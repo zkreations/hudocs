@@ -3,7 +3,7 @@ title: Migración
 weight: 4
 ---
 
-Esta guía resume los cambios incompatibles y modificaciones necesarias al actualizar un sitio de documentación a Hudocs 3.0 (y los cambios previos de 2.0).
+Esta guía resume los cambios incompatibles y modificaciones necesarias al actualizar un sitio de documentación a Hudocs 3.0. Hudocs 2.0 ha sido reemplazado por **v3.0**, por lo que todos los cambios de v2.0 siguen vigentes junto con las actualizaciones de v3.0.
 
 ## Actualizar de Hudocs 2.0 a 3.0
 
@@ -27,7 +27,9 @@ Renombra `assets/scss/_custom.scss` a `assets/css/custom.css` y convierte cualqu
 
 Se han eliminado los alias heredados de v1.8 (`github_repo_edit`, `main_icon`, `main_logo`, `badge_text`, `badge_url`, `expand_tree`, `pagination`, `date_format`, `copyright`, `imageFirstEager` y los anidados `docs.*` / `code.theme`). Utiliza los nombres canónicos con prefijo documentados en [Configuración](/es/docs/latest/getting-started/configuration/).
 
-## Actualizar de Hudocs 1.8 a 2.0
+## Actualizar de Hudocs 1.8 a 3.0 (antes 2.0)
+
+> Estos cambios se introdujeron en Hudocs 2.0 y siguen siendo obligatorios en **v3.0**.
 
 ## Estructura del Directorio de Contenido
 
@@ -41,10 +43,10 @@ content/
     └── ...
 ```
 
-En Hudocs 2.0, toda la documentación se centraliza bajo una sección dedicada, por defecto `content/docs/`:
+En Hudocs 3.0 (desde 2.0), toda la documentación se centraliza bajo una sección dedicada, por defecto `content/docs/`:
 
 ```text
-# Hudocs 2.0 (Nuevo)
+# Hudocs 3.0 (Nuevo)
 content/
 └── docs/
     ├── _index.md
@@ -72,7 +74,7 @@ En Hudocs 1.8, para que una tabla fuese adaptable a pantallas móviles era oblig
 {{</* /table */>}}
 ```
 
-En Hudocs 2.0, el shortcode `table` fue **eliminado**. Retira las etiquetas de apertura y cierre de `table`. Hudocs utiliza el hook nativo `render-table.html` de Hugo para envolver automáticamente cualquier tabla Markdown estándar en un contenedor con desplazamiento horizontal adaptable.
+En Hudocs 3.0 (desde 2.0), el shortcode `table` fue **eliminado**. Retira las etiquetas de apertura y cierre de `table`. Hudocs utiliza el hook nativo `render-table.html` de Hugo para envolver automáticamente cualquier tabla Markdown estándar en un contenedor con desplazamiento horizontal adaptable.
 
 ### Shortcode Code
 
@@ -86,7 +88,7 @@ Nota explicativa.
 {{</* /code */>}}
 ```
 
-En Hudocs 2.0, el shortcode `code` fue **eliminado**:
+En Hudocs 3.0 (desde 2.0), el shortcode `code` fue **eliminado**:
 
 * **Bloques de código estándar:** Utiliza los bloques cercados nativos de Hugo con atributos de Chroma (ej. `{filename="main.js" linenos=true hl_lines=[1]}`).
 * **Código con explicaciones:** Utiliza el nuevo shortcode `annotated`.
@@ -104,7 +106,7 @@ Columna derecha
 {{</* /columns */>}}
 ```
 
-En Hudocs 2.0, reemplaza todos los delimitadores `<---->` por líneas divisorias horizontales estándar de Markdown (`---`) o `<!-- split -->`:
+En Hudocs 3.0 (desde 2.0), reemplaza todos los delimitadores `<---->` por líneas divisorias horizontales estándar de Markdown (`---`) o `<!-- split -->`:
 
 ```markdown
 {{</* columns */>}}
@@ -118,7 +120,7 @@ Columna derecha
 
 Las opciones de configuración en `hugo.toml` dentro de `[params]` fueron estandarizadas con prefijos semánticos (`docs_`, `brand_`, `footer_`):
 
-| Parámetro v1.8       | Parámetro v2.0       | Descripción                                       |
+| Parámetro v1.8       | Parámetro v3.0       | Descripción                                       |
 | :------------------- | :------------------- | :------------------------------------------------ |
 | `github_repo_edit`   | `docs_edit_url`      | URL base para el botón "Editar página".           |
 | `main_icon`          | `brand_icon`         | Icono de Meteor Icons en la cabecera.             |
@@ -138,7 +140,7 @@ Actualiza tu archivo `hugo.toml` para utilizar los nuevos identificadores canón
 
 En Hudocs 1.8, `tab` funcionaba asociado al shortcode `code` y recibía argumentos posicionales de lenguaje y archivo.
 
-En Hudocs 2.0, `tab` es un shortcode independiente que se anida dentro de `tabs` y recibe el título de la pestaña como primer argumento o parámetro nombrado:
+En Hudocs 3.0 (desde 2.0), `tab` es un shortcode independiente que se anida dentro de `tabs` y recibe el título de la pestaña como primer argumento o parámetro nombrado:
 
 ````markdown
 {{</* tabs */>}}
@@ -152,8 +154,9 @@ console.log("Hola");
 
 ### Parámetros de Page Link
 
-En Hudocs 1.8, `pagelink` utilizaba `name` para indicar la procedencia. En Hudocs 2.0, utiliza `title` para el título principal y `description` (o `subtitle`) para el texto secundario:
+En Hudocs 1.8, `pagelink` utilizaba `name` para indicar la procedencia. En Hudocs 3.0 (desde 2.0), utiliza `title` para el título principal y `description` (o `subtitle`) para el texto secundario. A partir de v3.0, en páginas internas, `title`, `description` e `icon` se resuelven automáticamente por defecto salvo que se desactive con `pagelink_auto = false` o `auto=false`:
 
 ```markdown
+{{</* pagelink href="/docs/latest/getting-started" */>}}
 {{</* pagelink href="/docs/latest/getting-started" title="Empezando" description="Guía de configuración" icon="rocket" */>}}
 ```

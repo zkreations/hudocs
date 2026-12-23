@@ -3,7 +3,7 @@ title: Migration
 weight: 4
 ---
 
-This guide outlines breaking changes and modifications when upgrading a documentation site to Hudocs 3.0 (and previous 2.0 changes).
+This guide outlines breaking changes and modifications when upgrading a documentation site to Hudocs 3.0. Hudocs 2.0 has been superseded by **v3.0**, so all v2.0 changes remain in effect alongside the v3.0 updates below.
 
 ## Upgrading from Hudocs 2.0 to 3.0
 
@@ -27,7 +27,9 @@ Rename `assets/scss/_custom.scss` to `assets/css/custom.css` and convert any Sas
 
 Legacy parameter aliases from v1.8 (`github_repo_edit`, `main_icon`, `main_logo`, `badge_text`, `badge_url`, `expand_tree`, `pagination`, `date_format`, `copyright`, `imageFirstEager`, and nested `docs.*` / `code.theme`) have been removed. Use the canonical prefixed names documented in [Configuration](/docs/latest/getting-started/configuration/).
 
-## Upgrading from Hudocs 1.8 to 2.0
+## Upgrading from Hudocs 1.8 to 3.0 (previously 2.0)
+
+> These changes were introduced in Hudocs 2.0 and remain required in **v3.0**.
 
 ## Content Directory Structure
 
@@ -41,10 +43,10 @@ content/
     └── ...
 ```
 
-In Hudocs 2.0, all documentation content is grouped under a dedicated section, by default `content/docs/`:
+In Hudocs 3.0 (since 2.0), all documentation content is grouped under a dedicated section, by default `content/docs/`:
 
 ```text
-# Hudocs 2.0 (New)
+# Hudocs 3.0 (New)
 content/
 └── docs/
     ├── _index.md
@@ -72,7 +74,7 @@ In Hudocs 1.8, responsive tables required wrapping standard Markdown tables insi
 {{</* /table */>}}
 ```
 
-In Hudocs 2.0, the `table` shortcode has been **removed**. Delete the opening and closing `table` shortcode tags. Hudocs now uses Hugo's native `render-table.html` hook to automatically wrap all standard Markdown tables in a responsive container with horizontal scrolling.
+In Hudocs 3.0 (since 2.0), the `table` shortcode has been **removed**. Delete the opening and closing `table` shortcode tags. Hudocs now uses Hugo's native `render-table.html` hook to automatically wrap all standard Markdown tables in a responsive container with horizontal scrolling.
 
 ### Code Shortcode
 
@@ -86,7 +88,7 @@ Explanatory note.
 {{</* /code */>}}
 ```
 
-In Hudocs 2.0, the `code` shortcode has been **removed**:
+In Hudocs 3.0 (since 2.0), the `code` shortcode has been **removed**:
 
 * **Standard code blocks:** Use Hugo's native fenced code blocks with Chroma options (e.g. `{filename="main.js" linenos=true hl_lines=[1]}`).
 * **Code with explanations:** Use the new `annotated` shortcode.
@@ -104,7 +106,7 @@ Right column
 {{</* /columns */>}}
 ```
 
-In Hudocs 2.0, replace all `<---->` delimiters with standard Markdown horizontal rules (`---`) or `<!-- split -->`:
+In Hudocs 3.0 (since 2.0), replace all `<---->` delimiters with standard Markdown horizontal rules (`---`) or `<!-- split -->`:
 
 ```markdown
 {{</* columns */>}}
@@ -118,7 +120,7 @@ Right column
 
 Configuration parameters in `hugo.toml` under `[params]` have been standardized with semantic prefixes (`docs_`, `brand_`, `footer_`):
 
-| Old Parameter (v1.8) | New Parameter (v2.0) | Description                                       |
+| Old Parameter (v1.8) | New Parameter (v3.0) | Description                                       |
 | :------------------- | :------------------- | :------------------------------------------------ |
 | `github_repo_edit`   | `docs_edit_url`      | Base URL for the "Edit this page" button.         |
 | `main_icon`          | `brand_icon`         | Meteor icon displayed in the navbar header.       |
@@ -138,7 +140,7 @@ Update your `hugo.toml` file to use the new parameter names.
 
 In Hudocs 1.8, `tab` was tied to the `code` shortcode and accepted positional arguments for language and file name.
 
-In Hudocs 2.0, `tab` is an independent shortcode nested inside `tabs` and takes the tab title as its first argument or named parameter:
+In Hudocs 3.0 (since 2.0), `tab` is an independent shortcode nested inside `tabs` and takes the tab title as its first argument or named parameter:
 
 ````markdown
 {{</* tabs */>}}
@@ -152,8 +154,9 @@ console.log("Hello");
 
 ### Page Link Parameters
 
-In Hudocs 1.8, `pagelink` used `name` to indicate origin or secondary text. In Hudocs 2.0, use `title` for the primary title and `description` (or `subtitle`) for descriptive text:
+In Hudocs 1.8, `pagelink` used `name` to indicate origin or secondary text. In Hudocs 3.0 (since 2.0), use `title` for the primary title and `description` (or `subtitle`) for descriptive text. Starting in v3.0, for internal pages, `title`, `description`, and `icon` are resolved automatically by default unless disabled with `pagelink_auto = false` or `auto=false`:
 
 ```markdown
+{{</* pagelink href="/docs/latest/getting-started" */>}}
 {{</* pagelink href="/docs/latest/getting-started" title="Getting Started" description="Setup guide" icon="rocket" */>}}
 ```
