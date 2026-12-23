@@ -1,7 +1,6 @@
 ---
 title: Sobre el proyecto
 description: Información general sobre Hudocs y las páginas independientes.
-icon: circle-info
 ---
 
 Hudocs es un tema para [Hugo](https://gohugo.io/) orientado a la creación de documentación técnica. Además de las páginas que forman parte de la documentación, un proyecto puede incluir páginas independientes para presentar información general que no pertenece a una versión específica.

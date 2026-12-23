@@ -49,7 +49,7 @@ disableKinds = ["taxonomy", "term"]
 
 Añade `"RSS"` a la lista si no utilizas una sección de blog ni feeds RSS.
 
-## Formatos de Salida (Markdown y LLMs)
+## Formatos de Salida
 
 Hudocs genera archivos Markdown por página (`index.md`) para las acciones del Asistente de IA ("Copiar página" y "Ver como Markdown"), además de los índices `llms.txt` y `llms-full.txt`. Decláralos en `hugo.toml`:
 

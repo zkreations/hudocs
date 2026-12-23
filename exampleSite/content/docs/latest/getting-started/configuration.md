@@ -49,7 +49,7 @@ disableKinds = ["taxonomy", "term"]
 
 Add `"RSS"` to the list if you do not use a blog section or RSS feeds.
 
-## Output Formats (Markdown & LLMs)
+## Output Formats
 
 Hudocs supports per-page Markdown outputs (`index.md`) used by the AI Assistant actions ("Copy page" and "View as Markdown"), as well as site-level `llms.txt` and `llms-full.txt` indexes. Declare them in `hugo.toml`:
 
