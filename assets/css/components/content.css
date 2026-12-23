@@ -177,6 +177,11 @@
           white-space: nowrap;
         }
       }
+
+      :not(pre) > code {
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
     }
 
     > *:not(:last-child, h1, h2, h3, h4, h5, h6),
