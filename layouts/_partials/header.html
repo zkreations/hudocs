@@ -48,15 +48,15 @@
         </button>
         <div class="dropdown scrollable" id="docs-mode" role="region" aria-label='{{ i18n "change_theme" }}'>
           <div class="list theme-handle">
-            <button class="list-link has-icon" data-theme="system" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="system" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "laptop") }}
               {{ i18n "auto" }}
             </button>
-            <button class="list-link has-icon" data-theme="light" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="light" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "sun") }}
               {{ i18n "light" }}
             </button>
-            <button class="list-link has-icon" data-theme="dark" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="dark" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "moon") }}
               {{ i18n "dark" }}
             </button>
@@ -73,7 +73,7 @@
             <div class="dropdown scrollable" id="docs-language" role="region" aria-label='{{ i18n "languages" }}'>
               <div class="list">
                 {{- range . -}}
-                  <a class="list-link {{ if eq .Language $.Page.Language }}is-active{{ end }}"{{ if eq .Language $.Page.Language }} aria-current="page"{{ end }} href="{{ .Permalink }}">
+                  <a class="list-item {{ if eq .Language $.Page.Language }}is-active{{ end }}"{{ if eq .Language $.Page.Language }} aria-current="page"{{ end }} href="{{ .Permalink }}">
                     {{ .Language.Label }}
                   </a>
                 {{- end -}}
@@ -91,10 +91,10 @@
           <div class="dropdown scrollable" id="docs-versions" role="region" aria-label='{{ i18n "versions" }}'>
             <div class="list">
               {{- range $docsContext.versionPages -}}
-                <a class="list-link {{ if eq . $docsContext.versionPage }}is-active{{ end }}"{{ if eq . $docsContext.versionPage }} aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ partial "title" . }}</a>
+                <a class="list-item {{ if eq . $docsContext.versionPage }}is-active{{ end }}"{{ if eq . $docsContext.versionPage }} aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ partial "title" . }}</a>
               {{- end -}}
               {{- with $docsContext.docsSection -}}
-                <a class="list-link" href="{{ .RelPermalink }}">{{ i18n "versions" }}</a>
+                <a class="list-item" href="{{ .RelPermalink }}">{{ i18n "versions" }}</a>
               {{- end -}}
             </div>
           </div>

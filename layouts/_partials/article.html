@@ -38,8 +38,8 @@
           <button class="article-action tooltip tooltip-start" data-outside="article-ai-dropdown" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}' aria-haspopup="true" aria-expanded="false" aria-controls="article-ai-dropdown">
             {{ partial "svg" (dict "icon" "sparkles") }}
           </button>
-          <div class="dropdown dropdown-rich scrollable" id="article-ai-dropdown" role="region" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}'>
-            <div class="list list-rich">
+          <div class="dropdown scrollable" id="article-ai-dropdown" role="region" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}'>
+            <div class="list">
               {{- $aiTarget := $.Page.Permalink -}}
               {{- with $markdownOutput -}}
                 {{- $aiTarget = .Permalink -}}
@@ -49,7 +49,7 @@
                 {{- if $showCopy -}}
                   <button
                     type="button"
-                    class="list-item-rich"
+                    class="list-item"
                     data-copy-markdown="{{ $markdownOutput.RelPermalink }}"
                     data-copy-label='{{ i18n "copy_page" | default "Copy page" }}'
                     data-copied-label='{{ i18n "copied" | default "Copied!" }}'
@@ -66,10 +66,8 @@
                   </button>
                 {{- end -}}
                 {{- if $showView -}}
-                  <a class="list-item-rich" href="{{ $markdownOutput.RelPermalink }}" target="_blank" rel="noreferrer noopener">
-                    <span class="list-item-icon">
-                      {{ partial "svg" (dict "icon" "file-text") }}
-                    </span>
+                  <a class="list-item" href="{{ $markdownOutput.RelPermalink }}" target="_blank" rel="noreferrer noopener">
+                    {{ partial "svg" (dict "icon" "file-text") }}
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "view_as_markdown" | default "View as Markdown" }}</span>
                       <span class="list-item-meta">{{ i18n "view_as_markdown_description" | default "Open as plain text" }}</span>
@@ -83,10 +81,8 @@
               {{- end -}}
               {{- if $hasAIGroup -}}
                 {{- if $showChatGPT -}}
-                  <a class="list-item-rich" href="https://chatgpt.com/?q={{ $aiPrompt | urlquery }}" target="_blank" rel="noreferrer noopener">
-                    <span class="list-item-icon">
-                      {{ partial "svg" (dict "icon" "openai") }}
-                    </span>
+                  <a class="list-item" href="https://chatgpt.com/?q={{ $aiPrompt | urlquery }}" target="_blank" rel="noreferrer noopener">
+                    {{ partial "svg" (dict "icon" "openai") }}
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "open_in_chatgpt" | default "Open in ChatGPT" }}</span>
                       <span class="list-item-meta">{{ i18n "open_in_chatgpt_description" | default "Ask about this page" }}</span>
@@ -95,10 +91,8 @@
                   </a>
                 {{- end -}}
                 {{- if $showClaude -}}
-                  <a class="list-item-rich" href="https://claude.ai/new?q={{ $aiPrompt | urlquery }}" target="_blank" rel="noreferrer noopener">
-                    <span class="list-item-icon">
-                      {{ partial "svg" (dict "icon" "claude") }}
-                    </span>
+                  <a class="list-item" href="https://claude.ai/new?q={{ $aiPrompt | urlquery }}" target="_blank" rel="noreferrer noopener">
+                    {{ partial "svg" (dict "icon" "claude") }}
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "open_in_claude" | default "Open in Claude" }}</span>
                       <span class="list-item-meta">{{ i18n "open_in_claude_description" | default "Ask about this page" }}</span>
