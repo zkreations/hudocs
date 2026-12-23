@@ -9,20 +9,16 @@ Hudocs permite gestionar sitios de documentación con múltiples versiones a tra
 
 En Hudocs, cada versión de la documentación corresponde a un subdirectorio dentro de `content/docs/`:
 
-```text
-content/
-└── docs/
-    ├── _index.md
-    ├── latest/
-    │   ├── _index.md
-    │   └── ...
-    ├── 1.8/
-    │   ├── _index.md
-    │   └── ...
-    └── 1.0/
-        ├── _index.md
-        └── ...
-```
+{{< filetree >}}
+- content/docs/
+  - _index.md
+  - latest/
+    - _index.md
+  - 1.8/ [closed]
+    - _index.md
+  - 1.0/ [closed]
+    - _index.md
+{{< /filetree >}}
 
 Hugo gestiona cada directorio de versión como una subsección independiente bajo `docs`. Esto mantiene el contenido, el árbol de navegación del sidebar y el índice de búsqueda separados por versión.
 

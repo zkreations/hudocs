@@ -9,13 +9,13 @@ Hudocs organiza sus estilos utilizando capas en cascada CSS (`@layer`) y tokens 
 
 Para personalizar los estilos, crea un archivo `assets/css/custom.css` en tu proyecto de Hugo:
 
-```text
-mi-proyecto/
-├── assets/
-│   └── css/
-│       └── custom.css
-└── hugo.toml
-```
+{{< filetree >}}
+- mi-proyecto/
+  - assets/
+    - css/
+      - custom.css
+  - hugo.toml
+{{< /filetree >}}
 
 Debido a que Hudocs importa `custom.css` fuera de las capas de cascada, las reglas sin capa en tu archivo personalizado tienen precedencia natural sobre los estilos del tema sin requerir alta especificidad o `!important`.
 

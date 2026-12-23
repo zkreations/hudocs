@@ -9,29 +9,21 @@ Hudocs organiza la documentación dentro de una sección dedicada `docs/`, permi
 
 Por defecto, Hudocs organiza las versiones como subdirectorios dentro de `content/docs/`:
 
-```text
-content/
-├── _index.md
-├── docs/
-│   ├── _index.md
-│   ├── latest/
-│   │   ├── _index.md
-│   │   ├── getting-started/
-│   │   │   ├── _index.md
-│   │   │   ├── installation.md
-│   │   │   └── ...
-│   │   └── guides/
-│   │       ├── _index.md
-│   │       └── ...
-│   ├── 1.8/
-│   │   ├── _index.md
-│   │   └── ...
-│   └── 1.0/
-│       ├── _index.md
-│       └── ...
-├── posts/
-└── pages/
-```
+{{< filetree >}}
+- content/
+  - _index.md
+  - docs/
+    - _index.md
+    - latest/
+      - _index.md
+      - getting-started/ [closed]
+        - installation.md
+    - 1.8/ [closed]
+      - _index.md
+    - 1.0/ [closed]
+      - _index.md
+  - posts/
+{{< /filetree >}}
 
 Cada subdirectorio dentro de `docs/` (`latest`, `1.8`, `1.0`) representa una versión aislada con su propio árbol de navegación, paginación e índice de búsqueda. Hudocs provee un selector de versiones en el encabezado para alternar entre ellas.
 
@@ -39,14 +31,14 @@ Cada subdirectorio dentro de `docs/` (`latest`, `1.8`, `1.0`) representa una ver
 
 Para sitios sin múltiples versiones, puedes colocar el contenido documental directamente dentro de `content/docs/`:
 
-```text
-content/
-├── _index.md
-└── docs/
-    ├── _index.md
-    ├── installation.md
-    └── configuration.md
-```
+{{< filetree >}}
+- content/
+  - _index.md
+  - docs/
+    - _index.md
+    - installation.md
+    - configuration.md
+{{< /filetree >}}
 
 Hudocs detecta automáticamente el modo monoversión cuando no existen subcarpetas de versión o mediante `params.docs_versions = false`.
 

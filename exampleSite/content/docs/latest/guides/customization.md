@@ -9,13 +9,13 @@ Hudocs organizes its styling using CSS cascade layers (`@layer`) and semantic de
 
 To customize styles, create an `assets/css/custom.css` file in your Hugo project:
 
-```text
-my-project/
-├── assets/
-│   └── css/
-│       └── custom.css
-└── hugo.toml
-```
+{{< filetree >}}
+- my-project/
+  - assets/
+    - css/
+      - custom.css
+  - hugo.toml
+{{< /filetree >}}
 
 Because Hudocs imports `custom.css` outside of cascade layers, unlayered rules in your custom file naturally take precedence over theme styles without requiring high-specificity selectors or `!important`.
 
