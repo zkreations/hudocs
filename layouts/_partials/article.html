@@ -20,8 +20,9 @@
   {{- $showView := and $docsContext.viewMarkdown $markdownOutput -}}
   {{- $showChatGPT := $docsContext.showChatGPT -}}
   {{- $showClaude := $docsContext.showClaude -}}
+  {{- $mcpURL := $docsContext.mcpURL -}}
   {{- $hasDocGroup := or $showCopy $showView -}}
-  {{- $hasAIGroup := or $showChatGPT $showClaude -}}
+  {{- $hasAIGroup := or $showChatGPT $showClaude $mcpURL -}}
   {{- $showEdit := and $docsContext.isDoc $docsContext.editURL .Page.File -}}
   {{- $showAI := and $docsContext.showAI (or $hasDocGroup $hasAIGroup) -}}
   {{- if or $showEdit $showAI -}}
@@ -99,6 +100,25 @@
                     </span>
                     {{ partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") }}
                   </a>
+                {{- end -}}
+                {{- with $mcpURL -}}
+                  <button
+                    type="button"
+                    class="list-item"
+                    data-copy-text="{{ . }}"
+                    data-copy-label='{{ i18n "mcp_server" | default "Copy MCP URL" }}'
+                    data-copied-label='{{ i18n "copied" | default "Copied!" }}'
+                    data-error-label='{{ i18n "copy_error" | default "Failed to copy!" }}'
+                  >
+                    <span class="list-item-icon">
+                      {{ partial "svg" (dict "icon" "mcp" "class" "i-copy") }}
+                      {{ partial "svg" (dict "icon" "check") }}
+                    </span>
+                    <span class="list-item-content">
+                      <span class="list-item-title">{{ i18n "mcp_server" | default "Copy MCP URL" }}</span>
+                      <span class="list-item-meta">{{ i18n "mcp_server_description" | default "Connect AI agents" }}</span>
+                    </span>
+                  </button>
                 {{- end -}}
               {{- end -}}
             </div>

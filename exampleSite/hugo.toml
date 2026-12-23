@@ -108,6 +108,7 @@ summaryLength = 20
   # docs_view_markdown = false
   # docs_chatgpt = false
   # docs_claude = false
+  # docs_mcp_url = "https://docs.example.com/mcp"
 
   # Default badge text. Default: "New" (i18n)
   # docs_badge_text = "Beta"

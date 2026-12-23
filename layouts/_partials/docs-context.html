@@ -54,7 +54,8 @@
 {{- $viewMarkdown := ne site.Params.docs_view_markdown false -}}
 {{- $chatGPT := ne site.Params.docs_chatgpt false -}}
 {{- $claude := ne site.Params.docs_claude false -}}
-{{- $ai := and $isDoc (ne site.Params.docs_ai false) (or $copyMarkdown $viewMarkdown $chatGPT $claude) -}}
+{{- $mcpURL := site.Params.docs_mcp_url | default "" -}}
+{{- $ai := and $isDoc (ne site.Params.docs_ai false) (or $copyMarkdown $viewMarkdown $chatGPT $claude $mcpURL) -}}
 
 {{- return (dict
   "isDoc" $isDoc
@@ -76,4 +77,5 @@
   "viewMarkdown" $viewMarkdown
   "showChatGPT" $chatGPT
   "showClaude" $claude
+  "mcpURL" $mcpURL
 ) -}}

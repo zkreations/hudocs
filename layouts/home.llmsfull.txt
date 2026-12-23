@@ -19,6 +19,6 @@
 URL: {{ .Permalink }}
 {{ with .Description }}Description: {{ . }}
 {{ end }}
-{{ .RawContent | strings.TrimSpace }}
+{{ with .RawContent | strings.TrimSpace }}{{ partial "markdown-strip-shortcodes" . }}{{ end }}
   {{- end -}}
 {{- end }}

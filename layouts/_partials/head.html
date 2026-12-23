@@ -9,5 +9,11 @@
 <link rel="alternate" hreflang="{{ or .Language.Locale .Language.Lang }}" href="{{ .Permalink }}">
 {{- end -}}
 {{- end -}}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end -}}
+{{- with site.Home.OutputFormats.Get "llms" }}
+<link rel="describedby" type="text/plain" href="{{ .Permalink }}">
+{{- end -}}
 
 {{ partialCached "dark-script" . }}

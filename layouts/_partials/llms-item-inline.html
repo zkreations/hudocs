@@ -1,0 +1,17 @@
+{{- $p := . -}}
+{{- $isRedirect := or (isset $p.Params "redirect") (eq $p.Layout "redirect") -}}
+{{- $out := "" -}}
+{{- if and (ne $p.Params.hidden true) (not $isRedirect) -}}
+  {{- $title := partial "title" $p -}}
+  {{- $desc := or $p.Description ($p.Summary | plainify | htmlUnescape | replaceRE `[#\r\n]+` " " | strings.TrimSpace | truncate 160 | htmlUnescape) -}}
+  {{- $target := $p.Permalink -}}
+  {{- with $p.OutputFormats.Get "markdown" -}}
+    {{- $target = .Permalink -}}
+  {{- end -}}
+  {{- $out = printf "- [%s](%s)" $title $target -}}
+  {{- with $desc -}}
+    {{- $out = printf "%s: %s" $out (replaceRE `\s+` " " .) -}}
+  {{- end -}}
+  {{- $out = printf "%s\n" $out -}}
+{{- end -}}
+{{- return $out -}}
