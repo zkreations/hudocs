@@ -3,7 +3,31 @@ title: Migración
 weight: 4
 ---
 
-Esta guía resume los cambios incompatibles y modificaciones necesarias al actualizar un sitio de documentación a Hudocs 2.0.
+Esta guía resume los cambios incompatibles y modificaciones necesarias al actualizar un sitio de documentación a Hudocs 3.0 (y los cambios previos de 2.0).
+
+## Actualizar de Hudocs 2.0 a 3.0
+
+### Hugo estándar (sin Extended ni Sass)
+
+Hudocs 3.0 compila CSS nativo mediante `css.Build` integrado en Hugo y ya no requiere Hugo Extended ni Dart Sass. Basta con instalar el binario estándar de `hugo` (`>= 0.164.0`).
+
+### Ruta del módulo Go
+
+Actualiza la ruta del módulo en `hugo.toml`:
+
+```toml
+theme = "github.com/zkreations/hudocs/v3"
+```
+
+### Ruta de estilos personalizados
+
+Renombra `assets/scss/_custom.scss` a `assets/css/custom.css` y convierte cualquier sintaxis Sass a CSS nativo. Los colores del tema se personalizan mediante propiedades personalizadas de CSS (`:root { --primary: ...; }`) en lugar de las variables Sass `$primary` / `$secondary`.
+
+### Alias de configuración de v1.8 eliminados
+
+Se han eliminado los alias heredados de v1.8 (`github_repo_edit`, `main_icon`, `main_logo`, `badge_text`, `badge_url`, `expand_tree`, `pagination`, `date_format`, `copyright`, `imageFirstEager` y los anidados `docs.*` / `code.theme`). Utiliza los nombres canónicos con prefijo documentados en [Configuración](/es/docs/latest/getting-started/configuration/).
+
+## Actualizar de Hudocs 1.8 a 2.0
 
 ## Estructura del Directorio de Contenido
 

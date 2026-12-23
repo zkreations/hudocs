@@ -3,7 +3,7 @@
   <h1 align="center">Hudocs</h1>
 </p>
 
-<p align="center">Documentation theme for Hugo. No Node.js dependencies and no complex deployment pipelines. Built entirely with Hugo Extended's native asset pipeline.</p>
+<p align="center">Documentation theme for Hugo. No Node.js dependencies and no complex deployment pipelines. Built entirely with standard Hugo's native asset pipeline.</p>
 
 <p align="center">
   <a href="https://github.com/zkreations/hudocs/blob/main/LICENSE"><img src="https://img.shields.io/github/license/zkreations/hudocs?style=for-the-badge&labelColor=030712&color=0d9488" alt="license"></a>
@@ -25,7 +25,7 @@
 - **Client-side search:** Local search modal powered by [FlexSearch](https://github.com/nextapps-de/flexsearch), with isolated index files per language and version generated at build time.
 - **Performance and security:** Optimized for [Core Web Vitals](https://pagespeed.web.dev/report?url=https://hudocs.com) with an A+ rating on [Mozilla Observatory](https://observatory.mozilla.org/analyze/hudocs.com).
 - **Multilingual support (i18n):** Multi-language support linked through Hugo's i18n conventions.
-- **Authoring features:** Dark/light scheme switcher, customizable code blocks with six built-in Duotone themes, tabs, steps, hints/alerts, annotated code snippets, data type badges, and [Meteor Icons](https://meteoricons.com/) integration.
+- **Authoring features:** Dark/light scheme switcher, customizable code blocks with six built-in Duotone themes, tabs, steps, hints/alerts, annotated code snippets, data type badges, and vendored [Meteor Icons](https://meteoricons.com/) v5 integration.
 - **Blog support:** Optional posts section with pagination, post cards, date formatting, and RSS feed.
 - **AI assistant:** Configurable dropdown in article headers with direct actions for ChatGPT and Claude, prefilled with page context.
 
@@ -84,7 +84,7 @@ content/
 
 ## Requirements
 
-- Hugo Extended 0.164.0 or higher
+- Hugo 0.164.0 or higher (standard edition; no Extended or Dart Sass required)
 - [Git](https://git-scm.com/downloads)
 - [Go](https://go.dev/) (required only for Hugo Modules)
 
@@ -102,11 +102,11 @@ Hugo Modules allows you to manage Hudocs as a versioned dependency without manua
    ```
 2. Add Hudocs to your `hugo.toml`:
    ```toml
-   theme = "github.com/zkreations/hudocs/v2"
+   theme = "github.com/zkreations/hudocs/v3"
    ```
 3. Download the module:
    ```bash
-   hugo mod get github.com/zkreations/hudocs/v2
+   hugo mod get github.com/zkreations/hudocs/v3
    ```
 
 ### 2. Git Submodule
@@ -144,7 +144,7 @@ Update Hudocs according to your installation method:
 ### Hugo Modules
 Update to the latest version:
 ```bash
-hugo mod get -u github.com/zkreations/hudocs/v2
+hugo mod get -u github.com/zkreations/hudocs/v3
 ```
 
 ### Git Submodule

@@ -3,40 +3,25 @@ title: Personalización
 weight: 6
 ---
 
-Hudocs organiza sus estilos utilizando capas en cascada CSS (`@layer`) y tokens de diseño semánticos definidos mediante propiedades personalizadas de CSS en `_tokens.scss`. Puedes personalizar la apariencia visual de tu documentación sin modificar los archivos originales del tema.
+Hudocs organiza sus estilos utilizando capas en cascada CSS (`@layer`) y tokens de diseño semánticos definidos mediante propiedades personalizadas de CSS en `tokens.css`. Puedes personalizar la apariencia visual de tu documentación sin modificar los archivos originales del tema.
 
-## Sobrescribir  estilos  
+## Sobrescribir estilos
 
-Para personalizar los estilos, crea un archivo `assets/scss/_custom.scss` en tu proyecto de Hugo:
+Para personalizar los estilos, crea un archivo `assets/css/custom.css` en tu proyecto de Hugo:
 
 ```text
 mi-proyecto/
 ├── assets/
-│   └── scss/
-│       └── _custom.scss
+│   └── css/
+│       └── custom.css
 └── hugo.toml
 ```
 
-Debido a que Hudocs importa `_custom.scss` fuera de las capas de cascada, las reglas sin capa en tu archivo personalizado tienen precedencia natural sobre los estilos del tema sin requerir alta especificidad o `!important`.
-
-## Variables SCSS
-
-Hudocs define variables de color base utilizando la bandera `!default` de Sass. Puedes sobrescribir estas variables antes de que se compilen las reglas del tema:
-
-| Variable     | Por defecto | Descripción                                  |
-| :----------- | :---------- | :------------------------------------------- |
-| `$primary`   | `#0f766e`   | Color primario de marca predeterminado.      |
-| `$secondary` | `#4338ca`   | Color secundario de acento.                  |
-
-```scss
-// assets/scss/_custom.scss
-$primary: #2563eb;
-$secondary: #7c3aed;
-```
+Debido a que Hudocs importa `custom.css` fuera de las capas de cascada, las reglas sin capa en tu archivo personalizado tienen precedencia natural sobre los estilos del tema sin requerir alta especificidad o `!important`.
 
 ## Tokens de Diseño CSS
 
-Todas las propiedades visuales en Hudocs están vinculadas a propiedades personalizadas de CSS declaradas en `:root`. Puedes personalizarlas en tu `_custom.scss` apuntando a `:root` (para modo claro o valores universales) o a `:root.dark` (para modo oscuro).
+Todas las propiedades visuales en Hudocs están vinculadas a propiedades personalizadas de CSS declaradas en `:root`. Puedes personalizarlas en tu `custom.css` apuntando a `:root` (para modo claro o valores universales) o a `:root.dark` (para modo oscuro).
 
 ### Dimensiones y Diseño
 
@@ -135,24 +120,21 @@ Controlan el fondo, tipografía y selección dentro de bloques de código:
 
 ## Ejemplo de Personalización
 
-A continuación se muestra un ejemplo completo de `assets/scss/_custom.scss` que establece una tipografía personalizada, adapta la paleta principal y ajusta las superficies de fondo:
+A continuación se muestra un ejemplo completo de `assets/css/custom.css` que establece una tipografía personalizada, adapta la paleta principal y ajusta las superficies de fondo:
 
-```scss
-// 1. Sobrescribir variables SCSS
-$primary: #0284c7;
-
-// 2. Sobrescribir tokens CSS
+```css
 :root {
   --font-primary: 'Poppins', sans-serif;
   --header-height: 64px;
+  --primary: #0284c7;
 
-  // Superficies personalizadas en modo claro
+  /* Superficies personalizadas en modo claro */
   --surface: #ffffff;
   --surface-container: #f8fafc;
 }
 
 :root.dark {
-  // Superficies personalizadas en modo oscuro
+  /* Superficies personalizadas en modo oscuro */
   --surface: #0f172a;
   --surface-container: #1e293b;
   --primary: #38bdf8;

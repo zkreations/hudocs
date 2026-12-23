@@ -3,40 +3,25 @@ title: Customization
 weight: 6
 ---
 
-Hudocs organizes its styling using CSS cascade layers (`@layer`) and semantic design tokens defined through CSS custom properties in `_tokens.scss`. You can customize the look and feel of your documentation without modifying the theme's core files.
+Hudocs organizes its styling using CSS cascade layers (`@layer`) and semantic design tokens defined through CSS custom properties in `tokens.css`. You can customize the look and feel of your documentation without modifying the theme's core files.
 
 ## Overriding Styles
 
-To customize styles, create an `assets/scss/_custom.scss` file in your Hugo project:
+To customize styles, create an `assets/css/custom.css` file in your Hugo project:
 
 ```text
 my-project/
 ├── assets/
-│   └── scss/
-│       └── _custom.scss
+│   └── css/
+│       └── custom.css
 └── hugo.toml
 ```
 
-Because Hudocs imports `_custom.scss` outside of cascade layers, unlayered rules in your custom file naturally take precedence over theme styles without requiring high-specificity selectors or `!important`.
-
-## SCSS Variables
-
-Hudocs defines base color variables using Sass `!default` flags. You can override these variables before the theme rules are evaluated:
-
-| Variable     | Default   | Description                   |
-| :----------- | :-------- | :---------------------------- |
-| `$primary`   | `#0f766e` | Default primary brand color.  |
-| `$secondary` | `#4338ca` | Secondary accent color.       |
-
-```scss
-// assets/scss/_custom.scss
-$primary: #2563eb;
-$secondary: #7c3aed;
-```
+Because Hudocs imports `custom.css` outside of cascade layers, unlayered rules in your custom file naturally take precedence over theme styles without requiring high-specificity selectors or `!important`.
 
 ## CSS Design Tokens
 
-All visual properties in Hudocs are mapped to CSS custom properties defined in `:root`. You can customize them in your `_custom.scss` by targeting `:root` (for light mode or universal values) or `:root.dark` (for dark mode).
+All visual properties in Hudocs are mapped to CSS custom properties defined in `:root`. You can customize them in your `custom.css` by targeting `:root` (for light mode or universal values) or `:root.dark` (for dark mode).
 
 ### Layout and Dimensions
 
@@ -135,24 +120,21 @@ These tokens control code block backgrounds, text, and selection colors:
 
 ## Customization Example
 
-Below is a complete example of an `assets/scss/_custom.scss` file that sets a custom font, adjusts the primary color palette, and updates background surfaces:
+Below is a complete example of an `assets/css/custom.css` file that sets a custom font, adjusts the primary color palette, and updates background surfaces:
 
-```scss
-// 1. Override SCSS variables
-$primary: #0284c7;
-
-// 2. Override CSS tokens
+```css
 :root {
   --font-primary: 'Poppins', sans-serif;
   --header-height: 64px;
+  --primary: #0284c7;
 
-  // Custom light surfaces
+  /* Custom light surfaces */
   --surface: #ffffff;
   --surface-container: #f8fafc;
 }
 
 :root.dark {
-  // Custom dark surfaces
+  /* Custom dark surfaces */
   --surface: #0f172a;
   --surface-container: #1e293b;
   --primary: #38bdf8;

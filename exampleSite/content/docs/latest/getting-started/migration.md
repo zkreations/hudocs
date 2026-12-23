@@ -3,7 +3,31 @@ title: Migration
 weight: 4
 ---
 
-This guide outlines breaking changes and modifications when upgrading a documentation site to Hudocs 2.0.
+This guide outlines breaking changes and modifications when upgrading a documentation site to Hudocs 3.0 (and previous 2.0 changes).
+
+## Upgrading from Hudocs 2.0 to 3.0
+
+### Standard Hugo (No Extended / No Sass)
+
+Hudocs 3.0 compiles native CSS with Hugo's built-in `css.Build` and no longer requires Hugo Extended or Dart Sass. You can install the standard `hugo` binary (`>= 0.164.0`).
+
+### Go Module Path
+
+Update your module import path in `hugo.toml`:
+
+```toml
+theme = "github.com/zkreations/hudocs/v3"
+```
+
+### Custom Stylesheet Path
+
+Rename `assets/scss/_custom.scss` to `assets/css/custom.css` and convert any Sass syntax to native CSS. Theme colors are customized through CSS custom properties (`:root { --primary: ...; }`) instead of `$primary` / `$secondary` Sass variables.
+
+### Removed v1.8 Configuration Aliases
+
+Legacy parameter aliases from v1.8 (`github_repo_edit`, `main_icon`, `main_logo`, `badge_text`, `badge_url`, `expand_tree`, `pagination`, `date_format`, `copyright`, `imageFirstEager`, and nested `docs.*` / `code.theme`) have been removed. Use the canonical prefixed names documented in [Configuration](/docs/latest/getting-started/configuration/).
+
+## Upgrading from Hudocs 1.8 to 2.0
 
 ## Content Directory Structure
 

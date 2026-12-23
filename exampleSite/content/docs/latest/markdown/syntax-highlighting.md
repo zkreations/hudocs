@@ -108,7 +108,7 @@ Hudocs includes Duotone themes for code blocks. The theme is set in the site's `
   code_theme = "duotone-dark-sea"
 ```
 
-The available themes are `duotone-dark`, `duotone-dark-sky`, `duotone-dark-sea`, `duotone-dark-space`, `duotone-dark-earth`, and `duotone-dark-forest`. The default is `duotone-dark`, which uses the Sky palette. An unknown value falls back to the default theme.
+The available themes are `duotone-dark` (default purple/orange palette), `duotone-dark-sky`, `duotone-dark-sea`, `duotone-dark-space`, `duotone-dark-earth`, and `duotone-dark-forest`. An unknown value falls back to `duotone-dark`.
 
 The code theme is independent of the site's light or dark mode. It is a site configuration option, not a visitor-facing selector, and it does not modify Hugo's highlighting engine or the code block options described above.
 
