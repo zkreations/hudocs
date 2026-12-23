@@ -115,6 +115,14 @@ Cuando se establece en `true`, la primera imagen de la página se carga de forma
 image_first_eager = true
 ```
 
+#### pagelink_auto
+
+Cuando se establece en `true`, el shortcode `pagelink` resuelve automáticamente `title`, `description` e `icon` desde la página interna de destino cuando se omiten. Establécelo en `false` para exigir etiquetas explícitas. El valor predeterminado es `true`.
+
+```toml
+pagelink_auto = true
+```
+
 ### Identidad de Marca (Branding)
 
 #### brand_icon

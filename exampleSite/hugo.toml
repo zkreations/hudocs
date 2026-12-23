@@ -115,6 +115,9 @@ summaryLength = 20
   # Default badge URL.
   # docs_badge_url = "https://example.com"
 
+  # Automatically resolve title, description, and icon for internal pagelink shortcodes. Default: true
+  # pagelink_auto = false
+
   # Code blocks
   # Code theme. Default: "duotone-dark"
   # Available: duotone-dark, duotone-dark-sky, duotone-dark-sea,

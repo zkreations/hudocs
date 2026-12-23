@@ -115,6 +115,14 @@ When set to `true`, the first image in a page is loaded eagerly with `loading="e
 image_first_eager = true
 ```
 
+#### pagelink_auto
+
+When set to `true`, the `pagelink` shortcode automatically resolves `title`, `description`, and `icon` from internal target pages when omitted. Set to `false` to require explicit labels. The default value is `true`.
+
+```toml
+pagelink_auto = true
+```
+
 ### Branding
 
 #### brand_icon
