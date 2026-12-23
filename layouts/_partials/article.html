@@ -61,7 +61,7 @@
                     </span>
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "copy_page" | default "Copy page" }}</span>
-                      <span class="list-item-meta">{{ i18n "copy_page_description" | default "Copy this page as Markdown for LLMs" }}</span>
+                      <span class="list-item-meta">{{ i18n "copy_page_description" | default "Markdown for LLMs" }}</span>
                     </span>
                   </button>
                 {{- end -}}
@@ -72,7 +72,7 @@
                     </span>
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "view_as_markdown" | default "View as Markdown" }}</span>
-                      <span class="list-item-meta">{{ i18n "view_as_markdown_description" | default "View this page as plain Markdown" }}</span>
+                      <span class="list-item-meta">{{ i18n "view_as_markdown_description" | default "Open as plain text" }}</span>
                     </span>
                     {{ partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") }}
                   </a>
@@ -89,7 +89,7 @@
                     </span>
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "open_in_chatgpt" | default "Open in ChatGPT" }}</span>
-                      <span class="list-item-meta">{{ i18n "open_in_chatgpt_description" | default "Ask ChatGPT about this page" }}</span>
+                      <span class="list-item-meta">{{ i18n "open_in_chatgpt_description" | default "Ask about this page" }}</span>
                     </span>
                     {{ partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") }}
                   </a>
@@ -101,7 +101,7 @@
                     </span>
                     <span class="list-item-content">
                       <span class="list-item-title">{{ i18n "open_in_claude" | default "Open in Claude" }}</span>
-                      <span class="list-item-meta">{{ i18n "open_in_claude_description" | default "Ask Claude about this page" }}</span>
+                      <span class="list-item-meta">{{ i18n "open_in_claude_description" | default "Ask about this page" }}</span>
                     </span>
                     {{ partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") }}
                   </a>
