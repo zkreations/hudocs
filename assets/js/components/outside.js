@@ -50,7 +50,7 @@ function initOutside () {
         target.classList.add(ACTIVE_CLASS)
         activeTrigger = trigger
         activeTarget = target
-        const input = target.querySelector('input')
+        const input = target.querySelector('[data-dialog] input, input:not([type="checkbox"], [type="radio"], [type="hidden"])')
         if (input) input.focus()
       }
       return
