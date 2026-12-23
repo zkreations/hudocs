@@ -21,6 +21,24 @@ Read https://hudocs.com/llms.txt and install Hudocs using Hugo Modules.
 Verify that `hugo version` is >= 0.164.0.
 {{< /prompt >}}
 
+## Collapsible prompt
+
+Use `collapsed=true` to keep longer prompts folded inside a native `<details>` block while keeping the header and actions accessible:
+
+```markdown
+{{</* prompt title="Migrate project to v3" collapsed=true */>}}
+Read https://hudocs.com/llms.txt and migrate this repository to Hudocs v3.
+Update `hugo.toml` module path and convert custom SCSS tokens to native CSS.
+{{</* /prompt */>}}
+```
+
+### Result
+
+{{< prompt title="Migrate project to v3" collapsed=true >}}
+Read https://hudocs.com/llms.txt and migrate this repository to Hudocs v3.
+Update `hugo.toml` module path and convert custom SCSS tokens to native CSS.
+{{< /prompt >}}
+
 ## Parameters
 
 | Parameter   | Position | Type                 | Required | Description                                                                   |
