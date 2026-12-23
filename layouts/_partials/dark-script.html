@@ -1,0 +1,5 @@
+{{- $script := resources.Get "js/dark.js" | resources.Minify -}}
+{{- with $script.Content }}
+<meta name="color-scheme" content="light dark">
+<script>{{ . | safeJS }}</script>
+{{- end -}}

@@ -1,10 +1,9 @@
-﻿{{- $title := .Title -}}
+{{- $title := .Title -}}
 {{- if not $title -}}
-  {{- if and .IsSection .File -}}
-    {{- $title = path.Base .File.Dir | humanize | title -}}
-  {{- else if and .IsPage .File -}}
-    {{- $title = .File.BaseFileName | humanize | title -}}
-  {{- else -}}
+  {{- $base := path.Base .Path -}}
+  {{- if and $base (ne $base ".") (ne $base "/") -}}
+    {{- $title = $base | humanize | title -}}
+  {{- else if .Section -}}
     {{- $title = .Section | humanize | title -}}
   {{- end -}}
 {{- end -}}

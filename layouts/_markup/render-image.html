@@ -1,5 +1,5 @@
 {{- $u := urls.Parse .Destination -}}
-{{- $firstEager := or site.Params.image_first_eager site.Params.imageFirstEager | default true -}}
+{{- $firstEager := ne site.Params.image_first_eager false -}}
 {{- $isPriority := or (and $firstEager (eq .Ordinal 0)) (in (slice "priority" "eager") $u.Fragment) -}}
 {{- $src := .Destination -}}
 {{- if $u.Fragment -}}

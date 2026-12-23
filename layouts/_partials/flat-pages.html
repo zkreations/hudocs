@@ -1,7 +1,7 @@
 {{- $pages := slice -}}
 
 {{- range (where .Section.Pages "Params.hidden" "ne" true) -}}
-  {{- $isRedirect := or (isset .Params "redirect") (eq .Params.layout "redirect") -}}
+  {{- $isRedirect := or (isset .Params "redirect") (eq .Layout "redirect") -}}
   {{- $hasContent := or .RawContent .Content -}}
 
   {{- if and (not $isRedirect) $hasContent -}}

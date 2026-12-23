@@ -17,18 +17,19 @@
     {{ range (where .Section.Pages "Params.hidden" "ne" true) }}
       <li class="tree-item{{ if $isSub }} subtree-item{{ end }} level-{{ $level }}-item{{if or (eq $currentNode .Page) (.IsAncestor $currentNode )}} is-current{{end}}">
         {{ if .IsSection }}
-          {{- $title := partial "title" .Page -}}
-          <input class="tree-toggle{{ if $isSub }} subtree-toggle{{ end }}" type="checkbox" id="tree-{{ md5 .Page }}" aria-label='{{ printf "%s: %s" (i18n "toggle_section" | default "Toggle section") $title }}'{{ if or (and $.DocsContext $.DocsContext.expandTree) (eq $currentNode .Page) (.IsAncestor $currentNode) }} checked=""{{ end }}>
+          {{- $title := or .Page.Title (partial "title" .Page) -}}
+          {{- $toggleId := printf "tree-%s" (md5 .Path) -}}
+          <input class="tree-toggle{{ if $isSub }} subtree-toggle{{ end }}" type="checkbox" id="{{ $toggleId }}" aria-label='{{ printf "%s: %s" (i18n "toggle_section" | default "Toggle section") $title }}'{{ if or (and $.DocsContext $.DocsContext.expandTree) (eq $currentNode .Page) (.IsAncestor $currentNode) }} checked=""{{ end }}>
           <div class="tree-row tree-label{{ if $isSub }} subtree-label{{ end }}">
             {{ template "tree-link" (dict "Page" . "CurrentPage" $.CurrentPage "Level" $level "DocsContext" $.DocsContext) }}
             {{ $arrowClass := "tree-arrow" }}
             {{- if $isSub }}{{ $arrowClass = "tree-arrow subtree-arrow" }}{{ end -}}
-            <label for="tree-{{ md5 .Page }}" class="tree-arrow-trigger" aria-hidden="true">
-              {{ partial "svg" (dict "icon" "chevron-down" "class" $arrowClass ) }}
+            <label for="{{ $toggleId }}" class="tree-arrow-trigger" aria-hidden="true">
+              {{ partial "svg" (dict "icon" "chevron-down" "class" $arrowClass) }}
             </label>
           </div>
           {{ template "tree-list" (dict "Section" . "CurrentPage" $.CurrentPage "Level" $nextLevel "DocsContext" $.DocsContext) }}
-        {{ else if and .IsPage .RawContent (not (or (isset .Params "redirect") (eq .Params.layout "redirect"))) }}
+        {{ else if and .IsPage .RawContent (not (or (isset .Params "redirect") (eq .Layout "redirect"))) }}
           <div class="tree-row tree-label{{ if $isSub }} subtree-label{{ end }}">
             {{ template "tree-link" (dict "Page" . "CurrentPage" $.CurrentPage "Level" $level "DocsContext" $.DocsContext) }}
           </div>
@@ -41,9 +42,11 @@
 {{ define "tree-link" }}
   {{ $level := default 0 .Level }}
   {{ $isSub := gt $level 0 }}
-  {{- $title := partial "title" .Page -}}
-  <a href="{{ .Page.Permalink }}" data-name="{{ $title }}" class="tree-link has-icon{{ if $isSub }} subtree-link{{ end }} level-{{ $level }}-link{{ if (eq .CurrentPage .Page) }} is-active{{ end }}"{{ if (eq .CurrentPage .Page) }} aria-current="page"{{ end }}>
-    {{ partial "svg" (dict "icon" .Page.Params.icon ) }}
+  {{- $title := or .Page.Title (partial "title" .Page) -}}
+  <a href="{{ .Page.RelPermalink }}" data-name="{{ $title }}" class="tree-link has-icon{{ if $isSub }} subtree-link{{ end }} level-{{ $level }}-link{{ if (eq .CurrentPage .Page) }} is-active{{ end }}"{{ if (eq .CurrentPage .Page) }} aria-current="page"{{ end }}>
+    {{- with .Page.Params.icon -}}
+      {{ partial "svg" (dict "icon" .) }}
+    {{- end -}}
     {{- $title -}}
 
     {{- if eq .Page.Params.badge true -}}

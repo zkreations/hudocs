@@ -11,7 +11,7 @@
       <time class="post-card-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format $dateFormat }}</time>
     {{- end -}}
   </div>
-  {{- $summary := or $page.Params.description $page.Summary -}}
+  {{- $summary := or $page.Description $page.Summary -}}
   {{- with $summary -}}
     <p class="post-card-summary">{{ . | plainify | htmlUnescape }}</p>
   {{- end -}}

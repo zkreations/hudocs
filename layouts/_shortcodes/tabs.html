@@ -1,4 +1,4 @@
 {{- $class := .Get "class" | default (.Get 0) -}}
-<div class="tabs{{ with $class }} {{ . }}{{ end }}" role="tablist">
+<div class="tabs{{ with $class }} {{ . }}{{ end }}">
   {{- .Inner -}}
 </div>
