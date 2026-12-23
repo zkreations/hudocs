@@ -1,0 +1,63 @@
+{{- $class := .Get "class" | default (.Get 0) | default "" -}}
+{{- $raw := replace .Inner "\r\n" "\n" -}}
+{{- $raw = replace $raw "\t" "  " -}}
+{{- $lines := split $raw "\n" -}}
+{{- $items := slice -}}
+{{- $step := 0 -}}
+
+{{- range $lines -}}
+  {{- $trimmed := strings.TrimSpace . -}}
+  {{- if and $trimmed (findRE `^[-*+]\s+` $trimmed) -}}
+    {{- $spaces := len (index (findRE `^ *` .) 0) -}}
+    {{- if and (gt $spaces 0) (eq $step 0) -}}
+      {{- $step = $spaces -}}
+    {{- end -}}
+    {{- $depth := 0 -}}
+    {{- if gt $step 0 -}}
+      {{- $depth = div $spaces $step -}}
+    {{- end -}}
+    {{- $entry := replaceRE `^[-*+]\s+` "" $trimmed -}}
+    {{- $closed := hasSuffix $entry "[closed]" -}}
+    {{- if $closed -}}
+      {{- $entry = strings.TrimSpace (strings.TrimSuffix "[closed]" $entry) -}}
+    {{- end -}}
+    {{- $name := $entry -}}
+    {{- $comment := "" -}}
+    {{- $highlight := false -}}
+    {{- if hasPrefix $entry "**" -}}
+      {{- $match := findRESubmatch `^\*\*([^*]+)\*\*(?:\s+(.*))?$` $entry -}}
+      {{- if $match -}}
+        {{- $parts := index $match 0 -}}
+        {{- $name = index $parts 1 -}}
+        {{- if gt (len $parts) 2 -}}
+          {{- $comment = index $parts 2 -}}
+        {{- end -}}
+        {{- $highlight = true -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $match := findRESubmatch `^(\S+)(?:\s+(.*))?$` $entry -}}
+      {{- if $match -}}
+        {{- $parts := index $match 0 -}}
+        {{- $name = index $parts 1 -}}
+        {{- if gt (len $parts) 2 -}}
+          {{- $comment = index $parts 2 -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $isDir := strings.HasSuffix $name "/" -}}
+    {{- $items = $items | append (dict
+      "name" $name
+      "comment" $comment
+      "depth" $depth
+      "isDir" $isDir
+      "highlight" $highlight
+      "closed" $closed
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $items) 0 -}}
+  <div class="filetree{{ with $class }} {{ . }}{{ end }}">
+    {{- partial "filetree-node" (dict "items" $items "start" 0 "depth" 0) -}}
+  </div>
+{{- end -}}
