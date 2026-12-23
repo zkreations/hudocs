@@ -2,12 +2,37 @@
   for = "/*"
   [headers.values]
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-W0jk2ExGj0G4S29iqRqV6N9Py/pu0xdU/zputi6bfS8='; img-src 'self' data:; object-src 'none'; frame-ancestors 'self'; base-uri 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-IzP2JacKyPNCp2OX8cIxwGpGDGMU0Y6xJQmM15oLL4o='; img-src 'self' data:; object-src 'none'; frame-ancestors 'self'; base-uri 'self';"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "sameorigin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "geolocation=(self), microphone=(), camera=()"
-    Cache-Control = "public, max-age=31536000, no-transform"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/json/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/sitemap.xml"
