@@ -5,7 +5,9 @@
     border-radius: 0.5rem;
     background-color: var(--surface);
     margin-block: var(--space-block);
+  }
 
+  :is(.details, .prompt-details) {
     &:not([open])::details-content {
       block-size: 0;
     }
@@ -14,6 +16,8 @@
       interpolate-size: allow-keywords;
       overflow: clip;
       contain: layout;
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -31,9 +35,11 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.75rem 1rem;
+    padding: 0.625rem 1.25rem;
     color: var(--on-surface);
+    font-size: 0.875rem;
     font-weight: 500;
+    line-height: 1.5;
     cursor: pointer;
     user-select: none;
     border-radius: 0.5rem;

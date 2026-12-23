@@ -34,6 +34,11 @@
     margin-inline-start: auto;
   }
 
+  .prompt-details {
+    border-end-start-radius: var(--prompt-radius);
+    border-end-end-radius: var(--prompt-radius);
+  }
+
   .prompt-summary {
     list-style: none;
     display: flex;
@@ -42,6 +47,7 @@
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 500;
+    line-height: 1.5;
     color: var(--on-surface-variant);
     cursor: pointer;
     user-select: none;
