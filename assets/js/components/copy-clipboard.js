@@ -1,68 +1,124 @@
 const article = document.querySelector('article') || document.querySelector('main') || document.body
+const timers = new WeakMap()
+let lastMessage = ''
 
-function addCopyButtons () {
-  if (!article || !navigator || !navigator.clipboard) return
-
-  const i18nAttr = article.getAttribute('data-i18n')
-  let i18n = {}
-  if (i18nAttr) {
-    try {
-      i18n = JSON.parse(i18nAttr)
-    } catch {}
+function readI18n () {
+  const i18nAttr = article ? article.getAttribute('data-i18n') : null
+  if (!i18nAttr) return {}
+  try {
+    return JSON.parse(i18nAttr)
+  } catch {
+    return {}
   }
+}
 
-  const COPY_TEXT = i18n.copy || 'Copy'
-  const COPIED_TEXT = i18n.copied || 'Copied!'
-  const ERROR_TEXT = i18n.error || 'Error'
-  const clipboard = navigator.clipboard
-
-  const containers = article.querySelectorAll('.highlight')
-  if (containers.length === 0) return
-
-  const templateButton = document.createElement('button')
-  templateButton.className = 'code-copy tooltip tooltip-start'
-  templateButton.setAttribute('aria-label', COPY_TEXT)
-  templateButton.innerHTML = '<svg viewBox="0 0 24 24" class="i i-copy"><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path><rect width="13" height="13" x="9" y="9" rx="2"></rect></svg><svg viewBox="0 0 24 24" class="i i-check"><path d="M20 6 9 17l-5-5"></path></svg>'
-
-  containers.forEach((container) => {
-    if (container.querySelector('.code-copy')) return
-    container.prepend(templateButton.cloneNode(true))
-  })
-
-  article.addEventListener('click', (e) => {
-    const button = e.target.closest('.code-copy')
-    if (!button) return
-
-    const container = button.closest('.highlight')
-    if (!container) return
-
-    const code = container.querySelector('.lntable td:last-child code') || container.querySelector('pre > code')
-    if (!code) return
-
-    let text = code.textContent
-    if (code.querySelector('.ln')) {
-      const clone = code.cloneNode(true)
-      clone.querySelectorAll('.ln').forEach((ln) => ln.remove())
-      text = clone.textContent
-    }
-
-    clearTimeout(button._copyTimeout)
-    clipboard.writeText(text).then(() => {
-      button.dataset.state = 'copied'
-      button.setAttribute('aria-label', COPIED_TEXT)
-      button._copyTimeout = setTimeout(() => {
-        delete button.dataset.state
-        button.setAttribute('aria-label', COPY_TEXT)
-      }, 2000)
-    }).catch(() => {
-      button.dataset.state = 'error'
-      button.setAttribute('aria-label', ERROR_TEXT)
-      button._copyTimeout = setTimeout(() => {
-        delete button.dataset.state
-        button.setAttribute('aria-label', COPY_TEXT)
-      }, 2000)
-    })
+function announce (status, ok, i18n) {
+  if (!status) return
+  let message = ok ? (i18n.copied || 'Copied!') : (i18n.error || 'Error')
+  if (message === lastMessage) message += '\u00A0'
+  lastMessage = message
+  status.textContent = ''
+  requestAnimationFrame(() => {
+    status.textContent = message
   })
 }
 
-addCopyButtons()
+function setFeedback (button, status, ok, i18n, defaultLabel) {
+  clearTimeout(timers.get(button))
+  button.dataset.state = ok ? 'copied' : 'error'
+  if (defaultLabel) {
+    button.setAttribute('aria-label', ok ? (i18n.copied || 'Copied!') : (i18n.error || 'Error'))
+  }
+  announce(status, ok, i18n)
+  timers.set(button, setTimeout(() => {
+    delete button.dataset.state
+    if (defaultLabel) button.setAttribute('aria-label', defaultLabel)
+    if (status) status.textContent = ''
+  }, 2000))
+}
+
+function extractCodeText (container) {
+  const code = container.querySelector('.lntable td:last-child code') || container.querySelector('pre > code')
+  if (!code) return ''
+  if (!code.querySelector('.ln')) return code.textContent
+  const clone = code.cloneNode(true)
+  clone.querySelectorAll('.ln').forEach((ln) => ln.remove())
+  return clone.textContent
+}
+
+function initCopyButtons () {
+  if (!article) return
+  const i18n = readI18n()
+
+  article.addEventListener('click', (e) => {
+    const codeBtn = e.target.closest('[data-copy-code]')
+    if (codeBtn) {
+      const container = codeBtn.closest('.code-block')
+      if (!container) return
+      const highlight = container.querySelector('.highlight')
+      if (!highlight) return
+      const status = container.querySelector('.code-header > [data-copy-status]')
+      const defaultLabel = codeBtn.dataset.copyLabel || codeBtn.getAttribute('aria-label') || ''
+      if (!codeBtn.dataset.copyLabel) codeBtn.dataset.copyLabel = defaultLabel
+      const text = extractCodeText(highlight)
+      if (!text || !navigator.clipboard) {
+        setFeedback(codeBtn, status, false, i18n, defaultLabel)
+        return
+      }
+      navigator.clipboard.writeText(text)
+        .then(() => setFeedback(codeBtn, status, true, i18n, defaultLabel))
+        .catch(() => setFeedback(codeBtn, status, false, i18n, defaultLabel))
+      return
+    }
+
+    const promptBtn = e.target.closest('[data-copy-prompt]')
+    if (promptBtn) {
+      const wrapper = promptBtn.closest('.prompt')
+      const code = wrapper ? wrapper.querySelector('.prompt-body > code') : null
+      const status = wrapper ? wrapper.querySelector('[data-copy-status]') : null
+      const defaultLabel = promptBtn.dataset.copyLabel || promptBtn.getAttribute('aria-label') || ''
+      if (!promptBtn.dataset.copyLabel) promptBtn.dataset.copyLabel = defaultLabel
+      const text = code ? code.textContent : ''
+      if (!text || !navigator.clipboard) {
+        setFeedback(promptBtn, status, false, i18n, defaultLabel)
+        return
+      }
+      navigator.clipboard.writeText(text)
+        .then(() => setFeedback(promptBtn, status, true, i18n, defaultLabel))
+        .catch(() => setFeedback(promptBtn, status, false, i18n, defaultLabel))
+      return
+    }
+
+    const textBtn = e.target.closest('[data-copy-text]')
+    if (textBtn) {
+      const status = textBtn.closest('.dropdown')?.querySelector('[data-copy-status]') || textBtn.closest('.prompt-header')?.querySelector('[data-copy-status]') || textBtn.parentElement?.querySelector('[data-copy-status]')
+      const text = textBtn.dataset.copyText || ''
+      const title = textBtn.querySelector('.list-item-title')
+      const defaultTitle = textBtn.dataset.copyLabel || ''
+      const okLabel = textBtn.dataset.copiedLabel || i18n.copied || 'Copied!'
+      const errLabel = textBtn.dataset.errorLabel || i18n.error || 'Error'
+      const localI18n = { copied: okLabel, error: errLabel }
+
+      const applyLabel = (ok) => {
+        if (title) title.textContent = ok ? okLabel : errLabel
+        setFeedback(textBtn, status, ok, localI18n)
+        if (title && defaultTitle) {
+          clearTimeout(textBtn._titleTimer)
+          textBtn._titleTimer = setTimeout(() => {
+            title.textContent = defaultTitle
+          }, 2000)
+        }
+      }
+
+      if (!text || !navigator.clipboard) {
+        applyLabel(false)
+        return
+      }
+      navigator.clipboard.writeText(text)
+        .then(() => applyLabel(true))
+        .catch(() => applyLabel(false))
+    }
+  })
+}
+
+initCopyButtons()

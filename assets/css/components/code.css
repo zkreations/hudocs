@@ -1,11 +1,91 @@
 @layer components {
   :not(pre) > code {
     padding: 0.2em 0.4em;
-    white-space: nowrap;
-    background-color: var(--surface-container);
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
     border-radius: 0.4em;
     font-weight: 400;
     font-size: 0.875rem;
+  }
+
+  .code-block {
+    --code-radius: 0.5rem;
+    position: relative;
+    border-radius: var(--code-radius);
+    background-color: var(--syntax-bg);
+
+    > .highlight {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+
+      .lntd:first-child {
+        border-top-left-radius: 0;
+      }
+    }
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    background-color: var(--syntax-gutter);
+    border-block-end: 1px solid color-mix(in srgb, var(--syntax-fg) 10%, transparent);
+    border-start-start-radius: var(--code-radius);
+    border-start-end-radius: var(--code-radius);
+  }
+
+  .code-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-monospace);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--syntax-muted);
+  }
+
+  .code-action {
+    --btn-ghost-color: var(--syntax-muted);
+    --btn-ghost-hover-color: var(--syntax-fg);
+    --btn-ghost-hover-bg: color-mix(in srgb, var(--syntax-fg) 10%, transparent);
+    flex: none;
+    margin-inline-start: auto;
+
+    &[data-state="copied"] {
+      .i-copy {
+        opacity: 0;
+        transform: scale(0.85);
+        pointer-events: none;
+      }
+    }
+
+    &:not([data-state="copied"]) .i-check {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+  }
+
+  .code-action-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+
+    svg {
+      grid-area: 1 / 1;
+      transition: opacity 150ms ease, transform 150ms var(--ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: opacity 150ms ease;
+      }
+    }
   }
 
   .highlight {
@@ -16,24 +96,6 @@
     border-radius: var(--highlight-radius);
     white-space: normal;
     line-height: 1.5;
-
-    &[filename] {
-      &::before {
-        content: attr(filename);
-        display: block;
-        padding: 0.75rem;
-        font-size: 0.875rem;
-        line-height: 1;
-        background-color: var(--syntax-gutter);
-        border-top-left-radius: var(--highlight-radius);
-        border-top-right-radius: var(--highlight-radius);
-        color: var(--syntax-muted);
-      }
-
-      .lntd:first-child {
-        border-top-left-radius: 0;
-      }
-    }
 
     pre {
       background-color: transparent !important;
@@ -96,72 +158,6 @@
 
     .lnlinks {
       color: var(--syntax-link);
-    }
-  }
-
-  .code-copy {
-    position: absolute;
-    right: -0.5rem;
-    top: -0.5rem;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 50rem;
-    background-color: var(--bg, var(--syntax-gutter));
-    color: var(--syntax-fg);
-    padding: 0.5rem;
-    transition: background-color 150ms ease, color 150ms ease;
-    --svg-size: 18px;
-
-    &:hover {
-      --bg: var(--primary);
-      color: var(--on-primary);
-    }
-
-    svg {
-      grid-area: 1 / 1;
-      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), filter 160ms var(--ease-out);
-    }
-
-    &:active:not([data-state="copied"]) .i-copy,
-    &:active[data-state="copied"] .i-check {
-      transform: scale(0.92);
-    }
-
-    &:not([data-state="copied"]) .i-check {
-      opacity: 0;
-      transform: scale(0.85);
-      filter: blur(2px);
-      pointer-events: none;
-    }
-
-    &[data-state="copied"] {
-      --bg: var(--success);
-      color: var(--on-primary);
-
-      .i-copy {
-        opacity: 0;
-        transform: scale(0.85);
-        filter: blur(2px);
-        pointer-events: none;
-      }
-    }
-
-    &[data-state="error"] {
-      --bg: var(--error);
-      color: var(--on-primary);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      svg {
-        transform: none;
-        filter: none;
-        transition: opacity 150ms ease;
-      }
-
-      &:active:not([data-state="copied"]) .i-copy,
-      &:active[data-state="copied"] .i-check {
-        transform: none;
-      }
     }
   }
 
@@ -303,8 +299,7 @@
     --type-color: var(--type-custom);
   }
 
-  .type-optional::after {
-    content: "?";
+  .type-optional-mark {
     font-weight: 500;
     opacity: 0.75;
   }
@@ -327,9 +322,9 @@
     }
 
     > span + span::before {
-      content: " | ";
+      content: "|";
       display: inline-block;
-      margin-inline: 0.125rem;
+      margin-inline-end: 0.25rem;
       color: var(--outline);
     }
   }

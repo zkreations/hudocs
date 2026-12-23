@@ -4,7 +4,7 @@
 [
 {{- range $i, $page := $pages -}}
   {{- if and $page.File (or $page.Title (truncate 120 $page.Plain)) -}}
-    {{- $content := .Content | replaceRE "(?s)<pre[^>]*>.*?</pre>" "" | plainify | htmlUnescape | replaceRE "\\s{2,}" " " | strings.TrimSpace -}}
+    {{- $content := .Content | replaceRE "(?s)<div class=\"code-header\">.*?</div>" "" | replaceRE "(?s)<pre[^>]*>.*?</pre>" "" | plainify | htmlUnescape | replaceRE "\\s{2,}" " " | strings.TrimSpace -}}
     {{- $summary := $content | truncate 100 | htmlUnescape | default (i18n "no_summary") -}}
 
     {{- $parentSection := "" -}}

@@ -1,0 +1,17 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $filename := .Attributes.filename | default "" -}}
+{{- $lang := .Type | default "" -}}
+{{- $label := $filename | default ($lang | default "text") -}}
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-label"{{ if not $filename }} data-auto-lang{{ end }}>{{ $label }}</span>
+    <button type="button" class="btn-ghost code-action tooltip tooltip-start" data-copy-code aria-label='{{ i18n "copy_code" | default "Copy code" }}'>
+      <span class="code-action-icon">
+        {{- partial "svg" (dict "icon" "copy" "class" "i-sm") -}}
+        {{- partial "svg" (dict "icon" "check" "class" "i-sm") -}}
+      </span>
+    </button>
+    <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+  </div>
+  {{- $result.Wrapped -}}
+</div>
