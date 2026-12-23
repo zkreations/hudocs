@@ -11,7 +11,6 @@
     border-radius: 0.25rem;
     box-shadow: var(--shadow-lg);
     transform: translateY(-200%);
-    transition: transform 0.2s;
 
     &:focus {
       transform: translateY(0);
@@ -47,7 +46,11 @@
   }
 
   .tree-arrow {
-    transition: transform 0.3s;
+    transition: transform 180ms var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .tree-arrow-trigger {
@@ -210,6 +213,14 @@
       display: none;
     }
 
+    svg {
+      transition: transform 180ms var(--ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
     &.is-active svg {
       transform: rotate(180deg);
     }
@@ -271,9 +282,26 @@
       overflow-y: auto;
       border-block-start: 1px solid var(--outline);
       padding-block: 1rem;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
 
       &:not(.is-active) {
         display: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity 150ms ease;
+
+        @starting-style {
+          opacity: 0;
+          transform: none;
+        }
       }
     }
 
@@ -299,7 +327,7 @@
     padding: 1rem;
     border-radius: 0.5rem;
     border: 1px solid var(--outline);
-    transition: border-color 0.3s, color 0.3s;
+    transition: border-color 150ms ease, color 150ms ease;
     box-shadow: var(--shadow-sm);
     line-height: 1.5;
 
@@ -314,6 +342,24 @@
     }
   }
 
+  .pagelink-icon {
+    transition: transform 160ms var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pagination-prev .pagelink:hover .pagelink-icon {
+      transform: translateX(-2px);
+    }
+
+    .pagination-next .pagelink:hover .pagelink-icon {
+      transform: translateX(2px);
+    }
+  }
+
   .pagelink-content {
     flex: 1 1 auto;
     min-width: 0;
@@ -322,13 +368,13 @@
   .pagelink-title {
     color: var(--on-surface);
     display: block;
-    transition: color 0.3s;
+    transition: color 150ms ease;
     font-weight: 500;
   }
 
   .pagelink-meta {
     color: var(--on-surface-muted);
-    transition: color 0.3s;
+    transition: color 150ms ease;
     font-size: 0.875rem;
   }
 

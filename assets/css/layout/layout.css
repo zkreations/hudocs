@@ -254,9 +254,9 @@
       background-color: var(--surface);
       padding-inline-start: 1.75rem;
       transform: translate3d(100%, 0, 0);
-      transition-property: transform, box-shadow, visibility;
-      transition-duration: 0.3s;
-      transition-timing-function: var(--timing);
+      transition-property: transform, visibility;
+      transition-duration: 300ms;
+      transition-timing-function: var(--ease-drawer);
       min-width: 280px;
 
       &:not(.is-active) {
@@ -268,10 +268,51 @@
       &.is-active {
         box-shadow: var(--shadow-lg);
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: opacity, visibility;
+        transition-duration: 150ms;
+        transition-timing-function: ease;
+        opacity: 1;
+
+        &:not(.is-active) {
+          opacity: 0;
+          transform: translate3d(100%, 0, 0);
+        }
+      }
     }
 
     @media (min-width: 992px) {
       overflow: inherit;
+    }
+  }
+
+  .aside-backdrop {
+    display: none;
+
+    @media (max-width: 991px) {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--scrim);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-duration: 150ms;
+        transition-timing-function: ease;
+      }
+    }
+  }
+
+  @media (max-width: 991px) {
+    .aside.is-active + .aside-backdrop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
   }
 

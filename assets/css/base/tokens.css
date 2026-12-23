@@ -7,7 +7,9 @@
     --space-block: clamp(1.5rem, 2vw, 1.75rem);
     --header-height: 70px;
     --aside-width: 246px;
-    --timing: cubic-bezier(0.7, 0.006, 0.2, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --timing: var(--ease-out);
     --font-primary: "Inter", sans-serif;
     --font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 

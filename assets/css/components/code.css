@@ -103,16 +103,65 @@
     position: absolute;
     right: -0.5rem;
     top: -0.5rem;
+    display: inline-grid;
+    place-items: center;
     border-radius: 50rem;
     background-color: var(--bg, var(--syntax-gutter));
     color: var(--syntax-fg);
     padding: 0.5rem;
-    transition: background-color 0.3s;
+    transition: background-color 150ms ease, color 150ms ease;
     --svg-size: 18px;
 
     &:hover {
       --bg: var(--primary);
       color: var(--on-primary);
+    }
+
+    svg {
+      grid-area: 1 / 1;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+    }
+
+    &:active:not([data-state="copied"]) .i-copy,
+    &:active[data-state="copied"] .i-check {
+      transform: scale(0.92);
+    }
+
+    &:not([data-state="copied"]) .i-check {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    &[data-state="copied"] {
+      --bg: var(--success);
+      color: var(--on-primary);
+
+      .i-copy {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(2px);
+        pointer-events: none;
+      }
+    }
+
+    &[data-state="error"] {
+      --bg: var(--error);
+      color: var(--on-primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      svg {
+        transform: none;
+        filter: none;
+        transition: opacity 150ms ease;
+      }
+
+      &:active:not([data-state="copied"]) .i-copy,
+      &:active[data-state="copied"] .i-check {
+        transform: none;
+      }
     }
   }
 

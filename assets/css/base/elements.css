@@ -150,7 +150,7 @@
   }
 
   a {
-    transition: color 0.3s;
+    transition: color 150ms ease;
   }
 
   input {

@@ -68,8 +68,11 @@ function initSearchLoader () {
     }
   }
 
-  function openSearch () {
+  function openSearch (fromKeyboard = false) {
     loadSearch()
+    if (fromKeyboard) {
+      searchBox.dataset.instant = 'true'
+    }
     const searchToggle = document.querySelector('.search-toggle')
     if (searchToggle) {
       searchToggle.click()
@@ -88,13 +91,13 @@ function initSearchLoader () {
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
       e.preventDefault()
-      openSearch()
+      openSearch(true)
       return
     }
 
     if (e.key === '/' && !isEditing(e.target)) {
       e.preventDefault()
-      openSearch()
+      openSearch(true)
     }
   })
 }

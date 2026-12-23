@@ -37,6 +37,11 @@ function initOutside () {
       if (!target) return
 
       const wasActive = target === activeTarget || target.classList.contains(ACTIVE_CLASS)
+      if (e.detail > 0) {
+        delete target.dataset.instant
+      } else if (target.classList.contains('search')) {
+        target.dataset.instant = 'true'
+      }
       deactivateAll()
 
       if (!wasActive) {
@@ -63,6 +68,9 @@ function initOutside () {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (activeTarget && activeTarget.classList.contains('search')) {
+        activeTarget.dataset.instant = 'true'
+      }
       deactivateAll(true)
       return
     }

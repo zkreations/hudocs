@@ -64,8 +64,7 @@
     background-color: var(--btn-bg, var(--surface-container));
     font-weight: 500;
     border-radius: 0.5rem;
-    transition-property: color, background-color, box-shadow;
-    transition-duration: 0.3s;
+    transition: color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -73,6 +72,16 @@
 
     &:hover {
       --btn-bg: var(--surface-container-hover);
+    }
+
+    &:not(.tooltip):active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:not(.tooltip):active {
+        transform: none;
+      }
     }
 
     &:is([class*="btn-"]) {

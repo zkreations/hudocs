@@ -17,6 +17,7 @@
   <aside class="aside" id="docs-sidebar" aria-label='{{ if $docsContext.isDoc }}{{ i18n "documentation" | default "Documentation" }}{{ else }}{{ i18n "main_menu" | default "Main menu" }}{{ end }}'>
     {{ partial "sidebar" $page }}
   </aside>
+  <div class="aside-backdrop" aria-hidden="true"></div>
   {{- $toc := "" -}}
   {{- if $showTOC -}}
     {{- $toc = partial "toc" $page | strings.TrimSpace -}}

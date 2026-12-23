@@ -38,19 +38,33 @@
     align-items: center;
     justify-content: center;
     color: var(--on-surface-variant);
-    transition: color 0.2s;
+    transition: color 150ms ease;
     padding-block: 0.5rem;
 
     &:hover,
     &.is-active {
       color: var(--primary);
     }
+
+    svg {
+      transition: transform 160ms var(--ease-out);
+    }
+
+    &:active svg {
+      transform: scale(0.95);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:active svg {
+        transform: none;
+      }
+    }
   }
 
   .article-anchor {
     margin-inline-start: 0.75rem;
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: opacity 150ms ease;
 
     &:focus-visible {
       opacity: 1;

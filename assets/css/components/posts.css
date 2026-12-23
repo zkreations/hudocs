@@ -27,6 +27,7 @@
   .post-card-title {
     font-size: clamp(1rem, 1.25vw, 1.125rem);
     font-weight: 500;
+    transition: color 150ms ease;
   }
 
   .post-card-date {
