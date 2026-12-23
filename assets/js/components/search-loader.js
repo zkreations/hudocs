@@ -16,7 +16,7 @@ function initSearchLoader () {
     return
   }
 
-  const { flexsearchUrl, searchUrl } = config || {}
+  const { flexsearchUrl, searchUrl, indexUrl } = config || {}
   if (!searchUrl) return
 
   let isLoading = false
@@ -26,10 +26,27 @@ function initSearchLoader () {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script')
       script.src = src
+      script.async = false
       script.onload = resolve
       script.onerror = reject
       document.head.appendChild(script)
     })
+  }
+
+  function preloadIndex () {
+    if (!indexUrl || searchBox._indexPromise) return
+    const promise = fetch(indexUrl).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load search data: ${response.status}`)
+      }
+      return response.json()
+    })
+    promise.catch(() => {
+      if (searchBox._indexPromise === promise) {
+        searchBox._indexPromise = null
+      }
+    })
+    searchBox._indexPromise = promise
   }
 
   async function loadSearch () {
@@ -37,10 +54,13 @@ function initSearchLoader () {
     isLoading = true
 
     try {
+      preloadIndex()
+      const tasks = []
       if (flexsearchUrl && !window.FlexSearch) {
-        await loadScript(flexsearchUrl)
+        tasks.push(loadScript(flexsearchUrl))
       }
-      await loadScript(searchUrl)
+      tasks.push(loadScript(searchUrl))
+      await Promise.all(tasks)
       isLoaded = true
     } catch (err) {
       isLoading = false
@@ -80,4 +100,3 @@ function initSearchLoader () {
 }
 
 initSearchLoader()
-

@@ -56,7 +56,7 @@ function initOutside () {
     const hitArea = activeTarget ? (activeTarget.querySelector('[data-dialog]') || activeTarget) : null
     const clickedInside = (hitArea && hitArea.contains(e.target)) || (activeTrigger && activeTrigger.contains(e.target))
 
-    if (!clickedInside) {
+    if (!clickedInside || (activeTarget && activeTarget.classList.contains('dropdown') && e.target.closest('a[href], button[data-theme]'))) {
       deactivateAll()
     }
   })
