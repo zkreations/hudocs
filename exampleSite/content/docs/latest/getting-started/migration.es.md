@@ -11,7 +11,7 @@ Cambios incompatibles de Hudocs 3.0. Incluye los cambios de v2.0.
 - **Ruta del módulo:** Actualiza la importación del tema en `hugo.toml` a la ruta de v3 indicada abajo.
 - **CSS personalizado:** Renombra `assets/scss/_custom.scss` a `assets/css/custom.css` y pasa de Sass a CSS nativo con variables (p. ej. `--primary`) en lugar de `$primary` y `$secondary`.
 - **Alias eliminados:** Se retiraron los nombres de v1.8 incluidos en [Parámetros renombrados](#parámetros-renombrados), además de `imageFirstEager`, `docs.*` y `code.theme`. Ver [Configuración](/es/docs/latest/getting-started/configuration/).
-- **Salidas de IA y Markdown:** Activa Copiar página, Ver como Markdown, llms.txt y llms-full.txt configurando `[outputFormats]` y `[outputs]` en `hugo.toml`. Ver [Formatos de Salida](/es/docs/latest/getting-started/configuration/#formatos-de-salida-markdown-y-llms).
+- **Salidas de IA y Markdown:** Activa Copiar página, Ver como Markdown, llms.txt y llms-full.txt configurando `[outputFormats]` y `[outputs]` en `hugo.toml`. Ver [Formatos de Salida](/es/docs/latest/getting-started/configuration/#formatos-de-salida).
 
 ```toml
 theme = "github.com/zkreations/hudocs/v3"

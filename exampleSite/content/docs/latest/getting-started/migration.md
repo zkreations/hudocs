@@ -11,7 +11,7 @@ Breaking changes for Hudocs 3.0. Includes all v2.0 changes.
 - **Module path:** Update your theme import in `hugo.toml` to the v3 path below.
 - **Custom CSS:** Rename `assets/scss/_custom.scss` to `assets/css/custom.css` and convert Sass to native CSS using custom properties (e.g. `--primary`) instead of `$primary` and `$secondary`.
 - **Removed aliases:** Legacy v1.8 names were removed, including the old keys in [Renamed Parameters](#renamed-parameters), plus `imageFirstEager`, `docs.*`, and `code.theme`. See [Configuration](/docs/latest/getting-started/configuration/).
-- **AI and Markdown outputs:** Enable Copy page, View as Markdown, llms.txt, and llms-full.txt by configuring `[outputFormats]` and `[outputs]` in `hugo.toml`. See [Output Formats](/docs/latest/getting-started/configuration/#output-formats-markdown--llms).
+- **AI and Markdown outputs:** Enable Copy page, View as Markdown, llms.txt, and llms-full.txt by configuring `[outputFormats]` and `[outputs]` in `hugo.toml`. See [Output Formats](/docs/latest/getting-started/configuration/#output-formats).
 
 ```toml
 theme = "github.com/zkreations/hudocs/v3"

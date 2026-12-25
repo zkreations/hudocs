@@ -79,7 +79,7 @@ Para mostrar una insignia en el menú, añade `badge: true`:
 ```markdown
 ---
 title: Webhooks
-icon: zap
+icon: bolt
 badge: true
 badge_text: "Nuevo"
 ---
