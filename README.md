@@ -3,7 +3,7 @@
   <h1 align="center">Hudocs</h1>
 </p>
 
-<p align="center">Documentation theme for Hugo. No Node.js dependencies and no complex deployment pipelines. Built entirely with standard Hugo's native asset pipeline.</p>
+<p align="center">Documentation theme for Hugo, built with its native asset pipeline and no Node.js dependencies.</p>
 
 <p align="center">
   <a href="https://github.com/zkreations/hudocs/blob/main/LICENSE"><img src="https://img.shields.io/github/license/zkreations/hudocs?style=for-the-badge&labelColor=030712&color=0d9488" alt="license"></a>
@@ -17,29 +17,37 @@
 
 ![cover](https://raw.githubusercontent.com/zkreations/hudocs/main/images/cover.png)
 
-## Why Hudocs?
+## At a glance
 
-- **Single-version and multi-version support:** Works for continuously evolving products (SaaS, web apps) and for software with semantic versioning. Multi-version mode generates an isolated navigation tree, search index, and version selector for each release in the same build.
-- **No Node.js required:** No `package.json`, no `node_modules`, no CI/CD orchestration beyond a standard Hugo build.
-- **Fast builds:** Hugo's native pipeline handles compilation across multiple versions and languages without added overhead.
-- **Client-side search:** Local search modal powered by [FlexSearch](https://github.com/nextapps-de/flexsearch), with isolated index files per language and version generated at build time.
-- **Performance and security:** Optimized for [Core Web Vitals](https://pagespeed.web.dev/report?url=https://hudocs.com) with an A+ rating on [Mozilla Observatory](https://observatory.mozilla.org/analyze/hudocs.com).
-- **Multilingual support (i18n):** Multi-language support linked through Hugo's i18n conventions.
-- **Authoring features:** Dark/light scheme switcher, customizable code blocks with six built-in Duotone themes, tabs (with sync and nesting), steps, hints/alerts (and GitHub-style Markdown alerts), annotated code snippets, data type badges, collapsible details, file trees, copyable AI prompts, and vendored [Meteor Icons](https://meteoricons.com/) v5 integration.
-- **Blog support:** Optional posts section with pagination, post cards, date formatting, and RSS feed.
-- **AI assistant:** Configurable dropdown in article headers with Copy page (Markdown), View as Markdown, ChatGPT, Claude, and optional MCP server actions, plus `llms.txt` and `llms-full.txt` outputs.
+| | Hudocs |
+| :--- | :--- |
+| **Build toolchain** | Standard Hugo `0.164.0+` only (no Extended, Dart Sass, Node.js, or post-build CLI) |
+| **Search index** | Built by Hugo at compile time ([FlexSearch](https://github.com/nextapps-de/flexsearch), isolated per version & language) |
+| **Versioning** | Folder-driven inside `content/docs/` (isolated sidebar, search, and switcher) |
+| **AI / LLM output** | Native `llms.txt`, `llms-full.txt`, and per-page `index.md` outputs |
+| **Interactivity** | Native HTML/CSS first; search JS loads on demand |
+| **CSS overrides** | Unlayered `assets/css/custom.css` + semantic tokens (no `!important` needed) |
+
+## Features
+
+- **Multilingual (i18n):** Standard Hugo i18n routing and translations.
+- **Performance & security:** Tuned for [Core Web Vitals](https://pagespeed.web.dev/report?url=https://hudocs.com); A+ on [Mozilla Observatory](https://observatory.mozilla.org/analyze/hudocs.com).
+- **Themes:** Light/dark switcher and 6 built-in Duotone code themes.
+- **Authoring:** GitHub-style Markdown alerts, vendored [Meteor Icons](https://meteoricons.com/) v5, and [built-in shortcodes](#shortcodes).
+- **AI page actions:** Header dropdown for Copy/View Markdown, ChatGPT, Claude, and optional MCP links.
+- **Optional blog:** Paginated posts with cards, dates, and RSS.
 
 ## Documentation
 
-Full documentation covering installation, configuration, shortcodes, translations, and customization is available at [hudocs.com](https://hudocs.com/docs/latest/getting-started/installation/).
+Installation, configuration, shortcodes, translations, and customization docs: [hudocs.com](https://hudocs.com/docs/latest/getting-started/installation/).
 
 ## Documentation Structure
 
-Hudocs adapts automatically based on your directory layout.
+The mode is inferred from the layout inside `content/docs/`.
 
-### Single-version mode
+### Single-version
 
-For products that evolve continuously without versioned releases. Place documentation directly inside `content/docs/`:
+No version dropdown; clean URLs:
 
 ```text
 content/
@@ -49,11 +57,9 @@ content/
     └── configuration.md
 ```
 
-Navigation and URLs remain clean with no version dropdown.
+### Multi-version
 
-### Multi-version mode
-
-For software with semantic versioning where users need access to older release docs. Organize versions as subdirectories inside `content/docs/`:
+Group each release in a subdirectory:
 
 ```text
 content/
@@ -71,56 +77,52 @@ content/
 
 ## Shortcodes
 
-| Shortcode | Description |
+| Shortcode | Purpose |
 | :--- | :--- |
-| `{{< steps >}}` | Renders ordered lists as numbered step-by-step guides |
-| `{{< tabs >}}` / `{{< tab >}}` | Tabbed content with automatic merging of consecutive syntax tabs |
-| `{{< annotated >}}` | Pairs code, tabs, or tables with explanatory notes |
-| `{{< type >}}` | Formats data types, expressions, and parameter structures with badge styles |
-| `{{< hint >}}` | Hint or alert block (`info`, `warning`, `danger`, `success`) |
-| `{{< button >}}` | Button with primary/secondary variants and language-aware link resolution |
-| `{{< pagelink >}}` | Styled link card with title and description |
+| `{{< steps >}}` | Numbered step-by-step lists |
+| `{{< tabs >}}` / `{{< tab >}}` | Tabbed content (synced, nested, merges consecutive syntax tabs) |
+| `{{< annotated >}}` | Code, tabs, or tables paired with notes |
+| `{{< type >}}` | Badges for data types, expressions, and parameters |
+| `{{< hint >}}` | Alert blocks (`info`, `warning`, `danger`, `success`) |
+| `{{< button >}}` | Primary/secondary buttons with i18n link resolution |
+| `{{< pagelink >}}` | Link card with title and description |
 | `{{< columns >}}` | Multi-column layout |
-| `{{< details >}}` | Native collapsible disclosure block with Markdown support |
-| `{{< prompt >}}` | Copyable AI prompt card with optional ChatGPT and Claude actions |
-| `{{< filetree >}}` | Collapsible directory tree generated from a Markdown list |
+| `{{< details >}}` | Collapsible block with Markdown support |
+| `{{< prompt >}}` | Copyable AI prompt card (optional ChatGPT/Claude links) |
+| `{{< filetree >}}` | Collapsible directory tree from a Markdown list |
 
 ## Requirements
 
-- Hugo 0.164.0 or higher (standard edition; no Extended or Dart Sass required)
+- Hugo 0.164.0+ (standard edition)
 - [Git](https://git-scm.com/downloads)
-- [Go](https://go.dev/) (required only for Hugo Modules)
+- [Go](https://go.dev/) (Hugo Modules only)
 
 ## Installation
 
-You can install Hudocs using any of the following three methods. **Hugo Modules** is the recommended method for modern Hugo projects.
+### 1. Hugo Modules (recommended)
 
-### 1. Hugo Modules (Recommended)
+Requires Go.
 
-Hugo Modules allows you to manage Hudocs as a versioned dependency without manually tracking files or submodules. Requires [Go](https://go.dev/) installed.
-
-1. Initialize Hugo modules in your site (if not already done):
+1. Initialize modules (if needed):
    ```bash
    hugo mod init github.com/your-username/my-docs
    ```
-2. Add Hudocs to your `hugo.toml`:
+2. Add the theme to `hugo.toml`:
    ```toml
    theme = "github.com/zkreations/hudocs/v3"
    ```
-3. Download the module:
+3. Fetch the module:
    ```bash
    hugo mod get github.com/zkreations/hudocs/v3
    ```
 
 ### 2. Git Submodule
 
-If you prefer not to install Go and want to pin the theme to a specific Git commit:
+No Go required; pins to a commit:
 
 ```bash
 git submodule add https://github.com/zkreations/hudocs themes/hudocs
 ```
-
-Then add the theme to your `hugo.toml`:
 
 ```toml
 theme = "hudocs"
@@ -128,13 +130,11 @@ theme = "hudocs"
 
 ### 3. Direct Clone
 
-Clone the repository directly into your `themes/` directory if you plan to modify the theme source code directly:
+Useful if you plan to edit the theme source:
 
 ```bash
 git clone https://github.com/zkreations/hudocs themes/hudocs
 ```
-
-Then add the theme to your `hugo.toml`:
 
 ```toml
 theme = "hudocs"
@@ -142,40 +142,32 @@ theme = "hudocs"
 
 ## Updating
 
-Update Hudocs according to your installation method:
-
-### Hugo Modules
-Update to the latest version:
+**Hugo Modules**
 ```bash
 hugo mod get -u github.com/zkreations/hudocs/v3
 ```
 
-### Git Submodule
-Pull the latest changes from the remote submodule:
+**Git Submodule**
 ```bash
 git submodule update --remote --merge
 ```
 
-### Direct Clone
-Pull latest changes from inside the theme directory:
+**Direct Clone**
 ```bash
 git -C themes/hudocs pull
 ```
 
 ## Quick Start
 
-If you installed via Git Submodule or Direct Clone, bootstrap your site with the `exampleSite` files:
+With Git Submodule or Direct Clone:
 
 ```bash
-# Copy example configuration and content
 cp themes/hudocs/exampleSite/hugo.toml .
 cp -R themes/hudocs/exampleSite/content .
-
-# Start the local development server
 hugo server
 ```
 
-If you installed via Hugo Modules, copy or download the [`exampleSite`](https://github.com/zkreations/hudocs/tree/main/exampleSite) files from GitHub, then run:
+With Hugo Modules, copy the [`exampleSite`](https://github.com/zkreations/hudocs/tree/main/exampleSite) files from GitHub, then run:
 
 ```bash
 hugo server
@@ -183,16 +175,16 @@ hugo server
 
 ## Contributions
 
-Contributions are welcome. Please keep these principles in mind:
+Contributions are welcome. Keep these guidelines in mind:
 
-- Keep configuration simple and avoid unnecessary complexity.
-- Favor native HTML and CSS over JavaScript wherever possible.
+- Keep configuration minimal.
+- Prefer native HTML and CSS over JavaScript.
 - Respect user-level customization hooks and tokens.
 
 ## Support
 
-If you find this project useful, consider [starring it on GitHub](https://github.com/zkreations/hudocs/stargazers) or [buying me a coffee](https://ko-fi.com/zkreations) to support ongoing maintenance.
+If this theme is useful, you can [star the repo](https://github.com/zkreations/hudocs/stargazers) or [buy me a coffee](https://ko-fi.com/zkreations).
 
 ## License
 
-**Hudocs** is licensed under the [MIT License](LICENSE)
+[MIT License](LICENSE)
