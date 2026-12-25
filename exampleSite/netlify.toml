@@ -7,7 +7,7 @@
     X-Frame-Options = "sameorigin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "geolocation=(self), microphone=(), camera=()"
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate, no-transform"
 
 [[headers]]
   for = "/css/*"
