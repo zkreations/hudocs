@@ -4,8 +4,8 @@ try {
 } catch {}
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
-const theme = (!storedTheme || storedTheme === 'system')
-  ? (prefersDark ? 'dark' : 'light')
-  : storedTheme
+const theme = (storedTheme === 'light' || storedTheme === 'dark')
+  ? storedTheme
+  : (prefersDark ? 'dark' : 'light')
 
 document.documentElement.classList.add(theme)

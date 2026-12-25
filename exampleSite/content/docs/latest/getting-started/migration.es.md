@@ -3,118 +3,54 @@ title: Migración
 weight: 4
 ---
 
-Esta guía resume los cambios incompatibles y modificaciones necesarias al actualizar un sitio de documentación a Hudocs 2.0.
+Cambios incompatibles de Hudocs 3.0. Incluye los cambios de v2.0.
 
-## Estructura del Directorio de Contenido
+## De 2.0 a 3.0
 
-En Hudocs 1.8, las versiones de documentación se ubicaban directamente en la raíz de `content/`:
+- **Hugo estándar:** Ya no se requiere Hugo Extended ni Dart Sass. Instala Hugo estándar 0.164.0 o superior.
+- **Ruta del módulo:** Actualiza la importación del tema en `hugo.toml` a la ruta de v3 indicada abajo.
+- **CSS personalizado:** Renombra `assets/scss/_custom.scss` a `assets/css/custom.css` y pasa de Sass a CSS nativo con variables (p. ej. `--primary`) en lugar de `$primary` y `$secondary`.
+- **Alias eliminados:** Se retiraron los nombres de v1.8 incluidos en [Parámetros renombrados](#parámetros-renombrados), además de `imageFirstEager`, `docs.*` y `code.theme`. Ver [Configuración](/es/docs/latest/getting-started/configuration/).
+- **Salidas de IA y Markdown:** Activa Copiar página, Ver como Markdown, llms.txt y llms-full.txt configurando `[outputFormats]` y `[outputs]` en `hugo.toml`. Ver [Formatos de Salida](/es/docs/latest/getting-started/configuration/#formatos-de-salida).
 
-```text
-# Hudocs 1.8 (Anterior)
-content/
-└── 1.0/
-    ├── _index.md
-    └── ...
+```toml
+theme = "github.com/zkreations/hudocs/v3"
 ```
 
-En Hudocs 2.0, toda la documentación se centraliza bajo una sección dedicada, por defecto `content/docs/`:
+## De 1.8 a 3.0
 
-```text
-# Hudocs 2.0 (Nuevo)
-content/
-└── docs/
-    ├── _index.md
-    ├── latest/
-    │   ├── _index.md
-    │   └── ...
-    └── 1.8/
-        ├── _index.md
-        └── ...
-```
+Los cambios introducidos en v2.0 siguen vigentes en v3.0.
 
-Mueve los directorios de versiones dentro de `content/docs/`. Esto mantiene la raíz de `content/` limpia para páginas independientes y artículos de blog.
+### Directorio de contenido
 
-## Shortcodes Eliminados
+Mueve las carpetas de versiones dentro de `content/docs/`:
 
-### Shortcode Table
+{{< tabs >}}
+{{< tab "1.8" >}}
+{{< filetree >}}
+- content/
+  - 1.0/
+    - _index.md
+{{< /filetree >}}
+{{< /tab >}}
+{{< tab "3.0" >}}
+{{< filetree >}}
+- content/
+  - docs/
+    - _index.md
+    - latest/
+    - 1.8/
+{{< /filetree >}}
+{{< /tab >}}
+{{< /tabs >}}
 
-En Hudocs 1.8, para que una tabla fuese adaptable a pantallas móviles era obligatorio envolverla con el shortcode `table`:
+### Shortcodes y separadores
 
-```markdown
-{{</* table */>}}
-| Cabecera 1 | Cabecera 2 |
-| :--------- | :--------- |
-| Valor A    | Valor B    |
-{{</* /table */>}}
-```
-
-En Hudocs 2.0, el shortcode `table` fue **eliminado**. Retira las etiquetas de apertura y cierre de `table`. Hudocs utiliza el hook nativo `render-table.html` de Hugo para envolver automáticamente cualquier tabla Markdown estándar en un contenedor con desplazamiento horizontal adaptable.
-
-### Shortcode Code
-
-En Hudocs 1.8, la presentación de código avanzado dependía del shortcode `code`:
-
-```markdown
-{{</* code lang="js" */>}}
-console.log("Hola mundo");
-<---->
-Nota explicativa.
-{{</* /code */>}}
-```
-
-En Hudocs 2.0, el shortcode `code` fue **eliminado**:
-
-* **Bloques de código estándar:** Utiliza los bloques cercados nativos de Hugo con atributos de Chroma (ej. `{filename="main.js" linenos=true hl_lines=[1]}`).
-* **Código con explicaciones:** Utiliza el nuevo shortcode `annotated`.
-* **Pestañas de código:** Utiliza los shortcodes generales `tabs` y `tab`.
-
-## Cambio de Delimitadores
-
-En Hudocs 1.8, los shortcodes `columns` y `code` utilizaban el separador `<---->` para dividir bloques internos:
-
-```markdown
-{{</* columns */>}}
-Columna izquierda
-<---->
-Columna derecha
-{{</* /columns */>}}
-```
-
-En Hudocs 2.0, reemplaza todos los delimitadores `<---->` por líneas divisorias horizontales estándar de Markdown (`---`) o `<!-- split -->`:
-
-```markdown
-{{</* columns */>}}
-Columna izquierda
----
-Columna derecha
-{{</* /columns */>}}
-```
-
-## Parámetros de Configuración Renombrados
-
-Las opciones de configuración en `hugo.toml` dentro de `[params]` fueron estandarizadas con prefijos semánticos (`docs_`, `brand_`, `footer_`):
-
-| Parámetro v1.8       | Parámetro v2.0       | Descripción                                       |
-| :------------------- | :------------------- | :------------------------------------------------ |
-| `github_repo_edit`   | `docs_edit_url`      | URL base para el botón "Editar página".           |
-| `main_icon`          | `brand_icon`         | Icono de Meteor Icons en la cabecera.             |
-| `main_logo`          | `brand_logo`         | Ruta al logotipo de cabecera.                     |
-| `badge_text`         | `docs_badge_text`    | Texto por defecto en insignias de documentación.  |
-| `badge_url`          | `docs_badge_url`     | Enlace por defecto en insignias de documentación. |
-| `expand_tree`        | `docs_expand_tree`   | Expandir todas las secciones de navegación.       |
-| `pagination`         | `docs_pagination`    | Activar enlaces de página anterior/siguiente.     |
-| `date_format`        | `footer_date_format` | Formato de fecha de modificación en el pie.       |
-| `copyright`          | `footer_copyright`   | Texto del aviso de copyright en el pie.           |
-
-Actualiza tu archivo `hugo.toml` para utilizar los nuevos identificadores canónicos.
-
-## Cambios en la Sintaxis de Shortcodes
-
-### Shortcode Tab
-
-En Hudocs 1.8, `tab` funcionaba asociado al shortcode `code` y recibía argumentos posicionales de lenguaje y archivo.
-
-En Hudocs 2.0, `tab` es un shortcode independiente que se anida dentro de `tabs` y recibe el título de la pestaña como primer argumento o parámetro nombrado:
+- **table eliminado:** Quita las etiquetas; las tablas Markdown tienen desplazamiento horizontal mediante `render-table.html`.
+- **code eliminado:** Usa bloques de código con opciones de Chroma, `annotated` para notas, o `tabs` y `tab` para pestañas.
+- **Separadores:** Reemplaza `<---->` por `---` o `<!-- split -->`.
+- **tab:** Ahora es independiente dentro de `tabs`; pasa la etiqueta como primer argumento o con `title`.
+- **pagelink:** Usa `title` y `description` (o `subtitle`) en lugar de `name`. En páginas internas los metadatos se resuelven automáticamente salvo que se desactive con `pagelink_auto = false` o `auto=false`.
 
 ````markdown
 {{</* tabs */>}}
@@ -124,12 +60,20 @@ console.log("Hola");
 ```
 {{</* /tab */>}}
 {{</* /tabs */>}}
+
+{{</* pagelink href="/docs/latest/getting-started" */>}}
 ````
 
-### Parámetros de Page Link
+### Parámetros renombrados
 
-En Hudocs 1.8, `pagelink` utilizaba `name` para indicar la procedencia. En Hudocs 2.0, utiliza `title` para el título principal y `description` (o `subtitle`) para el texto secundario:
-
-```markdown
-{{</* pagelink href="/docs/latest/getting-started" title="Empezando" description="Guía de configuración" icon="rocket" */>}}
-```
+| 1.8                | 3.0                  | Uso                        |
+| :----------------- | :------------------- | :------------------------- |
+| `github_repo_edit` | `docs_edit_url`      | URL base de "Editar"       |
+| `main_icon`        | `brand_icon`         | Icono de cabecera          |
+| `main_logo`        | `brand_logo`         | Ruta del logo              |
+| `badge_text`       | `docs_badge_text`    | Texto por defecto (badge)  |
+| `badge_url`        | `docs_badge_url`     | URL por defecto (badge)    |
+| `expand_tree`      | `docs_expand_tree`   | Expandir barra lateral     |
+| `pagination`       | `docs_pagination`    | Enlaces anterior/siguiente |
+| `date_format`      | `footer_date_format` | Formato de fecha del pie   |
+| `copyright`        | `footer_copyright`   | Texto de copyright         |

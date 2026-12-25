@@ -1,6 +1,6 @@
 {{- $docsContext := partialCached "docs-context" . (or .Path .RelPermalink) -}}
-{{- $logo := or site.Params.brand_logo site.Params.main_logo -}}
-{{- $main_icon := or site.Params.brand_icon site.Params.main_icon | default "book-open" -}}
+{{- $logo := partialCached "brand-logo" "brand-logo" -}}
+{{- $main_icon := site.Params.brand_icon | default "book-open" -}}
 {{- $title := site.Title -}}
 
 <div class="container">
@@ -13,10 +13,10 @@
       {{- end -}}
       <a class="header-logo has-icon i-md" href='{{ "/" | relLangURL }}'>
         {{- if $logo -}}
-          <img class="header-logo-image" src="{{- $logo -}}" alt="{{- $title -}}">
+          <img class="header-logo-image" src="{{ $logo }}" alt="{{ $title }}">
         {{- else -}}
           {{- with $main_icon -}}
-            {{ partial "svg" (dict "icon" . "class" "header-logo-icon" ) }}
+            {{ partial "svg" (dict "icon" . "class" "header-logo-icon") }}
           {{- end -}}
           {{- $title -}}
         {{- end -}}
@@ -27,7 +27,7 @@
       {{- if and $docsContext.isDoc $docsContext.versionPage -}}
         <button class="search-toggle has-icon" data-outside="search-box" aria-label='{{ i18n "search" }}' aria-haspopup="dialog" aria-expanded="false" aria-controls="search-box">
           {{ partial "svg" (dict "icon" "search") }}
-          <span class="search-info">{{- i18n "search_in_doc" -}} <kbd>Ctrl K</kbd></span>
+          <span class="search-info">{{- i18n "search_in_doc" -}} <kbd>Ctrl K</kbd> <kbd>/</kbd></span>
         </button>
       {{- end -}}
 
@@ -36,17 +36,17 @@
           {{ partial "svg" (dict "icon" "sun") }}
           {{ partial "svg" (dict "icon" "moon") }}
         </button>
-        <div class="dropdown" id="docs-mode" role="region" aria-label='{{ i18n "change_theme" }}'>
+        <div class="dropdown scrollable" id="docs-mode" role="region" aria-label='{{ i18n "change_theme" }}'>
           <div class="list theme-handle">
-            <button class="list-link has-icon" data-theme="system" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="system" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "laptop") }}
               {{ i18n "auto" }}
             </button>
-            <button class="list-link has-icon" data-theme="light" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="light" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "sun") }}
               {{ i18n "light" }}
             </button>
-            <button class="list-link has-icon" data-theme="dark" type="button" aria-pressed="false">
+            <button class="list-item" data-theme="dark" type="button" aria-pressed="false">
               {{ partial "svg" (dict "icon" "moon") }}
               {{ i18n "dark" }}
             </button>
@@ -60,10 +60,10 @@
             <button class="header-item lang-toggle tooltip" data-outside="docs-language" aria-label='{{ i18n "languages" }}' aria-haspopup="true" aria-expanded="false" aria-controls="docs-language">
               {{ partial "svg" (dict "icon" "language") }}
             </button>
-            <div class="dropdown" id="docs-language" role="region" aria-label='{{ i18n "languages" }}'>
+            <div class="dropdown scrollable" id="docs-language" role="region" aria-label='{{ i18n "languages" }}'>
               <div class="list">
                 {{- range . -}}
-                  <a class="list-link {{ if eq .Language $.Page.Language }}is-active{{ end }}"{{ if eq .Language $.Page.Language }} aria-current="page"{{ end }} href="{{ .Permalink }}">
+                  <a class="list-item {{ if eq .Language $.Page.Language }}is-active{{ end }}"{{ if eq .Language $.Page.Language }} aria-current="page"{{ end }} href="{{ .Permalink }}">
                     {{ .Language.Label }}
                   </a>
                 {{- end -}}
@@ -78,13 +78,13 @@
           <button class="header-item version-toggle capitalize" data-outside="docs-versions" aria-label='{{ i18n "versions" }}' aria-haspopup="true" aria-expanded="false" aria-controls="docs-versions" id="current-version">
             {{ with $docsContext.version }}{{ . }}{{ else }}{{ i18n "versions" }}{{ end }}
           </button>
-          <div class="dropdown" id="docs-versions" role="region" aria-label='{{ i18n "versions" }}'>
+          <div class="dropdown scrollable" id="docs-versions" role="region" aria-label='{{ i18n "versions" }}'>
             <div class="list">
               {{- range $docsContext.versionPages -}}
-                <a class="list-link {{ if eq . $docsContext.versionPage }}is-active{{ end }}"{{ if eq . $docsContext.versionPage }} aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ partial "title" . }}</a>
+                <a class="list-item {{ if eq . $docsContext.versionPage }}is-active{{ end }}"{{ if eq . $docsContext.versionPage }} aria-current="page"{{ end }} href="{{ .RelPermalink }}">{{ partial "title" . }}</a>
               {{- end -}}
               {{- with $docsContext.docsSection -}}
-                <a class="list-link" href="{{ .RelPermalink }}">{{ i18n "versions" }}</a>
+                <a class="list-item" href="{{ .RelPermalink }}">{{ i18n "versions" }}</a>
               {{- end -}}
             </div>
           </div>

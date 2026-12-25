@@ -1,0 +1,163 @@
+{{- $raw := . -}}
+{{- $page := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $raw = .Content -}}
+  {{- $page = .Page -}}
+{{- end -}}
+{{- $raw = replace $raw "\r\n" "\n" -}}
+{{- $lines := split $raw "\n" -}}
+{{- $out := slice -}}
+{{- $inFence := false -}}
+{{- $fenceChar := "" -}}
+{{- $fenceLen := 0 -}}
+{{- $inHint := false -}}
+{{- $autoPagelink := ne site.Params.pagelink_auto false -}}
+
+{{- range $lines -}}
+  {{- $line := . -}}
+  {{- $trimmed := strings.TrimLeft " \t" $line -}}
+
+  {{- if $inFence -}}
+    {{- $closePattern := printf "^%s{%d,}\\s*$" $fenceChar $fenceLen -}}
+    {{- if findRE $closePattern $trimmed -}}
+      {{- $inFence = false -}}
+      {{- $fenceChar = "" -}}
+      {{- $fenceLen = 0 -}}
+    {{- end -}}
+    {{- if $inHint -}}
+      {{- $out = $out | append (printf "> %s" $line) -}}
+    {{- else -}}
+      {{- $out = $out | append $line -}}
+    {{- end -}}
+  {{- else if or (hasPrefix $trimmed "```") (hasPrefix $trimmed "~~~") -}}
+    {{- $char := substr $trimmed 0 1 -}}
+    {{- $marker := index (findRE (printf "^%s+" $char) $trimmed) 0 -}}
+    {{- $inFence = true -}}
+    {{- $fenceChar = $char -}}
+    {{- $fenceLen = len $marker -}}
+    {{- if $inHint -}}
+      {{- $out = $out | append (printf "> %s" $line) -}}
+    {{- else -}}
+      {{- $out = $out | append $line -}}
+    {{- end -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*hint(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
+    {{- $inHint = true -}}
+    {{- $type := "NOTE" -}}
+    {{- $title := "" -}}
+    {{- $typeNamed := findRESubmatch `type="([^"]+)"` $line -}}
+    {{- $typePos := findRESubmatch `\{\{[<%]\s*hint\s+"?([a-zA-Z0-9_-]+)"?` $line -}}
+    {{- if $typeNamed -}}
+      {{- $type = upper (index (index $typeNamed 0) 1) -}}
+    {{- else if $typePos -}}
+      {{- $cand := index (index $typePos 0) 1 -}}
+      {{- if not (in (slice "icon" "title" "type") (lower $cand)) -}}
+        {{- $type = upper $cand -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $titleMatch := findRESubmatch `title="([^"]+)"` $line -}}
+    {{- if $titleMatch -}}
+      {{- $title = printf " %s" (index (index $titleMatch 0) 1) -}}
+    {{- end -}}
+    {{- $out = $out | append (printf "> [!%s]%s" $type $title) -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/hint\s*[>%]\}\}\s*$` $line -}}
+    {{- $inHint = false -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/?(?:steps|columns|tabs|annotated|filetree)(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/(?:tab|details|prompt)\s*[>%]\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*<!--\s*split\s*-->\s*$` $line -}}
+    {{- $out = $out | append "" -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*(?:tab|details|prompt)(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
+    {{- $titleMatch := findRESubmatch `title="([^"]+)"` $line -}}
+    {{- $posMatch := findRESubmatch `\{\{[<%]\s*(?:tab|details|prompt)\s+"([^"]+)"` $line -}}
+    {{- $label := "" -}}
+    {{- if $titleMatch -}}
+      {{- $label = index (index $titleMatch 0) 1 -}}
+    {{- else if $posMatch -}}
+      {{- $label = index (index $posMatch 0) 1 -}}
+    {{- end -}}
+    {{- if $label -}}
+      {{- if $inHint -}}
+        {{- $out = $out | append (printf "> **%s**" $label) -}}
+        {{- $out = $out | append ">" -}}
+      {{- else -}}
+        {{- $out = $out | append "" -}}
+        {{- $out = $out | append (printf "**%s**" $label) -}}
+        {{- $out = $out | append "" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*(?:button|pagelink)\s+(?:"[^"]*"|[^">%])*[>%]\}\}\s*$` $line -}}
+    {{- $isPagelink := findRE `^\s*\{\{[<%]\s*pagelink\s+` $line -}}
+    {{- $hrefM := findRESubmatch `href="([^"]+)"` $line -}}
+    {{- $labelM := findRESubmatch `(?:title|name|text)="([^"]+)"` $line -}}
+    {{- $descM := findRESubmatch `(?:description|subtitle)="([^"]+)"` $line -}}
+    {{- $posM := findRESubmatch `\{\{[<%]\s*(?:button|pagelink)\s+"([^"]+)"(?:\s+"([^"]+)")?` $line -}}
+    {{- $href := "" -}}
+    {{- $label := "" -}}
+    {{- $desc := "" -}}
+    {{- if $hrefM -}}
+      {{- $href = index (index $hrefM 0) 1 -}}
+    {{- else if $posM -}}
+      {{- $href = index (index $posM 0) 1 -}}
+    {{- end -}}
+    {{- if $labelM -}}
+      {{- $label = index (index $labelM 0) 1 -}}
+    {{- else if and $posM (gt (len (index $posM 0)) 2) -}}
+      {{- $label = index (index $posM 0) 2 -}}
+    {{- end -}}
+    {{- with $descM -}}
+      {{- $desc = index (index . 0) 1 -}}
+    {{- end -}}
+    {{- if and $isPagelink $page $autoPagelink $href (or (not $label) (not $desc)) (not (findRE `auto="?false"?` $line)) -}}
+      {{- $u := urls.Parse $href -}}
+      {{- $scheme := lower $u.Scheme -}}
+      {{- $isExt := or (in (slice "http" "https") $scheme) (hasPrefix $href "//") -}}
+      {{- $isSpec := or (hasPrefix $href "#") (and $scheme (not (in (slice "http" "https") $scheme))) -}}
+      {{- if and (not $isExt) (not $isSpec) -}}
+        {{- $lookupPath := $u.Path -}}
+        {{- $langPrefix := printf "/%s" $page.Language.Lang -}}
+        {{- if eq $lookupPath $langPrefix -}}
+          {{- $lookupPath = "/" -}}
+        {{- else if hasPrefix $lookupPath (printf "%s/" $langPrefix) -}}
+          {{- $lookupPath = strings.TrimPrefix $langPrefix $lookupPath -}}
+        {{- end -}}
+        {{- $targetPage := false -}}
+        {{- if or (eq $lookupPath "") (eq $lookupPath "/") -}}
+          {{- $targetPage = site.Home -}}
+        {{- else if hasPrefix $lookupPath "/" -}}
+          {{- $targetPage = site.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+        {{- else -}}
+          {{- $targetPage = $page.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+        {{- end -}}
+        {{- with $targetPage -}}
+          {{- if not $label -}}
+            {{- $label = partial "title" . -}}
+          {{- end -}}
+          {{- if and (not $descM) .Description -}}
+            {{- $desc = .Description -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $label -}}
+      {{- $label = $href -}}
+    {{- end -}}
+    {{- $mdLink := printf "[%s](%s)" $label $href -}}
+    {{- with $desc -}}
+      {{- $mdLink = printf "%s — %s" $mdLink . -}}
+    {{- end -}}
+    {{- if $inHint -}}
+      {{- $out = $out | append (printf "> %s" $mdLink) -}}
+    {{- else -}}
+      {{- $out = $out | append $mdLink -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $processed := replaceRE `\{\{[<%]\s*type\s+(?:(?:name|type)=)?"([^"]+)"\s*[>%]\}\}` "`$1`" $line -}}
+    {{- $processed = replaceRE `\{\{[<%]\s*type\s+(?:(?:name|type)=)?([a-zA-Z0-9_\[\]<>|?-]+)\s*[>%]\}\}` "`$1`" $processed -}}
+    {{- if $inHint -}}
+      {{- $out = $out | append (cond (eq $processed "") ">" (printf "> %s" $processed)) -}}
+    {{- else -}}
+      {{- $out = $out | append $processed -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (delimit $out "\n" | replaceRE `\n{3,}` "\n\n" | strings.TrimSpace) -}}

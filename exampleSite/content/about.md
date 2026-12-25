@@ -1,7 +1,6 @@
 ---
 title: About the project
 description: General information about Hudocs and standalone pages.
-icon: info
 ---
 
 Hudocs is a [Hugo](https://gohugo.io/) theme for building technical documentation. In addition to documentation pages, a project can include standalone pages for general information that does not belong to a specific documentation version.

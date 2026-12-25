@@ -7,6 +7,7 @@ import { createCombobox } from './combobox'
   const input = document.getElementById('search-input')
   const results = document.getElementById('search-results')
   const configEl = document.getElementById('search-config')
+  const searchBox = document.getElementById('search-box')
 
   if (!input || !results || !configEl) return
 
@@ -26,6 +27,7 @@ import { createCombobox } from './combobox'
   const queryCache = new Map()
   const MAX_CACHE_SIZE = 50
   let debounceTimer = null
+  let searchSeq = 0
 
   function setCache (key, value) {
     if (queryCache.size >= MAX_CACHE_SIZE) {
@@ -49,7 +51,9 @@ import { createCombobox } from './combobox'
     if (loader.isReady() || loader.isLoading()) return
 
     try {
-      await loader.loadIndex(indexUrl, onLoadingChange)
+      const preloaded = searchBox ? searchBox._indexPromise : null
+      if (searchBox) searchBox._indexPromise = null
+      await loader.loadIndex(indexUrl, onLoadingChange, preloaded)
       if (input.value.trim()) {
         search()
       }
@@ -61,6 +65,7 @@ import { createCombobox } from './combobox'
   }
 
   async function search () {
+    const seq = ++searchSeq
     const query = input.value.trim()
     if (!query) {
       clearResults(results)
@@ -91,6 +96,7 @@ import { createCombobox } from './combobox'
 
     try {
       const hits = await loader.search(query, 50)
+      if (seq !== searchSeq || input.value.trim() !== query) return
 
       if (hits.length === 0) {
         setCache(cacheKey, { hits: [], grouped: null, regex: null })
@@ -106,6 +112,7 @@ import { createCombobox } from './combobox'
       const items = renderResults(results, grouped, regex)
       combobox.setItems(items)
     } catch (error) {
+      if (seq !== searchSeq) return
       console.error('Search error:', error)
       combobox.reset()
       showErrorState(results, i18n.searchError)

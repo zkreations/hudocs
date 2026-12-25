@@ -1,0 +1,18 @@
+{{- $title := .Get "title" | default (.Get 0) | default "" | strings.TrimSpace -}}
+{{- $open := eq (lower (printf "%v" (.Get "open" | default "false"))) "true" -}}
+{{- $id := .Get "id" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+
+{{- if not $title -}}
+  {{- errorf "%s: missing 'title' parameter for 'details' shortcode." .Position -}}
+{{- end -}}
+
+<details class="details{{ with $class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $open }} open{{ end }}>
+  <summary class="details-summary">
+    {{- partial "svg" (dict "icon" "chevron-right" "class" "details-icon i-sm") -}}
+    <span>{{ $title }}</span>
+  </summary>
+  <div class="details-content">
+    {{- .Page.RenderString .Inner -}}
+  </div>
+</details>

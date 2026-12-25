@@ -41,10 +41,41 @@ enableGitInfo = true
 
 ### disableKinds
 
-Disables content types that are not needed for a documentation site. This prevents Hugo from generating taxonomy pages, term pages, and RSS feeds.
+Disables content types that are not needed for a documentation site. In `exampleSite/hugo.toml`, taxonomies and terms are disabled while RSS remains enabled for the posts section:
 
 ```toml
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term"]
+```
+
+Add `"RSS"` to the list if you do not use a blog section or RSS feeds.
+
+## Output Formats
+
+Hudocs supports per-page Markdown outputs (`index.md`) used by the AI Assistant actions ("Copy page" and "View as Markdown"), as well as site-level `llms.txt` and `llms-full.txt` indexes. Declare them in `hugo.toml`:
+
+```toml
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.llmsfull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "llms", "llmsfull"]
+  section = ["HTML", "RSS", "markdown"]
+  page = ["HTML", "markdown"]
 ```
 
 ## Internationalization
@@ -115,6 +146,22 @@ When set to `true`, the first image in a page is loaded eagerly with `loading="e
 image_first_eager = true
 ```
 
+#### env
+
+Optional environment override checked by `robots.txt` alongside `hugo.IsProduction`. When set to `"production"`, `robots.txt` allows crawling (`Disallow:`).
+
+```toml
+env = "production"
+```
+
+#### pagelink_auto
+
+When set to `true`, the `pagelink` shortcode automatically resolves `title`, `description`, and `icon` from internal target pages when omitted. Set to `false` to require explicit labels. The default value is `true`.
+
+```toml
+pagelink_auto = true
+```
+
 ### Branding
 
 #### brand_icon
@@ -127,10 +174,10 @@ brand_icon = "book-open"
 
 #### brand_logo
 
-Path to an image used as the logo. When defined, it replaces both the icon configured via `brand_icon` and the site title.
+Path to an image used as the logo. When defined, it replaces both the icon configured via `brand_icon` and the site title. Local paths are resolved first from `assets/` (`resources.Get`) and otherwise via `relURL` (e.g. `static/`). External `http(s)` URLs are used as-is.
 
 ```toml
-brand_logo = "images/logo.svg"
+brand_logo = "logo.svg"
 ```
 
 ### Documentation
@@ -199,6 +246,22 @@ Controls the AI Assistant action button in the header of documentation articles.
 docs_ai = true
 ```
 
+#### docs_copy_markdown
+
+Controls the "Copy page" Markdown action inside the AI Assistant dropdown. The default value is `true`.
+
+```toml
+docs_copy_markdown = true
+```
+
+#### docs_view_markdown
+
+Controls the "View as Markdown" action inside the AI Assistant dropdown. The default value is `true`.
+
+```toml
+docs_view_markdown = true
+```
+
 #### docs_chatgpt
 
 Controls the "Open in ChatGPT" action inside the AI Assistant dropdown. The default value is `true`.
@@ -213,6 +276,14 @@ Controls the "Open in Claude" action inside the AI Assistant dropdown. The defau
 
 ```toml
 docs_claude = true
+```
+
+#### docs_mcp_url
+
+Optional URL of an external Model Context Protocol (MCP) server for your documentation. When set, adds a "Copy MCP URL" action to the AI Assistant dropdown.
+
+```toml
+docs_mcp_url = "https://docs.example.com/mcp"
 ```
 
 ### Code Blocks

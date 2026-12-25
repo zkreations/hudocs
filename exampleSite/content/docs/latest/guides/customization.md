@@ -3,40 +3,25 @@ title: Customization
 weight: 6
 ---
 
-Hudocs organizes its styling using CSS cascade layers (`@layer`) and semantic design tokens defined through CSS custom properties in `_tokens.scss`. You can customize the look and feel of your documentation without modifying the theme's core files.
+Hudocs organizes its styling using CSS cascade layers (`@layer`) and semantic design tokens defined through CSS custom properties in `tokens.css`. You can customize the look and feel of your documentation without modifying the theme's core files.
 
 ## Overriding Styles
 
-To customize styles, create an `assets/scss/_custom.scss` file in your Hugo project:
+To customize styles, create an `assets/css/custom.css` file in your Hugo project:
 
-```text
-my-project/
-├── assets/
-│   └── scss/
-│       └── _custom.scss
-└── hugo.toml
-```
+{{< filetree >}}
+- my-project/
+  - assets/
+    - css/
+      - custom.css
+  - hugo.toml
+{{< /filetree >}}
 
-Because Hudocs imports `_custom.scss` outside of cascade layers, unlayered rules in your custom file naturally take precedence over theme styles without requiring high-specificity selectors or `!important`.
-
-## SCSS Variables
-
-Hudocs defines base color variables using Sass `!default` flags. You can override these variables before the theme rules are evaluated:
-
-| Variable     | Default   | Description                   |
-| :----------- | :-------- | :---------------------------- |
-| `$primary`   | `#0f766e` | Default primary brand color.  |
-| `$secondary` | `#4338ca` | Secondary accent color.       |
-
-```scss
-// assets/scss/_custom.scss
-$primary: #2563eb;
-$secondary: #7c3aed;
-```
+Because Hudocs imports `custom.css` outside of cascade layers, unlayered rules in your custom file naturally take precedence over theme styles without requiring high-specificity selectors or `!important`.
 
 ## CSS Design Tokens
 
-All visual properties in Hudocs are mapped to CSS custom properties defined in `:root`. You can customize them in your `_custom.scss` by targeting `:root` (for light mode or universal values) or `:root.dark` (for dark mode).
+All visual properties in Hudocs are mapped to CSS custom properties defined in `:root`. You can customize them in your `custom.css` by targeting `:root` (for light mode or universal values) or `:root.dark` (for dark mode).
 
 ### Layout and Dimensions
 
@@ -49,7 +34,11 @@ These variables control the page layout, spacing, and component dimensions:
 | `--space-block`        | `clamp(1.5rem, 2vw, 1.75rem)`           | Vertical spacing between major layout areas.|
 | `--header-height`      | `70px`                                  | Height of the top navigation bar.           |
 | `--aside-width`        | `246px`                                 | Width of the sidebar navigation.            |
-| `--timing`             | `cubic-bezier(0.7, 0.006, 0.2, 1)`      | Global transition timing curve.             |
+| `--ease-out`           | `cubic-bezier(0.23, 1, 0.32, 1)`        | Standard easing curve for interactive UI.   |
+| `--ease-drawer`        | `cubic-bezier(0.32, 0.72, 0, 1)`        | Easing curve for mobile drawer transitions. |
+| `--timing`             | `var(--ease-out)`                       | Alias for the global transition curve.      |
+| `--shadow-sm`          | `0px 1px 2px rgb(0 0 0 / 10%)`          | Subtle elevation shadow (`40%` in dark).    |
+| `--shadow-lg`          | `0px 5px 10px rgb(0 0 0 / 20%)`         | Overlay shadow for dialogs and dropdowns.   |
 
 ### Typography
 
@@ -68,6 +57,7 @@ Brand tokens define primary and secondary accent roles and their corresponding c
 | `--on-primary`             | `#ffffff`       | `#09090b`      | Text color on primary background.            |
 | `--primary-container`      | `12% primary`   | `12% primary`  | Tinted background for active items and tags. |
 | `--on-primary-container`   | `var(--primary)`| `var(--primary)`| Text color on primary container backgrounds. |
+| `--primary-selection`      | `15% primary`   | `30% primary`   | Text selection highlight color.              |
 | `--secondary`              | `#4338ca`       | `#818cf8`      | Secondary accent color.                      |
 | `--on-secondary`           | `#ffffff`       | `#09090b`      | Text color on secondary background.          |
 | `--secondary-container`    | `12% secondary` | `12% secondary`| Tinted background for secondary tags.        |
@@ -95,6 +85,8 @@ Surfaces define backgrounds for the page, containers, menus, and elevated elemen
 | `--on-surface-muted`   | `#71717a`       | `#a1a1aa`      | Dimmed or disabled text.                     |
 | `--outline`            | `#d4d4d8`       | `#27272a`      | Dividers, borders, and input outlines.       |
 | `--scrim`              | `rgb(0 0 0 / 50%)` | `rgb(0 0 0 / 50%)` | Backdrop overlay for modals and dialogs. |
+| `--scrollbar-track`    | `var(--surface-container)` | `var(--surface-container)` | Scrollbar track color.     |
+| `--scrollbar-thumb`    | `var(--outline)` | `var(--outline)` | Scrollbar thumb color.                      |
 
 ### Feedback and Status
 
@@ -127,32 +119,35 @@ These tokens control code block backgrounds, text, and selection colors:
 | :------------------- | :-------------- | :------------- | :------------------------------------ |
 | `--syntax-bg`        | `#18181b`       | `#09090b`      | Background of code blocks.            |
 | `--syntax-bg-deep`   | `#09090b`       | `#000000`      | Deeper background for code headers.   |
+| `--syntax-gutter`    | `var(--syntax-bg-deep)` | `var(--syntax-bg-deep)` | Background for code headers and line-number gutters. |
 | `--syntax-fg`        | `var(--syntax-uno-2)` | `var(--syntax-uno-2)` | Default text in code blocks.  |
+| `--syntax-muted`     | `var(--syntax-uno-4)` | `var(--syntax-uno-4)` | Labels, icons, and line numbers. |
 | `--syntax-comment`   | `var(--syntax-uno-5)` | `var(--syntax-uno-5)` | Comment lines.                |
 | `--syntax-keyword`   | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Language keywords.            |
 | `--syntax-string`    | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Quoted string literals.       |
-| `--syntax-selection` | `color-mix(...)`| `color-mix(...)`| Selected text inside code blocks.     |
+| `--syntax-selection` | `color-mix(...)`| `color-mix(...)`| Highlighted line background.         |
+| `--syntax-selection-border` | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Accent border for highlighted lines. |
+| `--syntax-error`     | `var(--error)`  | `var(--error)` | Syntax error token color.             |
+
+Each built-in Duotone code theme overrides the palette slots `--syntax-uno-1`, `--syntax-uno-2`, `--syntax-uno-4`, `--syntax-uno-5`, `--syntax-duo-1`, `--syntax-duo-2`, and `--syntax-duo-3`. Additional mapped tokens (`--syntax-operator`, `--syntax-punctuation`, `--syntax-regex`, `--syntax-number`, `--syntax-constant`, `--syntax-variable`, `--syntax-function`, `--syntax-type`, `--syntax-class`, `--syntax-tag`, `--syntax-attribute`, `--syntax-decorator`, `--syntax-link`, `--syntax-scrollbar-track`, `--syntax-scrollbar-thumb`) are defined in `assets/css/base/tokens.css`.
 
 ## Customization Example
 
-Below is a complete example of an `assets/scss/_custom.scss` file that sets a custom font, adjusts the primary color palette, and updates background surfaces:
+Below is a complete example of an `assets/css/custom.css` file that sets a custom font, adjusts the primary color palette, and updates background surfaces:
 
-```scss
-// 1. Override SCSS variables
-$primary: #0284c7;
-
-// 2. Override CSS tokens
+```css
 :root {
   --font-primary: 'Poppins', sans-serif;
   --header-height: 64px;
+  --primary: #0284c7;
 
-  // Custom light surfaces
+  /* Custom light surfaces */
   --surface: #ffffff;
   --surface-container: #f8fafc;
 }
 
 :root.dark {
-  // Custom dark surfaces
+  /* Custom dark surfaces */
   --surface: #0f172a;
   --surface-container: #1e293b;
   --primary: #38bdf8;

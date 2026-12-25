@@ -3,40 +3,25 @@ title: Personalización
 weight: 6
 ---
 
-Hudocs organiza sus estilos utilizando capas en cascada CSS (`@layer`) y tokens de diseño semánticos definidos mediante propiedades personalizadas de CSS en `_tokens.scss`. Puedes personalizar la apariencia visual de tu documentación sin modificar los archivos originales del tema.
+Hudocs organiza sus estilos utilizando capas en cascada CSS (`@layer`) y tokens de diseño semánticos definidos mediante propiedades personalizadas de CSS en `tokens.css`. Puedes personalizar la apariencia visual de tu documentación sin modificar los archivos originales del tema.
 
-## Sobrescribir  estilos  
+## Sobrescribir estilos
 
-Para personalizar los estilos, crea un archivo `assets/scss/_custom.scss` en tu proyecto de Hugo:
+Para personalizar los estilos, crea un archivo `assets/css/custom.css` en tu proyecto de Hugo:
 
-```text
-mi-proyecto/
-├── assets/
-│   └── scss/
-│       └── _custom.scss
-└── hugo.toml
-```
+{{< filetree >}}
+- mi-proyecto/
+  - assets/
+    - css/
+      - custom.css
+  - hugo.toml
+{{< /filetree >}}
 
-Debido a que Hudocs importa `_custom.scss` fuera de las capas de cascada, las reglas sin capa en tu archivo personalizado tienen precedencia natural sobre los estilos del tema sin requerir alta especificidad o `!important`.
-
-## Variables SCSS
-
-Hudocs define variables de color base utilizando la bandera `!default` de Sass. Puedes sobrescribir estas variables antes de que se compilen las reglas del tema:
-
-| Variable     | Por defecto | Descripción                                  |
-| :----------- | :---------- | :------------------------------------------- |
-| `$primary`   | `#0f766e`   | Color primario de marca predeterminado.      |
-| `$secondary` | `#4338ca`   | Color secundario de acento.                  |
-
-```scss
-// assets/scss/_custom.scss
-$primary: #2563eb;
-$secondary: #7c3aed;
-```
+Debido a que Hudocs importa `custom.css` fuera de las capas de cascada, las reglas sin capa en tu archivo personalizado tienen precedencia natural sobre los estilos del tema sin requerir alta especificidad o `!important`.
 
 ## Tokens de Diseño CSS
 
-Todas las propiedades visuales en Hudocs están vinculadas a propiedades personalizadas de CSS declaradas en `:root`. Puedes personalizarlas en tu `_custom.scss` apuntando a `:root` (para modo claro o valores universales) o a `:root.dark` (para modo oscuro).
+Todas las propiedades visuales en Hudocs están vinculadas a propiedades personalizadas de CSS declaradas en `:root`. Puedes personalizarlas en tu `custom.css` apuntando a `:root` (para modo claro o valores universales) o a `:root.dark` (para modo oscuro).
 
 ### Dimensiones y Diseño
 
@@ -49,7 +34,11 @@ Estas variables controlan la cuadrícula de la página, los espaciados y las dim
 | `--space-block`        | `clamp(1.5rem, 2vw, 1.75rem)`           | Separación vertical entre bloques.          |
 | `--header-height`      | `70px`                                  | Altura de la barra de navegación superior.  |
 | `--aside-width`        | `246px`                                 | Ancho de la barra lateral de navegación.    |
-| `--timing`             | `cubic-bezier(0.7, 0.006, 0.2, 1)`      | Curva de aceleración para transiciones.     |
+| `--ease-out`           | `cubic-bezier(0.23, 1, 0.32, 1)`        | Curva de aceleración estándar para la UI.   |
+| `--ease-drawer`        | `cubic-bezier(0.32, 0.72, 0, 1)`        | Curva de aceleración para el panel móvil.   |
+| `--timing`             | `var(--ease-out)`                       | Alias para la curva global de transiciones. |
+| `--shadow-sm`          | `0px 1px 2px rgb(0 0 0 / 10%)`          | Sombra sutil de elevación (`40%` en oscuro).|
+| `--shadow-lg`          | `0px 5px 10px rgb(0 0 0 / 20%)`         | Sombra para diálogos y menús desplegables.  |
 
 ### Tipografía
 
@@ -68,6 +57,7 @@ Los tokens de marca definen los roles de acento primario y secundario junto con 
 | `--on-primary`             | `#ffffff`       | `#09090b`      | Color del texto sobre fondo primario.                 |
 | `--primary-container`      | `12% primary`   | `12% primary`  | Fondo sutil para elementos activos e insignias.       |
 | `--on-primary-container`   | `var(--primary)`| `var(--primary)`| Color del texto sobre fondos de contenedor primario. |
+| `--primary-selection`      | `15% primary`   | `30% primary`   | Fondo de selección de texto.                         |
 | `--secondary`              | `#4338ca`       | `#818cf8`      | Color secundario de acento.                           |
 | `--on-secondary`           | `#ffffff`       | `#09090b`      | Color del texto sobre fondo secundario.               |
 | `--secondary-container`    | `12% secondary` | `12% secondary`| Fondo sutil para contenedores secundarios.            |
@@ -95,6 +85,8 @@ Las superficies definen los fondos de la página, contenedores de tarjetas, men�
 | `--on-surface-muted`   | `#71717a`       | `#a1a1aa`      | Texto atenuado o deshabilitado.                       |
 | `--outline`            | `#d4d4d8`       | `#27272a`      | Divisores, bordes de tablas y contornos de inputs.    |
 | `--scrim`              | `rgb(0 0 0 / 50%)` | `rgb(0 0 0 / 50%)` | Fondo oscuro superpuesto para ventanas modales.    |
+| `--scrollbar-track`    | `var(--surface-container)` | `var(--surface-container)` | Fondo de la pista del scrollbar. |
+| `--scrollbar-thumb`    | `var(--outline)` | `var(--outline)` | Color de la barra del scrollbar.                    |
 
 ### Notificaciones y Estados
 
@@ -127,32 +119,35 @@ Controlan el fondo, tipografía y selección dentro de bloques de código:
 | :------------------- | :-------------------- | :-------------------- | :------------------------------------- |
 | `--syntax-bg`        | `#18181b`             | `#09090b`             | Fondo principal del bloque de código.  |
 | `--syntax-bg-deep`   | `#09090b`             | `#000000`             | Fondo más profundo para cabeceras.     |
+| `--syntax-gutter`    | `var(--syntax-bg-deep)` | `var(--syntax-bg-deep)` | Fondo de cabeceras y columna de líneas. |
 | `--syntax-fg`        | `var(--syntax-uno-2)` | `var(--syntax-uno-2)` | Color de texto por defecto.            |
+| `--syntax-muted`     | `var(--syntax-uno-4)` | `var(--syntax-uno-4)` | Etiquetas, iconos y números de línea.  |
 | `--syntax-comment`   | `var(--syntax-uno-5)` | `var(--syntax-uno-5)` | Líneas de comentarios.                 |
 | `--syntax-keyword`   | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Palabras clave del lenguaje.           |
 | `--syntax-string`    | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Literales de texto entre comillas.     |
-| `--syntax-selection` | `color-mix(...)`      | `color-mix(...)`      | Selección de texto dentro del bloque.  |
+| `--syntax-selection` | `color-mix(...)`      | `color-mix(...)`      | Fondo de líneas resaltadas.            |
+| `--syntax-selection-border` | `var(--syntax-duo-1)` | `var(--syntax-duo-1)` | Borde de acento en líneas resaltadas. |
+| `--syntax-error`     | `var(--error)`        | `var(--error)`        | Color de tokens de error de sintaxis.  |
+
+Cada tema Duotone de código sobrescribe los slots de paleta `--syntax-uno-1`, `--syntax-uno-2`, `--syntax-uno-4`, `--syntax-uno-5`, `--syntax-duo-1`, `--syntax-duo-2` y `--syntax-duo-3`. Los tokens adicionales de sintaxis y scrollbar (`--syntax-operator`, `--syntax-punctuation`, `--syntax-regex`, `--syntax-number`, `--syntax-constant`, `--syntax-variable`, `--syntax-function`, `--syntax-type`, `--syntax-class`, `--syntax-tag`, `--syntax-attribute`, `--syntax-decorator`, `--syntax-link`, `--syntax-scrollbar-track`, `--syntax-scrollbar-thumb`) se definen en `assets/css/base/tokens.css`.
 
 ## Ejemplo de Personalización
 
-A continuación se muestra un ejemplo completo de `assets/scss/_custom.scss` que establece una tipografía personalizada, adapta la paleta principal y ajusta las superficies de fondo:
+A continuación se muestra un ejemplo completo de `assets/css/custom.css` que establece una tipografía personalizada, adapta la paleta principal y ajusta las superficies de fondo:
 
-```scss
-// 1. Sobrescribir variables SCSS
-$primary: #0284c7;
-
-// 2. Sobrescribir tokens CSS
+```css
 :root {
   --font-primary: 'Poppins', sans-serif;
   --header-height: 64px;
+  --primary: #0284c7;
 
-  // Superficies personalizadas en modo claro
+  /* Superficies personalizadas en modo claro */
   --surface: #ffffff;
   --surface-container: #f8fafc;
 }
 
 :root.dark {
-  // Superficies personalizadas en modo oscuro
+  /* Superficies personalizadas en modo oscuro */
   --surface: #0f172a;
   --surface-container: #1e293b;
   --primary: #38bdf8;

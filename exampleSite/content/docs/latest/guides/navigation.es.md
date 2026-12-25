@@ -9,16 +9,16 @@ Hudocs genera un árbol documental jerárquico en la barra lateral de forma auto
 
 La navegación se genera a partir de la estructura de carpetas del contenido. Un directorio que contiene un archivo `_index.md` actúa como una sección del menú:
 
-```text
-content/docs/latest/
-├── _index.md
-└── guides/                     # Sección principal (Nivel 0)
-    ├── _index.md
-    ├── navigation.md           # Página final (Nivel 1)
-    └── advanced/               # Sub-sección (Nivel 1)
-        ├── _index.md
-        └── deep-dive.md        # Página final (Nivel 2)
-```
+{{< filetree >}}
+- content/docs/latest/
+  - _index.md
+  - guides/ Sección principal (Nivel 0)
+    - _index.md
+    - navigation.md Página final (Nivel 1)
+    - advanced/ Sub-sección (Nivel 1)
+      - _index.md
+      - deep-dive.md Página final (Nivel 2)
+{{< /filetree >}}
 
 Hudocs no establece un límite de niveles de anidación. Para mantener una navegación legible, se recomienda utilizar una jerarquía de 2 o 3 niveles.
 
@@ -79,13 +79,13 @@ Para mostrar una insignia en el menú, añade `badge: true`:
 ```markdown
 ---
 title: Webhooks
-icon: zap
+icon: bolt
 badge: true
 badge_text: "Nuevo"
 ---
 ```
 
-* Si no defines `badge_text`, se utiliza `site.Params.docs_badge_text` (o `site.Params.badge_text`) o el valor traducido por defecto.
+* Si no defines `badge_text`, se utiliza `site.Params.docs_badge_text` o el valor traducido por defecto.
 * La insignia también se muestra junto al título `<h1>` de la página.
 
 ## Ocultar páginas de la navegación

@@ -1,4 +1,4 @@
-{{- $copyrightRaw := or site.Params.footer_copyright site.Params.copyright -}}
+{{- $copyrightRaw := site.Params.footer_copyright -}}
 {{- $copyright := replace $copyrightRaw "{{Year}}" (now.Year | string) -}}
 
 {{- $date := .Lastmod -}}
@@ -7,7 +7,7 @@
   {{- $date = .GitInfo.AuthorDate -}}
 {{- end }}
 
-{{- $dateFormat := or site.Params.footer_date_format site.Params.date_format | default "2006-01-02" -}}
+{{- $dateFormat := site.Params.footer_date_format | default "2006-01-02" -}}
 {{- $lastmod := $date.Format $dateFormat -}}
 
 <footer class="footer">

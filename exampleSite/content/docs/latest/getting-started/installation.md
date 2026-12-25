@@ -11,10 +11,9 @@ Ultra lightweight — zero initial configuration.
 
 Before installing Hudocs, make sure you have:
 
-* **Hugo Extended** `0.164.0` or higher.
-  * Hudocs uses Sass to compile its stylesheets.
-  * Verify the installed version with `hugo version`
-  * The output must include `extended`.
+* **Hugo** `0.164.0` or higher (standard edition; no Extended build or Dart Sass required).
+  * Hudocs compiles its native CSS stylesheets using Hugo's built-in `css.Build`.
+  * Verify the installed version with `hugo version`.
 * **Git** installed and available in the terminal to clone the repository or manage submodules.
 * **Go** installed and available in the terminal (only required if installing via Hugo Modules).
 
@@ -40,7 +39,7 @@ Hugo Modules lets you manage Hudocs as a Go dependency without manually tracking
    Add Hudocs to `hugo.toml`:
 
    ```toml
-   theme = "github.com/zkreations/hudocs/v2"
+   theme = "github.com/zkreations/hudocs/v3"
    ```
 
 3. ### Download the module
@@ -48,7 +47,7 @@ Hugo Modules lets you manage Hudocs as a Go dependency without manually tracking
    Download Hudocs and its dependencies:
 
    ```bash
-   hugo mod get github.com/zkreations/hudocs/v2
+   hugo mod get github.com/zkreations/hudocs/v3
    ```
 {{< /steps >}}
 
@@ -89,7 +88,7 @@ Update Hudocs depending on your installation method:
 To update to the latest version of the module:
 
 ```bash
-hugo mod get -u github.com/zkreations/hudocs/v2
+hugo mod get -u github.com/zkreations/hudocs/v3
 ```
 
 ### Git Submodule

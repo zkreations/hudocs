@@ -4,8 +4,8 @@
 [
 {{- range $i, $page := $pages -}}
   {{- if and $page.File (or $page.Title (truncate 120 $page.Plain)) -}}
-    {{- $content := .Content | replaceRE "(?s)<pre[^>]*>.*?</pre>" "" | plainify | replaceRE "\\s{2,}" " " | strings.TrimSpace -}}
-    {{- $summary := truncate 100 $content | default (i18n "no_summary") -}}
+    {{- $content := .Content | replaceRE "(?s)<div class=\"code-header\">.*?</div>" "" | replaceRE "(?s)<div class=\"prompt-actions\">.*?<span class=\"sr-only\"[^>]*>.*?</span>" "" | replaceRE "(?s)<summary class=\"prompt-summary\">.*?</summary>" "" | replaceRE "(?s)<a class=\"article-anchor\"[^>]*>.*?</a>" "" | replaceRE "(?s)<pre[^>]*>.*?</pre>" "" | replaceRE "(?s)<span class=\"sr-only\"[^>]*>.*?</span>" "" | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+    {{- $summary := $content | truncate 100 | default (i18n "no_summary") -}}
 
     {{- $parentSection := "" -}}
     {{- if and $page.IsSection (eq $page.Parent $root) -}}

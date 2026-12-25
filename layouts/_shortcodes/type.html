@@ -4,16 +4,22 @@
 {{- else -}}
   {{- $raw = .Get 0 | default "" -}}
 {{- end -}}
-{{- $raw = printf "%v" $raw -}}
+{{- $raw = strings.TrimSpace (printf "%v" $raw) -}}
 
-{{- $isValues := and (strings.HasPrefix $raw "{") (strings.HasSuffix $raw "}") -}}
-{{- $optional := and (not $isValues) (strings.HasSuffix $raw "?") -}}
+{{- if not $raw -}}
+  {{- errorf "%s: missing type parameter ('name' or 'type') for 'type' shortcode." .Position -}}
+{{- end -}}
 
-{{- $label := $raw -}}
+{{- $trimmed := $raw -}}
+{{- $optional := strings.HasSuffix $trimmed "?" -}}
+{{- if $optional -}}
+  {{- $trimmed = strings.TrimSuffix "?" $trimmed | strings.TrimSpace -}}
+{{- end -}}
+{{- $isValues := and (strings.HasPrefix $trimmed "{") (strings.HasSuffix $trimmed "}") -}}
+
+{{- $label := $trimmed -}}
 {{- if $isValues -}}
-  {{- $label = strings.TrimPrefix "{" $raw | strings.TrimSuffix "}" | strings.TrimSpace -}}
-{{- else if $optional -}}
-  {{- $label = strings.TrimSuffix "?" $raw | strings.TrimSpace -}}
+  {{- $label = strings.TrimPrefix "{" $trimmed | strings.TrimSuffix "}" | strings.TrimSpace -}}
 {{- end -}}
 
 {{- $typeMap := dict
@@ -31,4 +37,13 @@
   {{- end -}}
 {{- end -}}
 
-<code class="type type-{{ $category }}{{ if $optional }} type-optional{{ end }}">{{- if $isValues -}}{{- range split $label "|" -}}<span>{{- strings.TrimSpace . -}}</span>{{- end -}}{{- else -}}{{- $label -}}{{- end -}}</code>
+<code class="type type-{{ $category }}{{ if $optional }} type-optional{{ end }}">
+  {{- if $isValues -}}
+    {{- range $i, $v := split $label "|" -}}
+      {{- if gt $i 0 }} {{ end -}}<span>{{- strings.TrimSpace $v -}}</span>
+    {{- end -}}
+  {{- else -}}
+    {{- $label -}}
+  {{- end -}}
+  {{- if $optional -}}<span class="type-optional-mark">?</span>{{- end -}}
+</code>

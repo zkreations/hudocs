@@ -9,16 +9,16 @@ Hudocs generates a hierarchical sidebar documentation tree automatically from th
 
 Navigation is generated from the content's folder structure. A directory containing an `_index.md` file acts as a menu section:
 
-```text
-content/docs/latest/
-├── _index.md
-└── guides/                     # Main section (Level 0)
-    ├── _index.md
-    ├── navigation.md           # Leaf page (Level 1)
-    └── advanced/               # Sub-section (Level 1)
-        ├── _index.md
-        └── deep-dive.md        # Leaf page (Level 2)
-```
+{{< filetree >}}
+- content/docs/latest/
+  - _index.md
+  - guides/ Main section (Level 0)
+    - _index.md
+    - navigation.md Leaf page (Level 1)
+    - advanced/ Sub-section (Level 1)
+      - _index.md
+      - deep-dive.md Leaf page (Level 2)
+{{< /filetree >}}
 
 Hudocs does not set a limit on nesting levels. To keep navigation readable, a 2- or 3-level hierarchy is recommended.
 
@@ -79,13 +79,13 @@ To display a badge in the menu, add `badge: true`:
 ```markdown
 ---
 title: Webhooks
-icon: zap
+icon: bolt
 badge: true
 badge_text: "New"
 ---
 ```
 
-* If `badge_text` is not defined, `site.Params.docs_badge_text` (or `site.Params.badge_text`) or the default translated value is used.
+* If `badge_text` is not defined, `site.Params.docs_badge_text` or the default translated value is used.
 * The badge is also displayed next to the page's `<h1>` title.
 
 ## Hiding Pages from Navigation

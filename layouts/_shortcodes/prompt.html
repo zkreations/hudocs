@@ -1,0 +1,113 @@
+{{- $title := .Get "title" | default (.Get 0) | default "" | strings.TrimSpace -}}
+{{- $actionsRaw := .Get "actions" | default "copy,chatgpt,claude" -}}
+{{- $collapsed := eq (lower (printf "%v" (.Get "collapsed" | default "false"))) "true" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $raw := .Inner | strings.TrimSpace -}}
+
+{{- $actions := slice -}}
+{{- range split $actionsRaw "," -}}
+  {{- $a := lower (strings.TrimSpace .) -}}
+  {{- if $a -}}
+    {{- $actions = $actions | append $a -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $allowAI := ne site.Params.docs_ai false -}}
+{{- $allowChatGPT := ne site.Params.docs_chatgpt false -}}
+{{- $allowClaude := ne site.Params.docs_claude false -}}
+{{- $hasCopy := in $actions "copy" -}}
+{{- $hasChatGPT := and $allowAI (in $actions "chatgpt") $allowChatGPT -}}
+{{- $hasClaude := and $allowAI (in $actions "claude") $allowClaude -}}
+{{- $hasAI := and $allowAI (or $hasChatGPT $hasClaude) -}}
+
+{{- $headerLabel := $title | default (i18n "prompt_label" | default "Prompt") -}}
+{{- $pageURL := .Page.Permalink -}}
+{{- with .Page.OutputFormats.Get "markdown" -}}
+  {{- $pageURL = .Permalink -}}
+{{- end -}}
+{{- $contextText := printf (i18n "prompt_context_template" | default "%s\n\nReference: %s") $raw $pageURL -}}
+{{- $menuId := "" -}}
+{{- if $hasAI -}}
+  {{- $menuCount := add (.Page.Store.Get "hudocs_prompt_menu" | default 0) 1 -}}
+  {{- .Page.Store.Set "hudocs_prompt_menu" $menuCount -}}
+  {{- $menuId = printf "prompt-ai-%d" $menuCount -}}
+{{- end -}}
+
+<div class="prompt{{ with $class }} {{ . }}{{ end }}">
+  <div class="prompt-header">
+    <div class="prompt-title">{{ $headerLabel }}</div>
+    {{- if or $hasCopy $hasAI -}}
+      <div class="prompt-actions">
+        {{- if $hasCopy -}}
+          <button type="button" class="btn-ghost prompt-action tooltip tooltip-start" data-copy-prompt aria-label='{{ i18n "copy_prompt" | default "Copy prompt" }}'>
+            <span class="prompt-action-icon">
+              {{- partial "svg" (dict "icon" "copy" "class" "i-sm") -}}
+              {{- partial "svg" (dict "icon" "check" "class" "i-sm") -}}
+            </span>
+          </button>
+        {{- end -}}
+        {{- if $hasAI -}}
+          <div class="dropdown-wrapper">
+            <button type="button" class="btn-ghost prompt-action tooltip tooltip-start" data-outside="{{ $menuId }}" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}' aria-haspopup="true" aria-expanded="false" aria-controls="{{ $menuId }}">
+              {{- partial "svg" (dict "icon" "sparkles" "class" "i-sm") -}}
+            </button>
+            <div class="dropdown scrollable" id="{{ $menuId }}" role="region" aria-label='{{ i18n "ask_ai" | default "Ask AI" }}'>
+              <div class="list">
+                <button
+                  type="button"
+                  class="list-item"
+                  data-copy-text="{{ $contextText }}"
+                  data-copy-label='{{ i18n "copy_prompt_context" | default "Copy with context" }}'
+                  data-copied-label='{{ i18n "copied" | default "Copied!" }}'
+                  data-error-label='{{ i18n "copy_error" | default "Failed to copy!" }}'
+                >
+                  <span class="list-item-icon">
+                    {{- partial "svg" (dict "icon" "copy") -}}
+                    {{- partial "svg" (dict "icon" "check") -}}
+                  </span>
+                  <span class="list-item-content">
+                    <span class="list-item-title">{{ i18n "copy_prompt_context" | default "Copy with context" }}</span>
+                    <span class="list-item-meta">{{ i18n "copy_prompt_context_description" | default "Prompt with page link" }}</span>
+                  </span>
+                </button>
+                <hr class="list-divider" aria-hidden="true">
+                {{- if $hasChatGPT -}}
+                  <a class="list-item" href="https://chatgpt.com/?q={{ $raw | urlquery }}" target="_blank" rel="noreferrer noopener">
+                    {{- partial "svg" (dict "icon" "openai") -}}
+                    <span class="list-item-content">
+                      <span class="list-item-title">{{ i18n "open_in_chatgpt" | default "Open in ChatGPT" }}</span>
+                      <span class="list-item-meta">{{ i18n "open_prompt_chatgpt" | default "Open prompt in ChatGPT" }}</span>
+                    </span>
+                    {{- partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") -}}
+                  </a>
+                {{- end -}}
+                {{- if $hasClaude -}}
+                  <a class="list-item" href="https://claude.ai/new?q={{ $raw | urlquery }}" target="_blank" rel="noreferrer noopener">
+                    {{- partial "svg" (dict "icon" "claude") -}}
+                    <span class="list-item-content">
+                      <span class="list-item-title">{{ i18n "open_in_claude" | default "Open in Claude" }}</span>
+                      <span class="list-item-meta">{{ i18n "open_prompt_claude" | default "Open prompt in Claude" }}</span>
+                    </span>
+                    {{- partial "svg" (dict "icon" "arrow-up-right" "class" "menu-arrow") -}}
+                  </a>
+                {{- end -}}
+              </div>
+            </div>
+          </div>
+        {{- end -}}
+      </div>
+    {{- end -}}
+    <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+  </div>
+  {{- if $collapsed -}}
+    <details class="prompt-details">
+      <summary class="prompt-summary">
+        {{- partial "svg" (dict "icon" "chevron-right" "class" "details-icon i-sm") -}}
+        <span>{{ i18n "prompt_view" | default "View prompt" }}</span>
+      </summary>
+      <pre class="prompt-body"><code>{{ $raw }}</code></pre>
+    </details>
+  {{- else -}}
+    <pre class="prompt-body"><code>{{ $raw }}</code></pre>
+  {{- end -}}
+</div>

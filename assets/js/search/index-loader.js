@@ -14,20 +14,22 @@ export function createIndexLoader () {
   let isReady = false
   let isLoading = false
 
-  async function loadIndex (dataURL, onLoadingChange) {
+  async function loadIndex (dataURL, onLoadingChange, preloadedPromise) {
     if (isReady || isLoading) return
 
     isLoading = true
     if (onLoadingChange) onLoadingChange(true)
 
     try {
-      const response = await fetch(dataURL)
+      const rows = preloadedPromise
+        ? await preloadedPromise
+        : await fetch(dataURL).then((response) => {
+          if (!response.ok) {
+            throw new Error(`Failed to load search data: ${response.status}`)
+          }
+          return response.json()
+        })
 
-      if (!response.ok) {
-        throw new Error(`Failed to load search data: ${response.status}`)
-      }
-
-      const rows = await response.json()
       docMap.clear()
 
       rows.forEach(([id, url, title, parent, summary, content]) => {

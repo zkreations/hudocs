@@ -1,21 +1,32 @@
-{{- $type := .Get "type" | default (.Get 0) -}}
-{{- $icon := .Get "icon" | default (.Get 1) -}}
+{{- $type := .Get "type" | default (.Get 0) | default "" | lower -}}
+{{- $icon := .Get "icon" | default (.Get 1) | default "" -}}
+{{- $title := .Get "title" | default "" -}}
 {{- with $icon -}}
   {{- $icon = trim . " " -}}
 {{- end -}}
 
-{{- $content := .Page.RenderString .Inner -}}
-{{- $label := $type | default "note" | humanize | title -}}
+{{- $svg := "" -}}
+{{- with $icon -}}
+  {{- $svg = partial "svg" (dict "icon" .) | strings.TrimSpace -}}
+{{- end -}}
 
-<aside class="alert{{ with $type }} alert-{{ . }}{{ end }}{{ with $icon }} has-icon{{ end }}" role="note" aria-label="{{ $label }}">
-  {{- with $icon -}}
+{{- $content := .Page.RenderString .Inner -}}
+{{- $labelKey := printf "alert_%s" ($type | default "note") -}}
+{{- $label := i18n $labelKey | default ($type | default "note" | humanize | title) -}}
+{{- if $title -}}
+  {{- $label = $title -}}
+{{- end -}}
+
+<aside class="alert{{ with $type }} alert-{{ . }}{{ end }}{{ with $svg }} has-icon{{ end }}" role="note" aria-label="{{ $label }}">
+  {{- with $svg -}}
     <span class="alert-icon i-md icon-adjust">
-      {{- partial "svg" (dict "icon" .) -}}
+      {{- . | safeHTML -}}
     </span>
-    <div class="alert-content">
-      {{- $content -}}
-    </div>
-  {{- else -}}
-    {{- $content -}}
   {{- end -}}
+  <div class="alert-content">
+    {{- with $title -}}
+      <div class="alert-title">{{ . }}</div>
+    {{- end -}}
+    {{- $content -}}
+  </div>
 </aside>

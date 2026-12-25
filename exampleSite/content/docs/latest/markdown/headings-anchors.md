@@ -25,7 +25,7 @@ Each article automatically generates a Table of Contents in the right sidebar.
 
 You can control which heading levels are included in the Table of Contents from `hugo.toml`. For example, to include only `<h2>` and `<h3>` headings:
 
-```toml id="2v8f8p"
+```toml
 [markup.tableOfContents]
   startLevel = 2    # Starts at <h2>
   endLevel = 3      # Includes up to <h3>

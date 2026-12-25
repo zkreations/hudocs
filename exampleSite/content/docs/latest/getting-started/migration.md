@@ -3,118 +3,54 @@ title: Migration
 weight: 4
 ---
 
-This guide outlines breaking changes and modifications when upgrading a documentation site to Hudocs 2.0.
+Breaking changes for Hudocs 3.0. Includes all v2.0 changes.
 
-## Content Directory Structure
+## From 2.0 to 3.0
 
-In Hudocs 1.8, documentation versions resided directly in the root of `content/`:
+- **Standard Hugo:** Hugo Extended and Dart Sass are no longer required. Install standard Hugo 0.164.0 or higher.
+- **Module path:** Update your theme import in `hugo.toml` to the v3 path below.
+- **Custom CSS:** Rename `assets/scss/_custom.scss` to `assets/css/custom.css` and convert Sass to native CSS using custom properties (e.g. `--primary`) instead of `$primary` and `$secondary`.
+- **Removed aliases:** Legacy v1.8 names were removed, including the old keys in [Renamed Parameters](#renamed-parameters), plus `imageFirstEager`, `docs.*`, and `code.theme`. See [Configuration](/docs/latest/getting-started/configuration/).
+- **AI and Markdown outputs:** Enable Copy page, View as Markdown, llms.txt, and llms-full.txt by configuring `[outputFormats]` and `[outputs]` in `hugo.toml`. See [Output Formats](/docs/latest/getting-started/configuration/#output-formats).
 
-```text
-# Hudocs 1.8 (Old)
-content/
-└── 1.0/
-    ├── _index.md
-    └── ...
+```toml
+theme = "github.com/zkreations/hudocs/v3"
 ```
 
-In Hudocs 2.0, all documentation content is grouped under a dedicated section, by default `content/docs/`:
+## From 1.8 to 3.0
 
-```text
-# Hudocs 2.0 (New)
-content/
-└── docs/
-    ├── _index.md
-    ├── latest/
-    │   ├── _index.md
-    │   └── ...
-    └── 1.8/
-        ├── _index.md
-        └── ...
-```
+Changes introduced in v2.0 still apply in v3.0.
 
-Move your documentation version directories inside `content/docs/`. This keeps `content/` clean for standalone pages and posts.
+### Content Directory
 
-## Removed Shortcodes
+Move version folders inside `content/docs/`:
 
-### Table Shortcode
+{{< tabs >}}
+{{< tab "1.8" >}}
+{{< filetree >}}
+- content/
+  - 1.0/
+    - _index.md
+{{< /filetree >}}
+{{< /tab >}}
+{{< tab "3.0" >}}
+{{< filetree >}}
+- content/
+  - docs/
+    - _index.md
+    - latest/
+    - 1.8/
+{{< /filetree >}}
+{{< /tab >}}
+{{< /tabs >}}
 
-In Hudocs 1.8, responsive tables required wrapping standard Markdown tables inside a `table` shortcode:
+### Shortcodes and Separators
 
-```markdown
-{{</* table */>}}
-| Header 1 | Header 2 |
-| :------- | :------- |
-| Value A  | Value B  |
-{{</* /table */>}}
-```
-
-In Hudocs 2.0, the `table` shortcode has been **removed**. Delete the opening and closing `table` shortcode tags. Hudocs now uses Hugo's native `render-table.html` hook to automatically wrap all standard Markdown tables in a responsive container with horizontal scrolling.
-
-### Code Shortcode
-
-In Hudocs 1.8, custom code presentation was managed through the `code` shortcode:
-
-```markdown
-{{</* code lang="js" */>}}
-console.log("Hello world");
-<---->
-Explanatory note.
-{{</* /code */>}}
-```
-
-In Hudocs 2.0, the `code` shortcode has been **removed**:
-
-* **Standard code blocks:** Use Hugo's native fenced code blocks with Chroma options (e.g. `{filename="main.js" linenos=true hl_lines=[1]}`).
-* **Code with explanations:** Use the new `annotated` shortcode.
-* **Code tabs:** Use the general `tabs` and `tab` shortcodes.
-
-## Changed Separators
-
-In Hudocs 1.8, the `columns` and `code` shortcodes used `<---->` as an internal delimiter:
-
-```markdown
-{{</* columns */>}}
-Left column
-<---->
-Right column
-{{</* /columns */>}}
-```
-
-In Hudocs 2.0, replace all `<---->` delimiters with standard Markdown horizontal rules (`---`) or `<!-- split -->`:
-
-```markdown
-{{</* columns */>}}
-Left column
----
-Right column
-{{</* /columns */>}}
-```
-
-## Renamed Configuration Parameters
-
-Configuration parameters in `hugo.toml` under `[params]` have been standardized with semantic prefixes (`docs_`, `brand_`, `footer_`):
-
-| Old Parameter (v1.8) | New Parameter (v2.0) | Description                                       |
-| :------------------- | :------------------- | :------------------------------------------------ |
-| `github_repo_edit`   | `docs_edit_url`      | Base URL for the "Edit this page" button.         |
-| `main_icon`          | `brand_icon`         | Meteor icon displayed in the navbar header.       |
-| `main_logo`          | `brand_logo`         | Path to the header brand logo.                    |
-| `badge_text`         | `docs_badge_text`    | Default text for documentation badges.            |
-| `badge_url`          | `docs_badge_url`     | Default link for documentation badges.            |
-| `expand_tree`        | `docs_expand_tree`   | Expand all navigation sections by default.        |
-| `pagination`         | `docs_pagination`    | Enable previous/next links on doc pages.          |
-| `date_format`        | `footer_date_format` | Format for page modified dates in the footer.     |
-| `copyright`          | `footer_copyright`   | Footer copyright notice text.                     |
-
-Update your `hugo.toml` file to use the new parameter names.
-
-## Shortcode Syntax Changes
-
-### Tab Shortcode
-
-In Hudocs 1.8, `tab` was tied to the `code` shortcode and accepted positional arguments for language and file name.
-
-In Hudocs 2.0, `tab` is an independent shortcode nested inside `tabs` and takes the tab title as its first argument or named parameter:
+- **table removed:** Drop the wrapper tags; Markdown tables now scroll horizontally via `render-table.html`.
+- **code removed:** Use fenced code blocks with Chroma options, `annotated` for notes, or `tabs` and `tab` for multi-language blocks.
+- **Separators:** Replace `<---->` with `---` or `<!-- split -->`.
+- **tab:** Now standalone inside `tabs`; pass the label as the first argument or via `title`.
+- **pagelink:** Use `title` and `description` (or `subtitle`) instead of `name`. Internal pages resolve metadata automatically unless disabled with `pagelink_auto = false` or `auto=false`.
 
 ````markdown
 {{</* tabs */>}}
@@ -124,12 +60,20 @@ console.log("Hello");
 ```
 {{</* /tab */>}}
 {{</* /tabs */>}}
+
+{{</* pagelink href="/docs/latest/getting-started" */>}}
 ````
 
-### Page Link Parameters
+### Renamed Parameters
 
-In Hudocs 1.8, `pagelink` used `name` to indicate origin or secondary text. In Hudocs 2.0, use `title` for the primary title and `description` (or `subtitle`) for descriptive text:
-
-```markdown
-{{</* pagelink href="/docs/latest/getting-started" title="Getting Started" description="Setup guide" icon="rocket" */>}}
-```
+| 1.8                | 3.0                  | Use                        |
+| :----------------- | :------------------- | :------------------------- |
+| `github_repo_edit` | `docs_edit_url`      | "Edit this page" base URL  |
+| `main_icon`        | `brand_icon`         | Header icon                |
+| `main_logo`        | `brand_logo`         | Header logo path           |
+| `badge_text`       | `docs_badge_text`    | Default badge text         |
+| `badge_url`        | `docs_badge_url`     | Default badge URL          |
+| `expand_tree`      | `docs_expand_tree`   | Expand sidebar by default  |
+| `pagination`       | `docs_pagination`    | Prev/next links            |
+| `date_format`      | `footer_date_format` | Footer date format         |
+| `copyright`        | `footer_copyright`   | Footer copyright text      |

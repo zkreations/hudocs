@@ -9,29 +9,21 @@ Hudocs organizes documentation inside a dedicated `docs/` section, keeping the r
 
 By default, Hudocs organizes versions as subdirectories inside `content/docs/`:
 
-```text
-content/
-├── _index.md
-├── docs/
-│   ├── _index.md
-│   ├── latest/
-│   │   ├── _index.md
-│   │   ├── getting-started/
-│   │   │   ├── _index.md
-│   │   │   ├── installation.md
-│   │   │   └── ...
-│   │   └── guides/
-│   │       ├── _index.md
-│   │       └── ...
-│   ├── 1.8/
-│   │   ├── _index.md
-│   │   └── ...
-│   └── 1.0/
-│       ├── _index.md
-│       └── ...
-├── blog/
-└── pages/
-```
+{{< filetree >}}
+- content/
+  - _index.md
+  - docs/
+    - _index.md
+    - latest/
+      - _index.md
+      - getting-started/ [closed]
+        - installation.md
+    - 1.8/ [closed]
+      - _index.md
+    - 1.0/ [closed]
+      - _index.md
+  - posts/
+{{< /filetree >}}
 
 Each subdirectory within `docs/` (`latest`, `1.8`, `1.0`) represents an isolated version with its own navigation tree, pagination, and search index. Hudocs provides a version switcher in the header to navigate between them.
 
@@ -39,14 +31,14 @@ Each subdirectory within `docs/` (`latest`, `1.8`, `1.0`) represents an isolated
 
 For sites without multiple versions, place documentation content directly inside `content/docs/`:
 
-```text
-content/
-├── _index.md
-└── docs/
-    ├── _index.md
-    ├── installation.md
-    └── configuration.md
-```
+{{< filetree >}}
+- content/
+  - _index.md
+  - docs/
+    - _index.md
+    - installation.md
+    - configuration.md
+{{< /filetree >}}
 
 Hudocs automatically detects single-version mode when no version subdirectories exist or when configured via `params.docs_versions = false`.
 
@@ -76,7 +68,7 @@ title: Installation
 icon: download
 weight: 1
 badge: true
-badge_text: "v2.0"
+badge_text: "v3.0"
 ---
 
 Page content...
@@ -104,7 +96,7 @@ Hugo automatically links files belonging to the same page. Any multilingual cont
 | `badge`       | {{< type boolean >}}    | Displays the badge.                                 |
 | `badge_text`  | {{< type string >}}     | Badge text.                                         |
 | `badge_url`   | {{< type string >}}     | Badge destination URL.                              |
-| `hidden`      | {{< type boolean >}}    | Hides the page from the menu.                       |
+| `hidden`      | {{< type boolean >}}    | Excludes the page from the sidebar tree, pagination, search index, posts list, `llms.txt`, and `llms-full.txt`. |
 | `toc`         | {{< type boolean >}}    | Disables the Table of Contents when set to `false`. |
 | `layout`      | {{< type string >}}     | Custom layout (e.g. `"redirect"`, `"blank"`).       |
 | `redirect`    | {{< type string >}}     | Destination path for `layout: redirect`.            |

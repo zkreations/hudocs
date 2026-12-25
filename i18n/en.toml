@@ -112,8 +112,26 @@ other = "Ask AI"
 [open_in_chatgpt]
 other = "Open in ChatGPT"
 
+[open_in_chatgpt_description]
+other = "Ask about this page"
+
 [open_in_claude]
 other = "Open in Claude"
+
+[open_in_claude_description]
+other = "Ask about this page"
+
+[copy_page]
+other = "Copy page"
+
+[copy_page_description]
+other = "Markdown for LLMs"
+
+[view_as_markdown]
+other = "View as Markdown"
+
+[view_as_markdown_description]
+other = "Open as plain text"
 
 [ask_ai_prompt]
 other = "Read the following link and answer my questions: %s"
@@ -126,3 +144,63 @@ other = "Previous version documentation"
 
 [llms_posts_description]
 other = "Blog posts and articles"
+
+[tab_default]
+other = "Tab"
+
+[alert_note]
+other = "Note"
+
+[alert_info]
+other = "Info"
+
+[alert_tip]
+other = "Tip"
+
+[alert_important]
+other = "Important"
+
+[alert_success]
+other = "Success"
+
+[alert_warning]
+other = "Warning"
+
+[alert_danger]
+other = "Danger"
+
+[alert_caution]
+other = "Caution"
+
+[prompt_label]
+other = "Prompt"
+
+[prompt_view]
+other = "View prompt"
+
+[copy_prompt]
+other = "Copy prompt"
+
+[copy_code]
+other = "Copy code"
+
+[copy_prompt_context]
+other = "Copy with context"
+
+[copy_prompt_context_description]
+other = "Prompt with page link"
+
+[prompt_context_template]
+other = "%s\n\nReference: %s"
+
+[open_prompt_chatgpt]
+other = "Open prompt in ChatGPT"
+
+[open_prompt_claude]
+other = "Open prompt in Claude"
+
+[mcp_server]
+other = "Copy MCP URL"
+
+[mcp_server_description]
+other = "Connect AI agents"

@@ -55,7 +55,7 @@ También puedes resaltar un rango de líneas.
 ```json {hl_lines=["2-4"]}
 {
   "name": "hudocs",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "license": "MIT"
 }
 ```
@@ -94,9 +94,9 @@ markup:
 
 ## Copiar al portapapeles
 
-Hudocs inyecta automáticamente un botón de copiado en todos los bloques de código con resaltado de sintaxis.
+Hudocs renderiza una barra superior en los bloques de código cercados (mostrando `filename` o el lenguaje detectado) con un botón integrado para copiar al portapapeles.
 
-* El botón ofrece confirmación visual localizada (`¡Copiado!` o `¡Error al copiar!`) mediante mensajes emergentes (tooltips).
+* El botón ofrece confirmación visual localizada (`Copiado!` o `¡Error al copiar!`) mediante tooltips y una región de estado `aria-live`.
 * Al copiar desde bloques con números de línea activos, los prefijos de número (`.ln`) se retiran automáticamente, asegurando que solo se copie código limpio al portapapeles.
 
 ## Tema de código
@@ -108,7 +108,7 @@ Hudocs incluye temas Duotone para los bloques de código. El tema se selecciona 
   code_theme = "duotone-dark-sea"
 ```
 
-Los temas disponibles son `duotone-dark`, `duotone-dark-sky`, `duotone-dark-sea`, `duotone-dark-space`, `duotone-dark-earth` y `duotone-dark-forest`. El valor predeterminado es `duotone-dark`, que utiliza la paleta Sky. Un valor desconocido vuelve al tema predeterminado.
+Los temas disponibles son `duotone-dark` (paleta púrpura/naranja predeterminada), `duotone-dark-sky`, `duotone-dark-sea`, `duotone-dark-space`, `duotone-dark-earth` y `duotone-dark-forest`. Un valor desconocido vuelve a `duotone-dark`.
 
 El tema del código es independiente del modo claro u oscuro de la interfaz del sitio. Es una opción de configuración del sitio, no un selector para visitantes, y no modifica el motor de resaltado de Hugo ni las opciones de los bloques de código descritas anteriormente.
 

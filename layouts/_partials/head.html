@@ -1,17 +1,19 @@
-
 <meta charset="UTF-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 
 <title>{{ partial "title" . }}{{ if not .IsHome }} | {{ site.Title }}{{ end }}</title>
 <link rel="icon" href='{{ "favicon.svg" | relURL }}' type="image/svg+xml"/>
 
-{{- range .Translations }}
-<link rel="alternate" hreflang="{{ default site.Language.Locale .Language.Lang }}" href="{{ .Permalink }}">
+{{- if .IsTranslated -}}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ or .Language.Locale .Language.Lang }}" href="{{ .Permalink }}">
+{{- end -}}
+{{- end -}}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end -}}
+{{- with site.Home.OutputFormats.Get "llms" }}
+<link rel="describedby" type="text/plain" href="{{ .Permalink }}">
 {{- end -}}
 
-{{- $script := resources.Get "js/dark.js" | resources.Minify -}}
-{{- with $script.Content }}
-<meta name="color-scheme" content="light dark">
-<script>{{ . | safeJS }}</script>
-{{- end -}}
-
+{{ partialCached "dark-script" . }}

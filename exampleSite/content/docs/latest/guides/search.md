@@ -7,11 +7,11 @@ Hudocs includes a client-side search engine based on [FlexSearch](https://github
 
 ## How It Works
 
-1. **Index generation:** during `hugo build`, Hugo generates a minified JSON file containing the search index for each configured language and documentation version under `json/<lang>.<section>.<version>.index.json` (or `json/<lang>.<section>.index.json` in single-version mode).
+1. **Index generation:** during `hugo build`, Hugo generates a minified, fingerprinted JSON file containing the search index for each configured language and documentation version under `json/<lang>.<section>.<version>.index.<hash>.json` (or `json/<lang>.<section>.index.<hash>.json` in single-version mode).
 
-2. **On-demand loading:** the index is downloaded when the user opens the search modal, so it is not loaded during the site's initial load.
+2. **On-demand loading:** the index and search scripts are not part of the initial page load. They are preloaded when the user hovers or focuses the search button (or focuses the search dialog) and loaded on demand when opening the modal.
 
-3. **In-memory search:** FlexSearch loads the index into the browser's memory and uses it to search titles, summaries, parent sections, and URLs.
+3. **In-memory search:** FlexSearch loads the index into the browser's memory and searches document titles, parent sections, summaries, and cleaned body text.
 
 ## Using the Search
 

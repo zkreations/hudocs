@@ -1,6 +1,5 @@
 {{- $data := dict -}}
-{{- $url := "https://unpkg.com/meteor-icons@4/exports/icons.json" -}}
-{{- with resources.GetRemote $url -}}
+{{- with resources.Get "vendor/meteor-icons.json" -}}
   {{- $data = . | transform.Unmarshal -}}
 {{- end -}}
 {{- return $data -}}

@@ -1,0 +1,26 @@
+{{- if eq .Type "alert" -}}
+  {{- $type := lower .AlertType -}}
+  {{- $iconMap := dict
+      "note"      "circle-info"
+      "tip"       "lightbulb"
+      "important" "circle-exclamation"
+      "warning"   "triangle-exclamation"
+      "caution"   "alarm-exclamation"
+  -}}
+  {{- $icon := index $iconMap $type | default "circle-info" -}}
+  {{- $defaultTitle := i18n (printf "alert_%s" $type) | default ($type | humanize | title) -}}
+  {{- $title := .AlertTitle | default $defaultTitle -}}
+  <aside class="alert alert-{{ $type }} has-icon" role="note" aria-label="{{ $title }}">
+    <span class="alert-icon i-md icon-adjust">
+      {{- partial "svg" (dict "icon" $icon) -}}
+    </span>
+    <div class="alert-content">
+      <div class="alert-title">{{ $title }}</div>
+      {{- .Text -}}
+    </div>
+  </aside>
+{{- else -}}
+  <blockquote>
+    {{- .Text -}}
+  </blockquote>
+{{- end -}}

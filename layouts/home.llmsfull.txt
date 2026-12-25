@@ -1,5 +1,5 @@
 # {{ site.Title }}
-{{ with site.Params.description }}> {{ . }}{{ end }}
+{{ with or .Description site.Params.description }}> {{ . }}{{ end }}
 
 {{- $docsContext := partialCached "docs-context" . -}}
 {{- $activeDocs := false -}}
@@ -12,6 +12,7 @@
 {{- if $activeDocs -}}
   {{- $pages := partial "flat-pages" (dict "Section" $activeDocs) -}}
   {{- range $pages }}
+    {{- $page := . }}
 
 ---
 
@@ -19,6 +20,6 @@
 URL: {{ .Permalink }}
 {{ with .Description }}Description: {{ . }}
 {{ end }}
-{{ .RawContent | strings.TrimSpace }}
+{{ with .RawContent | strings.TrimSpace }}{{ partial "markdown-strip-shortcodes" (dict "Content" . "Page" $page) }}{{ end }}
   {{- end -}}
 {{- end }}

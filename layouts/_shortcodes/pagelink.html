@@ -3,39 +3,109 @@
 {{- $desc := "" -}}
 {{- $icon := "" -}}
 {{- $rel := "" -}}
+{{- $hasDesc := false -}}
+{{- $hasIcon := false -}}
+{{- $auto := ne site.Params.pagelink_auto false -}}
 
 {{- if .IsNamedParams -}}
   {{- $href = .Get "href" -}}
   {{- $title = .Get "title" | default (.Get "name") | default (.Get "text") -}}
-  {{- $desc = .Get "description" | default (.Get "subtitle") -}}
-  {{- $icon = .Get "icon" -}}
+  {{- if isset .Params "description" -}}
+    {{- $desc = .Get "description" -}}
+    {{- $hasDesc = true -}}
+  {{- else if isset .Params "subtitle" -}}
+    {{- $desc = .Get "subtitle" -}}
+    {{- $hasDesc = true -}}
+  {{- end -}}
+  {{- if isset .Params "icon" -}}
+    {{- $icon = .Get "icon" -}}
+    {{- $hasIcon = true -}}
+  {{- end -}}
   {{- $rel = .Get "rel" -}}
+  {{- if isset .Params "auto" -}}
+    {{- $auto = eq (lower (printf "%v" (.Get "auto"))) "true" -}}
+  {{- end -}}
 {{- else -}}
   {{- $href = .Get 0 -}}
   {{- $title = .Get 1 -}}
-  {{- $desc = .Get 2 -}}
-  {{- $icon = .Get 3 -}}
+  {{- if gt (len .Params) 2 -}}
+    {{- $desc = .Get 2 -}}
+    {{- $hasDesc = true -}}
+  {{- end -}}
+  {{- if gt (len .Params) 3 -}}
+    {{- $icon = .Get 3 -}}
+    {{- $hasIcon = true -}}
+  {{- end -}}
   {{- $rel = .Get 4 -}}
-{{- end -}}
-
-{{- with $icon -}}
-  {{- $icon = trim . " " -}}
 {{- end -}}
 
 {{- if not $href -}}
   {{- errorf "%s: missing 'href' parameter for 'pagelink' shortcode." .Position -}}
 {{- end -}}
 
+{{- $link := partial "resolve-link" (dict "href" $href "rel" $rel) -}}
+{{- $url := $link.url -}}
+{{- $u := urls.Parse $href -}}
+{{- $scheme := lower $u.Scheme -}}
+{{- $isSpecial := or (hasPrefix $href "#") (and $scheme (not (in (slice "http" "https") $scheme))) -}}
+{{- $isInternal := and (not $link.isExternal) (not $isSpecial) -}}
+{{- $targetPage := false -}}
+
+{{- if and $auto $isInternal (or (not $title) (not $hasDesc) (not $hasIcon)) -}}
+  {{- $lookupPath := $u.Path -}}
+  {{- $langPrefix := printf "/%s" .Page.Language.Lang -}}
+  {{- if eq $lookupPath $langPrefix -}}
+    {{- $lookupPath = "/" -}}
+  {{- else if hasPrefix $lookupPath (printf "%s/" $langPrefix) -}}
+    {{- $lookupPath = strings.TrimPrefix $langPrefix $lookupPath -}}
+  {{- end -}}
+  {{- if or (eq $lookupPath "") (eq $lookupPath "/") -}}
+    {{- $targetPage = site.Home -}}
+  {{- else if hasPrefix $lookupPath "/" -}}
+    {{- $targetPage = site.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+  {{- else -}}
+    {{- $targetPage = .Page.GetPage (strings.TrimSuffix "/" $lookupPath) -}}
+  {{- end -}}
+  {{- with $targetPage -}}
+    {{- $url = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $url = printf "%s?%s" $url . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $url = printf "%s#%s" $url . -}}
+    {{- end -}}
+    {{- if not $title -}}
+      {{- $title = partial "title" . -}}
+    {{- end -}}
+    {{- if not $hasDesc -}}
+      {{- $desc = .Description | default "" -}}
+    {{- end -}}
+    {{- if not $hasIcon -}}
+      {{- $icon = .Params.icon | default "" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $icon -}}
+  {{- $icon = trim . " " -}}
+{{- end -}}
+
 {{- if not $title -}}
+  {{- if and $auto $isInternal (not $targetPage) -}}
+    {{- errorf "%s: could not resolve internal page '%s' for 'pagelink' shortcode and no label ('title', 'name' or 'text') was provided." .Position $href -}}
+  {{- end -}}
   {{- errorf "%s: missing label parameter ('title', 'name' or 'text') for 'pagelink' shortcode." .Position -}}
 {{- end -}}
 
-{{- $link := partial "resolve-link" (dict "href" $href "rel" $rel) -}}
+{{- $svg := "" -}}
+{{- with $icon -}}
+  {{- $svg = partial "svg" (dict "icon" .) | strings.TrimSpace -}}
+{{- end -}}
 
-<a class="pagelink has-icon" href="{{ $link.url }}"{{ with $link.target }} target="{{ . }}"{{ end }}{{ with $link.rel }} rel="{{ . }}"{{ end }}>
-  {{- with $icon -}}
+<a class="pagelink{{ if or $svg $link.isExternal }} has-icon{{ end }}" href="{{ $url }}"{{ with $link.target }} target="{{ . }}"{{ end }}{{ with $link.rel }} rel="{{ . }}"{{ end }}>
+  {{- with $svg -}}
     <span class="pagelink-icon i-md icon-adjust">
-      {{- partial "svg" (dict "icon" .) -}}
+      {{- . | safeHTML -}}
     </span>
   {{- end -}}
   <span class="pagelink-content">

@@ -11,21 +11,32 @@ function initToc () {
 
   const tocToggle = TOC.querySelector('.toc-toggle')
   const tocCurrent = TOC.querySelector('.toc-current')
+  const headerEl = document.querySelector('.header')
+
+  const hrefMap = new Map()
+  tocLinks.forEach((link) => {
+    const href = link.getAttribute('href')
+    if (href) hrefMap.set(href, link)
+  })
 
   const linkMap = new Map()
   headings.forEach((heading) => {
-    linkMap.set(heading, TOC.querySelector(`a[href="#${heading.id}"]`))
+    const link = hrefMap.get(`#${heading.id}`)
+    if (link) linkMap.set(heading, link)
   })
 
   let headingTops = []
   let currentActiveLink = null
   let isClickScrolling = false
   let clickTimeout = null
-  let ticking = false
-  let headerOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0
+  let scrollEndHandler = null
+  let scrollTicking = false
+  let resizeTicking = false
+  let headerOffset = headerEl ? headerEl.offsetHeight : 0
   let docHeight = 0
 
   function updateHeadingTops () {
+    headerOffset = headerEl ? headerEl.offsetHeight : 0
     docHeight = document.documentElement.scrollHeight
     headingTops = headings.map((h) => ({
       heading: h,
@@ -33,19 +44,21 @@ function initToc () {
     }))
   }
 
+  function setActiveLink (activeLink) {
+    if (!activeLink || activeLink === currentActiveLink) return
+    if (currentActiveLink) {
+      currentActiveLink.classList.remove(VISIBLE_CLASS)
+      currentActiveLink.removeAttribute('aria-current')
+    }
+    activeLink.classList.add(VISIBLE_CLASS)
+    activeLink.setAttribute('aria-current', 'location')
+    currentActiveLink = activeLink
+    if (tocCurrent) tocCurrent.textContent = activeLink.textContent.trim()
+  }
+
   function setActiveHeading (heading) {
     if (!heading) return
-    const activeLink = linkMap.get(heading)
-    if (activeLink && activeLink !== currentActiveLink) {
-      if (currentActiveLink) {
-        currentActiveLink.classList.remove(VISIBLE_CLASS)
-        currentActiveLink.removeAttribute('aria-current')
-      }
-      activeLink.classList.add(VISIBLE_CLASS)
-      activeLink.setAttribute('aria-current', 'location')
-      currentActiveLink = activeLink
-      if (tocCurrent) tocCurrent.textContent = activeLink.textContent.trim()
-    }
+    setActiveLink(linkMap.get(heading))
   }
 
   function updateActive () {
@@ -79,13 +92,23 @@ function initToc () {
   function onScroll () {
     if (isClickScrolling) return
 
-    if (!ticking) {
+    if (!scrollTicking) {
       requestAnimationFrame(() => {
         updateActive()
-        ticking = false
+        scrollTicking = false
       })
-      ticking = true
+      scrollTicking = true
     }
+  }
+
+  function scheduleRecalc () {
+    if (resizeTicking) return
+    resizeTicking = true
+    requestAnimationFrame(() => {
+      updateHeadingTops()
+      updateActive()
+      resizeTicking = false
+    })
   }
 
   TOC.addEventListener('click', (e) => {
@@ -94,14 +117,12 @@ function initToc () {
 
     isClickScrolling = true
     clearTimeout(clickTimeout)
-
-    if (currentActiveLink) {
-      currentActiveLink.classList.remove(VISIBLE_CLASS)
-      currentActiveLink.removeAttribute('aria-current')
+    if (scrollEndHandler) {
+      window.removeEventListener('scrollend', scrollEndHandler)
+      scrollEndHandler = null
     }
-    link.classList.add(VISIBLE_CLASS)
-    link.setAttribute('aria-current', 'location')
-    currentActiveLink = link
+
+    setActiveLink(link)
     if (tocToggle && tocToggle.classList.contains('is-active')) {
       tocToggle.click()
     }
@@ -109,10 +130,15 @@ function initToc () {
     const onScrollEnd = () => {
       isClickScrolling = false
       clearTimeout(clickTimeout)
-      window.removeEventListener('scrollend', onScrollEnd)
+      if (scrollEndHandler) {
+        window.removeEventListener('scrollend', scrollEndHandler)
+        scrollEndHandler = null
+      }
+      updateActive()
     }
 
     if ('onscrollend' in window) {
+      scrollEndHandler = onScrollEnd
       window.addEventListener('scrollend', onScrollEnd, { once: true })
     }
     clickTimeout = setTimeout(onScrollEnd, 1000)
@@ -122,12 +148,15 @@ function initToc () {
   updateActive()
 
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', () => {
-    headerOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0
-    updateHeadingTops()
-    updateActive()
-  }, { passive: true })
-  window.addEventListener('load', updateHeadingTops, { once: true })
+
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(scheduleRecalc)
+    observer.observe(DOCS)
+    if (headerEl) observer.observe(headerEl)
+  } else {
+    window.addEventListener('resize', scheduleRecalc, { passive: true })
+    window.addEventListener('load', scheduleRecalc, { once: true })
+  }
 }
 
 initToc()

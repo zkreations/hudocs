@@ -1,0 +1,204 @@
+@layer components {
+  .alert {
+    --steps-bg: var(--surface-container);
+    background-color: var(--alert-bg, var(--surface-container));
+    color: var(--alert-color, var(--on-surface));
+    border-inline-start: 3px solid;
+    padding: 1.25rem;
+
+    &:is([class*="alert-"]) {
+      --alert-bg: color-mix(in srgb, var(--alert-color) 8%, transparent);
+      --steps-bg: color-mix(in srgb, var(--alert-color) 8%, var(--surface));
+    }
+
+    a[href]:not([class]) {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    strong:not([class]) {
+      color: inherit;
+    }
+  }
+
+  .alert-info,
+  .alert-note {
+    --alert-color: var(--info);
+  }
+
+  .alert-success,
+  .alert-tip {
+    --alert-color: var(--success);
+  }
+
+  .alert-important {
+    --alert-color: var(--secondary);
+  }
+
+  .alert-danger,
+  .alert-caution {
+    --alert-color: var(--error);
+  }
+
+  .alert-warning {
+    --alert-color: var(--warning);
+  }
+
+  .alert-title {
+    font-weight: 500;
+    margin-block-end: 0.375rem;
+  }
+
+  .alert-content {
+    --space-block: 1rem;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    > *:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .badge {
+    color: var(--on-primary-container);
+    background-color: var(--primary-container);
+    font-size: 0.75rem;
+    border-radius: 0.5em;
+    padding: 0.5em;
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  .badge-big {
+    font-size: 1rem;
+  }
+
+  .btn {
+    color: var(--btn-color, var(--on-surface-variant));
+    padding: 0.5rem 0.75rem;
+    background-color: var(--btn-bg, var(--surface-container));
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.5rem;
+
+    &:hover {
+      --btn-bg: var(--surface-container-hover);
+    }
+
+    &:not(.tooltip):active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:not(.tooltip):active {
+        transform: none;
+      }
+    }
+
+    &:is([class*="btn-"]) {
+      --btn-bg: color-mix(in srgb, var(--btn-color) 12%, transparent);
+
+      &:hover {
+        --btn-bg: color-mix(in srgb, var(--btn-color) 22%, transparent);
+      }
+    }
+  }
+
+  .btn-primary {
+    --btn-color: var(--primary);
+  }
+
+  .btn-secondary {
+    --btn-color: var(--secondary);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.875rem;
+    min-block-size: 1.875rem;
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--btn-ghost-color, var(--on-surface-variant));
+    transition: color 150ms ease, background-color 150ms ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-active {
+      color: var(--btn-ghost-hover-color, var(--primary));
+      background-color: var(--btn-ghost-hover-bg, color-mix(in srgb, currentColor 10%, transparent));
+    }
+
+    &[data-state="copied"] {
+      color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 12%, transparent);
+    }
+
+    &[data-state="error"] {
+      color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 12%, transparent);
+    }
+  }
+
+  :is(.code-action, .prompt-action) {
+    &[data-state="copied"] .i-copy {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    &:not([data-state="copied"]) .i-check {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+  }
+
+  :is(.code-action-icon, .prompt-action-icon) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+
+    svg {
+      grid-area: 1 / 1;
+      transition: opacity 150ms ease, transform 150ms var(--ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+        transition: opacity 150ms ease;
+      }
+    }
+  }
+
+  .i {
+    stroke-width: 2;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    width: var(--svg-size, 20px);
+    height: var(--svg-size, 20px);
+  }
+
+  .i-sm {
+    --svg-size: 18px;
+  }
+
+  .i-md {
+    --svg-size: 24px;
+  }
+
+  .i-lg {
+    --svg-size: 32px;
+  }
+
+  .i-xl {
+    --svg-size: 48px;
+  }
+}

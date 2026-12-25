@@ -1,21 +1,31 @@
 {{- if not (and .Parent (eq .Parent.Name "tabs")) -}}
   {{- errorf "%s: The 'tab' shortcode must be called inside 'tabs'." .Position -}}
 {{- else -}}
-  {{- if eq .Ordinal 0 -}}
-    {{- $groupCount := .Page.Store.Get "hudocs_tabs_group" | default 0 -}}
-    {{- $groupCount = add $groupCount 1 -}}
-    {{- .Page.Store.Set "hudocs_tabs_group" $groupCount -}}
-  {{- end -}}
-  {{- $groupId := .Page.Store.Get "hudocs_tabs_group" -}}
+  {{- $groupId := .Parent.Scratch.Get "hudocs_tab_group" -}}
   {{- if not $groupId -}}
-    {{- errorf "%s: Could not retrieve group ID for 'tab' shortcode." .Position -}}
+    {{- $nextId := add (.Page.Store.Get "hudocs_tabs_group" | default 0) 1 -}}
+    {{- .Page.Store.Set "hudocs_tabs_group" $nextId -}}
+    {{- $groupId = $nextId -}}
+    {{- .Parent.Scratch.Set "hudocs_tab_group" $groupId -}}
   {{- end -}}
   {{- $group := .Parent.Get "id" | default (printf "tabs-%d" $groupId) -}}
   {{- $tabId := printf "%s-%d" $group .Ordinal -}}
-  {{- $title := .Get "title" | default (.Get 0) | default (printf "Tab %d" (add .Ordinal 1)) -}}
-  <input type="radio" name="{{ $group }}" id="{{ $tabId }}" class="tab-toggle"{{ if eq .Ordinal 0 }} checked="checked"{{ end }}>
-  <label for="{{ $tabId }}" id="{{ $tabId }}-label" class="tab-label" role="tab" aria-selected="{{ if eq .Ordinal 0 }}true{{ else }}false{{ end }}" aria-controls="{{ $tabId }}-panel">{{ $title }}</label>
-  <div class="tab-content" id="{{ $tabId }}-panel" role="tabpanel" tabindex="0" aria-labelledby="{{ $tabId }}-label">
+  {{- $title := .Get "title" | default (.Get 0) | default (printf "%s %d" (i18n "tab_default" | default "Tab") (add .Ordinal 1)) -}}
+  {{- $icon := .Get "icon" | default "" | strings.TrimSpace -}}
+  {{- $svg := "" -}}
+  {{- with $icon -}}
+    {{- $svg = partial "svg" (dict "icon" .) | strings.TrimSpace -}}
+  {{- end -}}
+  {{- $sync := .Parent.Get "sync" -}}
+  {{- $tabKey := .Get "key" | default (lower $title) -}}
+  <input type="radio" name="{{ $group }}" id="{{ $tabId }}" class="tab-toggle"{{ if $sync }} data-tab-key="{{ $tabKey }}"{{ end }}{{ if eq .Ordinal 0 }} checked="checked"{{ end }}>
+  <label for="{{ $tabId }}" id="{{ $tabId }}-label" class="tab-label">
+    {{- with $svg -}}
+      {{- . | safeHTML -}}
+    {{- end -}}
+    <span>{{ $title }}</span>
+  </label>
+  <div class="tab-content" id="{{ $tabId }}-panel" role="region" aria-labelledby="{{ $tabId }}-label">
     {{- .Page.RenderString .Inner -}}
   </div>
 {{- end -}}

@@ -1,0 +1,22 @@
+{{- $section := .Section -}}
+{{- $depth := .Depth -}}
+{{- $pages := where $section.RegularPages "Params.hidden" "ne" true -}}
+{{- $subSections := where $section.Sections "Params.hidden" "ne" true -}}
+{{- $body := "" -}}
+{{- range $pages -}}
+  {{- $body = printf "%s%s" $body (partial "llms-item-inline" .) -}}
+{{- end -}}
+{{- range $subSections -}}
+  {{- $body = printf "%s%s" $body (partial "llms-section-inline" (dict "Section" . "Depth" (add $depth 1))) -}}
+{{- end -}}
+{{- $out := "" -}}
+{{- if strings.TrimSpace $body -}}
+  {{- if gt $depth 1 -}}
+    {{- $hashes := strings.Repeat (math.Min (add $depth 0) 6) "#" -}}
+    {{- $title := partial "title" $section -}}
+    {{- $out = printf "\n%s %s\n\n%s" $hashes $title $body -}}
+  {{- else -}}
+    {{- $out = $body -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

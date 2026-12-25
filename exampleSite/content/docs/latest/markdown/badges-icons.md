@@ -30,7 +30,7 @@ To define page-specific text, use `badge_text`:
 ---
 title: System Architecture
 badge: true
-badge_text: "v2.0"
+badge_text: "v3.0"
 ---
 ```
 
@@ -55,12 +55,12 @@ badge_url: "/docs/latest/getting-started/installation/"
 * `badge_text`
 
   * Value defined on the page.
-  * If not set, uses `site.Params.docs_badge_text` (or `site.Params.badge_text`).
+  * If not set, uses `site.Params.docs_badge_text`.
   * If that is also not set, uses the translated text `"New"`.
 * `badge_url`
 
   * Value defined on the page.
-  * If not set, uses `site.Params.docs_badge_url` (or `site.Params.badge_url`).
+  * If not set, uses `site.Params.docs_badge_url`.
   * If no value is defined, the badge is displayed without a link.
 
 ## Meteor Icons Integration
@@ -85,9 +85,9 @@ The icon is rendered automatically next to the link in the sidebar and in header
 You can use Meteor Icons in custom templates or shortcodes through the `svg` partial:
 
 ```html
-{{ partial "svg" (dict "icon" "sparkles" "class" "text-primary") }}
+{{ partial "svg" (dict "icon" "sparkles" "class" "i-md") }}
 ```
 
-### Resource Caching
+### Vendored Icon Set
 
-Icons are fetched using Hugo's `resources.GetRemote` and stored in the local resource cache. This allows fetched resources to be reused during the build process without downloading them again while they remain available in the cache.
+Icons are resolved locally from the vendored `assets/vendor/meteor-icons.json` file (525 icons) and cached per build via `partialCached`, requiring no external network requests at build time.

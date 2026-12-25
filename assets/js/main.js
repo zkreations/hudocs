@@ -1,5 +1,7 @@
 import './components/copy-clipboard'
+import './components/copy-markdown'
 import './components/outside'
 import './components/scheme'
 import './components/search-loader'
+import './components/tabs-sync'
 import './components/toc'

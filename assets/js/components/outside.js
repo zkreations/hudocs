@@ -37,6 +37,11 @@ function initOutside () {
       if (!target) return
 
       const wasActive = target === activeTarget || target.classList.contains(ACTIVE_CLASS)
+      if (e.detail > 0) {
+        delete target.dataset.instant
+      } else if (target.classList.contains('search')) {
+        target.dataset.instant = 'true'
+      }
       deactivateAll()
 
       if (!wasActive) {
@@ -45,7 +50,7 @@ function initOutside () {
         target.classList.add(ACTIVE_CLASS)
         activeTrigger = trigger
         activeTarget = target
-        const input = target.querySelector('input')
+        const input = target.querySelector('[data-dialog] input, input:not([type="checkbox"], [type="radio"], [type="hidden"])')
         if (input) input.focus()
       }
       return
@@ -56,13 +61,16 @@ function initOutside () {
     const hitArea = activeTarget ? (activeTarget.querySelector('[data-dialog]') || activeTarget) : null
     const clickedInside = (hitArea && hitArea.contains(e.target)) || (activeTrigger && activeTrigger.contains(e.target))
 
-    if (!clickedInside) {
+    if (!clickedInside || (activeTarget && activeTarget.classList.contains('dropdown') && e.target.closest('a[href], button[data-theme]'))) {
       deactivateAll()
     }
   })
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (activeTarget && activeTarget.classList.contains('search')) {
+        activeTarget.dataset.instant = 'true'
+      }
       deactivateAll(true)
       return
     }

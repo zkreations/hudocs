@@ -23,7 +23,7 @@ Una página independiente puede utilizarse para contenido como:
 * Información sobre la versión actual del sitio.
 * Cualquier otra página que no dependa de una versión de la documentación.
 
-Por ejemplo, una página `about.md` ubicada directamente en `content/` puede permanecer disponible aunque el usuario cambie entre las versiones `latest`, `1.8` y `1.7`.
+Por ejemplo, una página `about.md` ubicada directamente en `content/` puede permanecer disponible aunque el usuario cambie entre las versiones `latest`, `1.8` y `1.0`.
 
 ## Características
 
