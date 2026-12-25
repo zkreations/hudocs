@@ -4,7 +4,7 @@
       {{- range .THead }}
         <tr>
           {{- range . }}
-            <th scope="col"{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text | safeHTML }}</th>
+            <th scope="col"{{ with .Alignment }} data-align="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</th>
           {{- end }}
         </tr>
       {{- end }}
@@ -13,7 +13,7 @@
       {{- range .TBody }}
         <tr>
           {{- range . }}
-            <td{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text | safeHTML }}</td>
+            <td{{ with .Alignment }} data-align="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</td>
           {{- end }}
         </tr>
       {{- end }}
