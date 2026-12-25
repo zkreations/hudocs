@@ -40,12 +40,12 @@
     {{- else -}}
       {{- $out = $out | append $line -}}
     {{- end -}}
-  {{- else if findRE `^\s*\{\{<\s*hint(\s+[^>]*)?>\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*hint(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
     {{- $inHint = true -}}
     {{- $type := "NOTE" -}}
     {{- $title := "" -}}
     {{- $typeNamed := findRESubmatch `type="([^"]+)"` $line -}}
-    {{- $typePos := findRESubmatch `\{\{<\s*hint\s+"?([a-zA-Z0-9_-]+)"?` $line -}}
+    {{- $typePos := findRESubmatch `\{\{[<%]\s*hint\s+"?([a-zA-Z0-9_-]+)"?` $line -}}
     {{- if $typeNamed -}}
       {{- $type = upper (index (index $typeNamed 0) 1) -}}
     {{- else if $typePos -}}
@@ -59,15 +59,15 @@
       {{- $title = printf " %s" (index (index $titleMatch 0) 1) -}}
     {{- end -}}
     {{- $out = $out | append (printf "> [!%s]%s" $type $title) -}}
-  {{- else if findRE `^\s*\{\{<\s*/hint\s*>\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/hint\s*[>%]\}\}\s*$` $line -}}
     {{- $inHint = false -}}
-  {{- else if findRE `^\s*\{\{<\s*/?(?:steps|columns|tabs|annotated|filetree)(?:\s+[^>]*)?>\}\}\s*$` $line -}}
-  {{- else if findRE `^\s*\{\{<\s*/(?:tab|details|prompt)\s*>\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/?(?:steps|columns|tabs|annotated|filetree)(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*/(?:tab|details|prompt)\s*[>%]\}\}\s*$` $line -}}
   {{- else if findRE `^\s*<!--\s*split\s*-->\s*$` $line -}}
     {{- $out = $out | append "" -}}
-  {{- else if findRE `^\s*\{\{<\s*(?:tab|details|prompt)(?:\s+[^>]*)?>\}\}\s*$` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*(?:tab|details|prompt)(?:\s+(?:"[^"]*"|[^">%])*)?[>%]\}\}\s*$` $line -}}
     {{- $titleMatch := findRESubmatch `title="([^"]+)"` $line -}}
-    {{- $posMatch := findRESubmatch `\{\{<\s*(?:tab|details|prompt)\s+"([^"]+)"` $line -}}
+    {{- $posMatch := findRESubmatch `\{\{[<%]\s*(?:tab|details|prompt)\s+"([^"]+)"` $line -}}
     {{- $label := "" -}}
     {{- if $titleMatch -}}
       {{- $label = index (index $titleMatch 0) 1 -}}
@@ -84,12 +84,12 @@
         {{- $out = $out | append "" -}}
       {{- end -}}
     {{- end -}}
-  {{- else if findRE `^\s*\{\{<\s*(?:button|pagelink)\s+(?:"[^"]*"|[^">])*>\}\}\s*$` $line -}}
-    {{- $isPagelink := findRE `^\s*\{\{<\s*pagelink\s+` $line -}}
+  {{- else if findRE `^\s*\{\{[<%]\s*(?:button|pagelink)\s+(?:"[^"]*"|[^">%])*[>%]\}\}\s*$` $line -}}
+    {{- $isPagelink := findRE `^\s*\{\{[<%]\s*pagelink\s+` $line -}}
     {{- $hrefM := findRESubmatch `href="([^"]+)"` $line -}}
     {{- $labelM := findRESubmatch `(?:title|name|text)="([^"]+)"` $line -}}
     {{- $descM := findRESubmatch `(?:description|subtitle)="([^"]+)"` $line -}}
-    {{- $posM := findRESubmatch `\{\{<\s*(?:button|pagelink)\s+"([^"]+)"(?:\s+"([^"]+)")?` $line -}}
+    {{- $posM := findRESubmatch `\{\{[<%]\s*(?:button|pagelink)\s+"([^"]+)"(?:\s+"([^"]+)")?` $line -}}
     {{- $href := "" -}}
     {{- $label := "" -}}
     {{- $desc := "" -}}
@@ -150,8 +150,8 @@
       {{- $out = $out | append $mdLink -}}
     {{- end -}}
   {{- else -}}
-    {{- $processed := replaceRE `\{\{<\s*type\s+(?:(?:name|type)=)?"([^"]+)"\s*>\}\}` "`$1`" $line -}}
-    {{- $processed = replaceRE `\{\{<\s*type\s+(?:(?:name|type)=)?([a-zA-Z0-9_\[\]<>|?-]+)\s*>\}\}` "`$1`" $processed -}}
+    {{- $processed := replaceRE `\{\{[<%]\s*type\s+(?:(?:name|type)=)?"([^"]+)"\s*[>%]\}\}` "`$1`" $line -}}
+    {{- $processed = replaceRE `\{\{[<%]\s*type\s+(?:(?:name|type)=)?([a-zA-Z0-9_\[\]<>|?-]+)\s*[>%]\}\}` "`$1`" $processed -}}
     {{- if $inHint -}}
       {{- $out = $out | append (cond (eq $processed "") ">" (printf "> %s" $processed)) -}}
     {{- else -}}
